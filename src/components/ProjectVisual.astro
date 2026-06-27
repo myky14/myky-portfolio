@@ -1,0 +1,31 @@
+---
+interface Props { type: 'retail'|'operations'|'retention'; title: string; }
+const { type, title } = Astro.props;
+---
+<div class:list={['visual', `visual--${type}`]} role="img" aria-label={`Abstract data visualization for ${title}`}>
+  <div class="visual__top"><span></span><span></span><span></span><b>ANALYSIS / 2026</b></div>
+  <div class="visual__metric"><small>{type === 'retail' ? 'NET REVENUE' : type === 'operations' ? 'ON-TIME RATE' : 'RETURNING USERS'}</small><strong>{type === 'retail' ? '$284K' : type === 'operations' ? '92.4%' : '68.7%'}</strong><em>+12.8%</em></div>
+  <div class="chart" aria-hidden="true">
+    <i style="--h:31%"></i><i style="--h:52%"></i><i style="--h:43%"></i><i style="--h:76%"></i><i style="--h:61%"></i><i style="--h:88%"></i><i style="--h:70%"></i><i style="--h:96%"></i>
+  </div>
+  <div class="visual__footer"><span>Jan</span><span>Mar</span><span>May</span><span>Jul</span><span>Sep</span><span>Nov</span></div>
+</div>
+<style>
+  .visual { position: relative; min-height: clamp(23rem, 44vw, 38rem); padding: clamp(1.2rem, 3vw, 2.5rem); overflow: hidden; background: #c9f1ea; color: #0b201d; box-shadow: 0 1.5rem 5rem rgba(0,0,0,.24); transition: transform var(--duration-slow) var(--ease-standard); }
+  .visual:hover { transform: scale(.985); }
+  .visual--operations { background: #cdddf4; color: #101c2c; }
+  .visual--retention { background: #f0dfb7; color: #251d0e; }
+  .visual::after { content: ''; position: absolute; width: 16rem; aspect-ratio: 1; top: 18%; right: -8rem; border: 1px solid currentColor; border-radius: 50%; opacity: .18; box-shadow: 0 0 0 3rem rgba(255,255,255,.12), 0 0 0 6rem rgba(255,255,255,.08); }
+  .visual__top { display: flex; align-items: center; gap: .35rem; padding-bottom: var(--space-sm); border-bottom: 1px solid rgba(0,0,0,.18); }
+  .visual__top span { width: .4rem; aspect-ratio: 1; border-radius: 50%; background: currentColor; opacity: .35; }
+  .visual__top b { margin-left: auto; font-size: .58rem; letter-spacing: .14em; }
+  .visual__metric { position: relative; z-index: 1; display: grid; margin-top: var(--space-md); }
+  .visual__metric small { font-size: .62rem; font-weight: 800; letter-spacing: .15em; }
+  .visual__metric strong { font-size: clamp(3rem, 7vw, 6rem); font-weight: 500; line-height: 1; letter-spacing: -.07em; }
+  .visual__metric em { justify-self: start; padding: .2rem .45rem; background: rgba(255,255,255,.5); font-size: .68rem; font-style: normal; font-weight: 800; }
+  .chart { position: absolute; inset: auto clamp(1.2rem,3vw,2.5rem) 4.2rem; height: 35%; display: flex; align-items: end; gap: clamp(.4rem,1.5vw,1.2rem); border-bottom: 1px solid rgba(0,0,0,.28); }
+  .chart i { flex: 1; height: var(--h); background: currentColor; opacity: .72; transform-origin: bottom; animation: rise var(--duration-slow) var(--ease-standard) both; }
+  .chart i:nth-child(2n) { opacity: .38; }
+  .visual__footer { position: absolute; inset: auto clamp(1.2rem,3vw,2.5rem) 2rem; display: flex; justify-content: space-between; font-size: .55rem; font-weight: 700; text-transform: uppercase; }
+  @keyframes rise { from { transform: scaleY(0); } }
+</style>

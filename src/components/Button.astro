@@ -1,0 +1,15 @@
+---
+interface Props { href: string; label: string; variant?: 'primary'|'text'; external?: boolean; download?: boolean; }
+const { href, label, variant = 'primary', external = false, download = false } = Astro.props;
+---
+<a class:list={['button', `button--${variant}`]} {href} target={external ? '_blank' : undefined} rel={external ? 'noreferrer' : undefined} {download} aria-label={external ? `${label} (opens in a new tab)` : label}>
+  <span>{label}</span><span aria-hidden="true">↗</span>
+</a>
+<style>
+  .button { display: inline-flex; align-items: center; justify-content: space-between; gap: 2.5rem; min-width: 11rem; padding: .9rem 1.1rem; font-size: var(--step--1); font-weight: 700; letter-spacing: .04em; text-transform: uppercase; transition: color var(--duration-fast) var(--ease-standard), background var(--duration-fast) var(--ease-standard), transform var(--duration-fast) var(--ease-standard); }
+  .button:hover { transform: translateY(-3px); }
+  .button--primary { background: var(--color-accent); color: var(--color-bg); }
+  .button--primary:hover { background: var(--color-text); }
+  .button--text { min-width: 0; padding-inline: 0; border-bottom: 1px solid var(--color-line); }
+  .button--text:hover { color: var(--color-accent); border-color: var(--color-accent); }
+</style>
