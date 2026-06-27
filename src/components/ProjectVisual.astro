@@ -3,29 +3,43 @@ interface Props { type: 'retail'|'operations'|'retention'; title: string; }
 const { type, title } = Astro.props;
 ---
 <div class:list={['visual', `visual--${type}`]} role="img" aria-label={`Abstract data visualization for ${title}`}>
-  <div class="visual__top"><span></span><span></span><span></span><b>ANALYSIS / 2026</b></div>
-  <div class="visual__metric"><small>{type === 'retail' ? 'NET REVENUE' : type === 'operations' ? 'ON-TIME RATE' : 'RETURNING USERS'}</small><strong>{type === 'retail' ? '$284K' : type === 'operations' ? '92.4%' : '68.7%'}</strong><em>+12.8%</em></div>
-  <div class="chart" aria-hidden="true">
-    <i style="--h:31%"></i><i style="--h:52%"></i><i style="--h:43%"></i><i style="--h:76%"></i><i style="--h:61%"></i><i style="--h:88%"></i><i style="--h:70%"></i><i style="--h:96%"></i>
+  <div class="visual__top"><span>Selected analysis</span><b>{type === 'retail' ? 'RPL / 01' : type === 'operations' ? 'DOS / 02' : 'CRS / 03'}</b></div>
+  <div class="visual__index" aria-hidden="true">{type === 'retail' ? '01' : type === 'operations' ? '02' : '03'}</div>
+  <div class="composition" aria-hidden="true">
+    <span class="composition__orbit"></span>
+    <span class="composition__axis"></span>
+    <span class="composition__signal"></span>
+    <span class="composition__block composition__block--one"></span>
+    <span class="composition__block composition__block--two"></span>
+    <span class="composition__point composition__point--one"></span>
+    <span class="composition__point composition__point--two"></span>
   </div>
-  <div class="visual__footer"><span>Jan</span><span>Mar</span><span>May</span><span>Jul</span><span>Sep</span><span>Nov</span></div>
+  <div class="visual__footer"><span>Question → Evidence</span><span>Signal / Context / Decision</span></div>
 </div>
 <style>
-  .visual { position: relative; min-height: clamp(23rem, 44vw, 38rem); padding: clamp(1.2rem, 3vw, 2.5rem); overflow: hidden; background: #c9f1ea; color: #0b201d; box-shadow: 0 1.5rem 5rem rgba(0,0,0,.24); transition: transform var(--duration-slow) var(--ease-standard); }
-  .visual:hover { transform: scale(.985); }
-  .visual--operations { background: #cdddf4; color: #101c2c; }
-  .visual--retention { background: #f0dfb7; color: #251d0e; }
-  .visual::after { content: ''; position: absolute; width: 16rem; aspect-ratio: 1; top: 18%; right: -8rem; border: 1px solid currentColor; border-radius: 50%; opacity: .18; box-shadow: 0 0 0 3rem rgba(255,255,255,.12), 0 0 0 6rem rgba(255,255,255,.08); }
-  .visual__top { display: flex; align-items: center; gap: .35rem; padding-bottom: var(--space-sm); border-bottom: 1px solid rgba(0,0,0,.18); }
-  .visual__top span { width: .4rem; aspect-ratio: 1; border-radius: 50%; background: currentColor; opacity: .35; }
-  .visual__top b { margin-left: auto; font-size: .58rem; letter-spacing: .14em; }
-  .visual__metric { position: relative; z-index: 1; display: grid; margin-top: var(--space-md); }
-  .visual__metric small { font-size: .62rem; font-weight: 800; letter-spacing: .15em; }
-  .visual__metric strong { font-size: clamp(3rem, 7vw, 6rem); font-weight: 500; line-height: 1; letter-spacing: -.07em; }
-  .visual__metric em { justify-self: start; padding: .2rem .45rem; background: rgba(255,255,255,.5); font-size: .68rem; font-style: normal; font-weight: 800; }
-  .chart { position: absolute; inset: auto clamp(1.2rem,3vw,2.5rem) 4.2rem; height: 35%; display: flex; align-items: end; gap: clamp(.4rem,1.5vw,1.2rem); border-bottom: 1px solid rgba(0,0,0,.28); }
-  .chart i { flex: 1; height: var(--h); background: currentColor; opacity: .72; transform-origin: bottom; animation: rise var(--duration-slow) var(--ease-standard) both; }
-  .chart i:nth-child(2n) { opacity: .38; }
-  .visual__footer { position: absolute; inset: auto clamp(1.2rem,3vw,2.5rem) 2rem; display: flex; justify-content: space-between; font-size: .55rem; font-weight: 700; text-transform: uppercase; }
-  @keyframes rise { from { transform: scaleY(0); } }
+  .visual { --ink: #10201d; --paper: #a9d9d0; position: relative; min-height: clamp(25rem, 44vw, 39rem); padding: clamp(var(--space-5), 3vw, 2.5rem); overflow: hidden; background-color: var(--paper); background-image: linear-gradient(rgba(16,32,29,.09) var(--border-width), transparent var(--border-width)), linear-gradient(90deg, rgba(16,32,29,.09) var(--border-width), transparent var(--border-width)); background-size: clamp(var(--space-6), 5vw, var(--nav-height)) clamp(var(--space-6), 5vw, var(--nav-height)); color: var(--ink); box-shadow: var(--shadow-2); transition: transform var(--duration-3) var(--ease-enter), box-shadow var(--duration-3) var(--ease-standard); }
+  .visual:hover { transform: translateY(calc(var(--space-2) * -1)) scale(.99); box-shadow: var(--shadow-3); }
+  .visual--operations { --ink: #182435; --paper: #a9bfd8; }
+  .visual--retention { --ink: #2b2418; --paper: #d6c39a; }
+  .visual__top, .visual__footer { position: relative; z-index: 3; display: flex; justify-content: space-between; gap: var(--space-4); font-size: var(--font-size-1); font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+  .visual__top { padding-bottom: var(--space-sm); border-bottom: var(--border-width) solid currentColor; }
+  .visual__index { position: absolute; z-index: 1; top: 8%; right: 4%; color: transparent; -webkit-text-stroke: var(--border-width) currentColor; font-size: clamp(var(--space-10), 22vw, 18rem); font-weight: 500; line-height: 1; letter-spacing: -.1em; opacity: .22; }
+  .composition { position: absolute; z-index: 2; inset: 19% 10% 16%; }
+  .composition__orbit { position: absolute; width: min(62%, 25rem); aspect-ratio: 1; left: 13%; top: 4%; border: var(--border-width) solid currentColor; border-radius: var(--radius-round); }
+  .composition__orbit::before, .composition__orbit::after { content: ''; position: absolute; inset: 18%; border: var(--border-width) solid currentColor; border-radius: var(--radius-round); opacity: .45; }
+  .composition__orbit::after { inset: 39%; background: currentColor; opacity: .9; }
+  .composition__axis { position: absolute; inset: 49% 0 auto; height: var(--border-width); background: currentColor; transform: rotate(-11deg); transform-origin: center; }
+  .composition__signal { position: absolute; width: 48%; height: 34%; right: 0; bottom: 5%; border-top: var(--focus-width) solid currentColor; border-right: var(--focus-width) solid currentColor; transform: skewY(-22deg); opacity: .8; }
+  .composition__block { position: absolute; background: currentColor; }
+  .composition__block--one { width: 13%; height: 23%; left: 2%; bottom: 4%; opacity: .28; }
+  .composition__block--two { width: 8%; height: 38%; left: 17%; bottom: 4%; opacity: .65; }
+  .composition__point { position: absolute; width: var(--space-3); aspect-ratio: 1; border: var(--focus-width) solid currentColor; border-radius: var(--radius-round); background: var(--paper); }
+  .composition__point--one { right: 28%; top: 22%; }
+  .composition__point--two { right: 8%; bottom: 18%; }
+  .visual--operations .composition { transform: rotate(8deg); }
+  .visual--operations .composition__orbit { border-radius: 0; transform: rotate(18deg); }
+  .visual--retention .composition__signal { right: 14%; transform: skewY(19deg); }
+  .visual--retention .composition__block--one { height: 46%; }
+  .visual__footer { position: absolute; inset: auto clamp(var(--space-5),3vw,2.5rem) clamp(var(--space-5),3vw,2.5rem); padding-top: var(--space-sm); border-top: var(--border-width) solid currentColor; }
+  @media (max-width: 520px) { .visual__footer span:last-child { display: none; } }
 </style>

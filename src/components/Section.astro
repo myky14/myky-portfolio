@@ -6,7 +6,7 @@ const { id, class: className = '', labelledby } = Astro.props;
   <div class="section__inner"><slot /></div>
 </section>
 <style>
-  .section { padding: var(--space-xl) var(--space-lg); border-bottom: 1px solid var(--color-line); scroll-margin-top: 1rem; }
+  .section { padding: var(--space-xl) var(--space-lg); border-bottom: var(--border-width) solid var(--color-line); scroll-margin-top: var(--space-4); }
   .section__inner { width: min(100%, var(--content-width)); margin-inline: auto; }
-  @media (max-width: 780px) { .section { padding-inline: var(--space-md); scroll-margin-top: 4.5rem; } }
+  @media (max-width: 780px) { .section { padding-inline: var(--space-md); scroll-margin-top: var(--nav-height); } }
 </style>

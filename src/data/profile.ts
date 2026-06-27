@@ -6,6 +6,7 @@ export const profile = {
   email: 'nguyendumyky1410@gmail.com',
   linkedin: 'https://www.linkedin.com/in/myky14',
   github: 'https://github.com/myky14',
+  resumePath: null as string | null,
   summary:
     'I turn complex, untidy data into clear decisions through thoughtful analysis, practical dashboards, and concise storytelling.',
   about: [

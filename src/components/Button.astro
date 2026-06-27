@@ -1,15 +1,26 @@
 ---
-interface Props { href: string; label: string; variant?: 'primary'|'text'; external?: boolean; download?: boolean; }
-const { href, label, variant = 'primary', external = false, download = false } = Astro.props;
+interface Props { href?: string; label: string; variant?: 'primary'|'text'; external?: boolean; download?: boolean; disabled?: boolean; }
+const { href, label, variant = 'primary', external = false, download = false, disabled = false } = Astro.props;
 ---
-<a class:list={['button', `button--${variant}`]} {href} target={external ? '_blank' : undefined} rel={external ? 'noreferrer' : undefined} {download} aria-label={external ? `${label} (opens in a new tab)` : label}>
-  <span>{label}</span><span aria-hidden="true">↗</span>
-</a>
+{disabled || !href ? (
+  <span class:list={['button', `button--${variant}`, 'button--disabled']} aria-disabled="true">
+    <span>{label}</span><span aria-hidden="true">—</span>
+  </span>
+) : (
+  <a class:list={['button', `button--${variant}`]} {href} target={external ? '_blank' : undefined} rel={external ? 'noreferrer' : undefined} {download} aria-label={external ? `${label} (opens in a new tab)` : label}>
+    <span>{label}</span><span aria-hidden="true">↗</span>
+  </a>
+)}
 <style>
-  .button { display: inline-flex; align-items: center; justify-content: space-between; gap: 2.5rem; min-width: 11rem; padding: .9rem 1.1rem; font-size: var(--step--1); font-weight: 700; letter-spacing: .04em; text-transform: uppercase; transition: color var(--duration-fast) var(--ease-standard), background var(--duration-fast) var(--ease-standard), transform var(--duration-fast) var(--ease-standard); }
-  .button:hover { transform: translateY(-3px); }
+  .button { display: inline-flex; align-items: center; justify-content: space-between; gap: var(--space-6); min-width: 11rem; min-height: var(--control-height); padding: var(--space-3) var(--space-4); font-size: var(--font-size-1); font-weight: 700; letter-spacing: .04em; text-transform: uppercase; transition: color var(--duration-1) var(--ease-standard), background var(--duration-1) var(--ease-standard), transform var(--duration-2) var(--ease-enter); }
+  .button > span:last-child { transition: transform var(--duration-2) var(--ease-enter), opacity var(--duration-1) var(--ease-standard); }
+  .button:hover { transform: translateY(var(--motion-lift)); }
+  .button:hover > span:last-child { transform: translate(.15rem, -.15rem); }
+  .button:active { transform: translateY(0) scale(var(--motion-scale)); }
   .button--primary { background: var(--color-accent); color: var(--color-bg); }
   .button--primary:hover { background: var(--color-text); }
-  .button--text { min-width: 0; padding-inline: 0; border-bottom: 1px solid var(--color-line); }
+  .button--text { min-width: 0; padding-inline: 0; border-bottom: var(--border-width) solid var(--color-line); }
   .button--text:hover { color: var(--color-accent); border-color: var(--color-accent); }
+  .button--disabled { cursor: not-allowed; border: var(--border-width) solid var(--color-line); background: transparent; color: var(--color-muted); opacity: .7; }
+  .button--disabled:hover, .button--disabled:active { transform: none; }
 </style>

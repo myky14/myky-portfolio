@@ -1,0 +1,27 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Section from '../../components/Section.astro';
+import Heading from '../../components/Heading.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import Reveal from '../../components/Reveal.astro';
+import { getProjects } from '../../lib/projects';
+
+const projects = await getProjects();
+---
+<BaseLayout title="Projects — Ky Nguyen" description="Selected data analysis case studies by Ky Nguyen.">
+  <Section class="projects-index" labelledby="projects-page-title">
+    <Reveal>
+      <Heading eyebrow="Project archive" title="Selected analysis and case studies." id="projects-page-title">
+        <p class="intro">A growing collection of projects covering business questions, analytical methods, implementation, and results.</p>
+      </Heading>
+    </Reveal>
+    <div class="projects-list">
+      {projects.map((project) => <ProjectCard {project} />)}
+    </div>
+  </Section>
+</BaseLayout>
+<style>
+  :global(.projects-index) { min-height: 100vh; padding-top: clamp(var(--space-10), 16vw, 14rem); }
+  .intro { max-width: 38rem; margin: var(--space-md) 0 0; color: var(--color-muted); }
+  .projects-list { margin-top: var(--space-lg); }
+</style>

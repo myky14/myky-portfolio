@@ -1,13 +1,20 @@
 ---
 import { navigation, profile } from '../data/profile';
+const isHome = Astro.url.pathname === '/';
+const projectRouteActive = Astro.url.pathname.startsWith('/projects');
+const resolveHref = (label: string, href: string) => {
+  if (isHome) return href;
+  if (label === 'Projects') return '/projects';
+  return `/${href}`;
+};
 ---
 <header class="nav">
-  <a class="nav__brand" href="#home" aria-label={`${profile.displayName}, back to home`}>
+  <a class="nav__brand" href={isHome ? '#home' : '/'} aria-label={`${profile.displayName}, back to home`}>
     <span>KN</span><span class="nav__name">{profile.displayName}</span>
   </a>
   <nav aria-label="Primary navigation">
     <ul>
-      {navigation.map((item, index) => <li><a href={item.href} data-section-link={item.href.slice(1)}><span>0{index + 1}</span>{item.label}</a></li>)}
+      {navigation.map((item, index) => <li><a href={resolveHref(item.label, item.href)} data-section-link={isHome ? item.href.slice(1) : undefined} class:list={{ 'is-active': !isHome && item.label === 'Projects' && projectRouteActive }} aria-current={!isHome && item.label === 'Projects' && projectRouteActive ? 'page' : undefined}><span>0{index + 1}</span>{item.label}</a></li>)}
     </ul>
   </nav>
   <a class="nav__status" href={`mailto:${profile.email}`} aria-label={`Email ${profile.displayName}`}><i></i><span>Available</span></a>
@@ -37,30 +44,30 @@ import { navigation, profile } from '../data/profile';
   }
 </script>
 <style>
-  .nav { position: fixed; z-index: 20; inset: 0 auto 0 0; width: var(--sidebar-width); display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 1.6rem 0; background: rgba(9,13,14,.88); border-right: 1px solid var(--color-line); backdrop-filter: blur(14px); }
-  .nav__brand { display: grid; place-items: center; width: 2.8rem; aspect-ratio: 1; border: 1px solid var(--color-accent); color: var(--color-accent); font-weight: 800; letter-spacing: -.08em; }
+  .nav { position: fixed; z-index: 20; inset: 0 auto 0 0; width: var(--sidebar-width); display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: var(--space-5) 0; background: color-mix(in srgb, var(--surface-page) 88%, transparent); border-right: var(--border-width) solid var(--color-line); backdrop-filter: blur(var(--space-4)); }
+  .nav__brand { display: grid; place-items: center; width: var(--control-height); aspect-ratio: 1; border: var(--border-width) solid var(--color-accent); color: var(--color-accent); font-weight: 800; letter-spacing: -.08em; }
   .nav__name { display: none; }
-  ul { display: flex; flex-direction: column; gap: 2rem; margin: 0; padding: 0; list-style: none; }
-  nav a { position: relative; display: flex; align-items: center; gap: .55rem; padding: .35rem .6rem; writing-mode: vertical-rl; transform: rotate(180deg); color: var(--color-muted); font-size: .68rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; transition: color var(--duration-fast) var(--ease-standard); }
-  nav a::after { content: ''; position: absolute; right: -8px; top: 0; width: 1px; height: 100%; background: var(--color-accent); transform: scaleY(0); transform-origin: bottom; transition: transform var(--duration-base) var(--ease-standard); }
+  ul { display: flex; flex-direction: column; gap: var(--space-6); margin: 0; padding: 0; list-style: none; }
+  nav a { position: relative; display: flex; align-items: center; gap: var(--space-2); padding: var(--space-1) var(--space-2); writing-mode: vertical-rl; transform: rotate(180deg); color: var(--color-muted); font-size: var(--font-size-1); font-weight: 700; letter-spacing: .1em; text-transform: uppercase; transition: color var(--duration-1) var(--ease-standard); }
+  nav a::after { content: ''; position: absolute; right: calc(var(--space-2) * -1); top: 0; width: var(--border-width); height: 100%; background: var(--color-accent); opacity: 0; transform: scaleY(0); transform-origin: bottom; transition: transform var(--duration-3) var(--ease-enter), opacity var(--duration-2) var(--ease-standard); }
   nav a:hover, nav a.is-active { color: var(--color-text); }
-  nav a:hover::after, nav a.is-active::after { transform: scaleY(1); }
-  nav a span { color: var(--color-accent); font-size: .55rem; }
-  .nav__status { display: flex; align-items: center; gap: .5rem; writing-mode: vertical-rl; transform: rotate(180deg); color: var(--color-muted); font-size: .65rem; letter-spacing: .12em; text-transform: uppercase; }
-  .nav__status i { width: .45rem; aspect-ratio: 1; border-radius: 50%; background: var(--color-accent); box-shadow: 0 0 0 4px var(--color-accent-soft); }
+  nav a:hover::after, nav a.is-active::after { opacity: 1; transform: scaleY(1); }
+  nav a span { color: var(--color-accent); font-size: var(--font-size-1); }
+  .nav__status { display: flex; align-items: center; gap: var(--space-2); writing-mode: vertical-rl; transform: rotate(180deg); color: var(--color-muted); font-size: var(--font-size-1); letter-spacing: .12em; text-transform: uppercase; }
+  .nav__status i { width: var(--space-2); aspect-ratio: 1; border-radius: var(--radius-round); background: var(--color-accent); box-shadow: 0 0 0 var(--space-1) var(--color-accent-soft); }
   @media (max-width: 780px) {
-    .nav { inset: 0 0 auto; width: auto; height: 4.5rem; flex-direction: row; padding: 0 var(--space-md); border-right: 0; border-bottom: 1px solid var(--color-line); }
-    .nav__brand { display: flex; width: auto; aspect-ratio: auto; gap: .7rem; border: 0; letter-spacing: normal; }
-    .nav__brand > span:first-child { display: grid; place-items: center; width: 2.5rem; aspect-ratio: 1; border: 1px solid var(--color-accent); letter-spacing: -.08em; }
-    .nav__name { display: inline; color: var(--color-text); font-size: .85rem; }
+    .nav { inset: 0 0 auto; width: auto; height: var(--nav-height); flex-direction: row; padding: 0 var(--space-md); border-right: 0; border-bottom: var(--border-width) solid var(--color-line); }
+    .nav__brand { display: flex; width: auto; aspect-ratio: auto; gap: var(--space-3); border: 0; letter-spacing: normal; }
+    .nav__brand > span:first-child { display: grid; place-items: center; width: var(--control-height); aspect-ratio: 1; border: var(--border-width) solid var(--color-accent); letter-spacing: -.08em; }
+    .nav__name { display: inline; color: var(--color-text); font-size: var(--font-size-2); }
     nav { min-width: 0; overflow-x: auto; scrollbar-width: none; }
     nav::-webkit-scrollbar { display: none; }
-    ul { flex-direction: row; gap: .15rem; }
-    nav a { min-height: 44px; padding: .5rem; writing-mode: horizontal-tb; transform: none; font-size: .62rem; white-space: nowrap; }
+    ul { flex-direction: row; gap: var(--space-1); }
+    nav a { min-height: var(--control-height); padding: var(--space-2); writing-mode: horizontal-tb; transform: none; font-size: var(--font-size-1); white-space: nowrap; }
     nav a span, nav a::after, .nav__status { display: none; }
   }
   @media (max-width: 500px) {
-    .nav { gap: .5rem; padding-inline: var(--space-sm) 0; }
+    .nav { gap: var(--space-2); padding-inline: var(--space-sm) 0; }
     .nav__name { display: none; }
     nav { padding-right: var(--space-sm); }
   }

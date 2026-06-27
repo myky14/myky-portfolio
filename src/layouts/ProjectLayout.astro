@@ -1,0 +1,229 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import BaseLayout from './BaseLayout.astro';
+import Section from '../components/Section.astro';
+import Button from '../components/Button.astro';
+import ProjectVisual from '../components/ProjectVisual.astro';
+import Reveal from '../components/Reveal.astro';
+import { profile } from '../data/profile';
+
+type ProjectHeading = { depth: number; slug: string; text: string };
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+  previous?: CollectionEntry<'projects'> | null;
+  next?: CollectionEntry<'projects'> | null;
+  headings: ProjectHeading[];
+  readingMinutes: number;
+}
+
+const { project, previous = null, next = null, headings, readingMinutes } = Astro.props;
+const { data } = project;
+const sections = headings.filter((heading) => heading.depth === 2);
+---
+<BaseLayout title={`${data.title} — ${profile.displayName}`} description={data.description}>
+  <div class="reading-progress" role="progressbar" aria-label="Case study reading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
+
+  <article class="case-study">
+    <header class="project-hero">
+      <div class="project-hero__inner">
+        <Reveal>
+          <div class="project-hero__nav">
+            <a class="back-link" href="/projects">← Back to projects</a>
+            <button class="copy-link" type="button" data-copy-link aria-describedby="copy-status">Copy link <span aria-hidden="true">⧉</span></button>
+            <span class="sr-only" id="copy-status" aria-live="polite"></span>
+          </div>
+          <p class="eyebrow">Case study / {String(data.order).padStart(2, '0')}</p>
+          <h1>{data.title}</h1>
+          <p class="project-hero__description">{data.description}</p>
+          <div class="project-hero__context" aria-label="Project summary">
+            <span>{data.category}</span><span>{data.year}</span><span>{readingMinutes} min read</span>
+          </div>
+        </Reveal>
+        <Reveal delay={120}>
+          {data.cover ? <div data-motion-image><img class="project-cover" src={data.cover} alt={`${data.title} project cover`} /></div> : <div data-motion-image><ProjectVisual type={data.visual} title={data.title} /></div>}
+        </Reveal>
+      </div>
+    </header>
+
+    <Section class="project-overview" labelledby="project-overview-title">
+      <Reveal>
+        <div class="overview-heading">
+          <p class="eyebrow">At a glance</p>
+          <h2 id="project-overview-title">Project overview</h2>
+        </div>
+      </Reveal>
+      <dl class="metadata">
+        <div><dt>Role</dt><dd>{data.role}</dd></div>
+        <div><dt>Timeline</dt><dd>{data.duration} · {data.year}</dd></div>
+        <div><dt>Stack</dt><dd>{data.stack.join(' · ')}</dd></div>
+        <div><dt>Company</dt><dd>{data.company}</dd></div>
+        <div><dt>Status</dt><dd>{data.status}</dd></div>
+        <div><dt>Focus</dt><dd>{data.category}</dd></div>
+      </dl>
+      {(data.demo || data.github) && <div class="project-links">
+        {data.demo && <Button href={data.demo} label="View live project" external />}
+        {data.github && <Button href={data.github} label="View source" variant="text" external />}
+      </div>}
+    </Section>
+
+    <Section class="project-body" labelledby="case-study-content">
+      <h2 id="case-study-content" class="sr-only">Case study content</h2>
+      <div class="project-body__grid">
+        <aside class="reading-sidebar">
+          <div class="reading-sidebar__inner">
+            <div class="reading-time"><span>Reading time</span><strong>{readingMinutes} minutes</strong></div>
+            <nav aria-label="Table of contents">
+              <p>Contents</p>
+              <ol>
+                {sections.map((heading, index) => <li><a href={`#${heading.slug}`}><span>{String(index + 1).padStart(2, '0')}</span>{heading.text}</a></li>)}
+              </ol>
+            </nav>
+          </div>
+        </aside>
+        <div class="prose" data-case-content><slot /></div>
+      </div>
+    </Section>
+
+    <Section class="related-projects" labelledby="related-projects-title">
+      <Reveal>
+        <p class="eyebrow">Continue exploring</p>
+        <h2 id="related-projects-title">Related projects</h2>
+      </Reveal>
+      <nav class="project-pagination" aria-label="Project navigation">
+        {previous ? <a href={`/projects/${previous.data.slug}`}><span>Previous project</span><strong>← {previous.data.title}</strong><small>{previous.data.category}</small></a> : <a href="/projects"><span>Back to projects</span><strong>← Project archive</strong><small>View all case studies</small></a>}
+        {next ? <a href={`/projects/${next.data.slug}`}><span>Next project</span><strong>{next.data.title} →</strong><small>{next.data.category}</small></a> : <a href="/projects"><span>Next</span><strong>All projects →</strong><small>Return to the archive</small></a>}
+      </nav>
+    </Section>
+
+    <Section class="project-contact" labelledby="project-contact-title">
+      <Reveal>
+        <p class="eyebrow">Start a conversation</p>
+        <h2 id="project-contact-title">Have a question worth exploring?</h2>
+        <p>I’m open to data roles, thoughtful collaborations, and conversations about the work behind this case study.</p>
+        <Button href={`mailto:${profile.email}`} label="Get in touch" />
+      </Reveal>
+    </Section>
+  </article>
+
+  <script>
+    const progress = document.querySelector<HTMLElement>('.reading-progress');
+    const updateProgress = () => {
+      if (!progress) return;
+      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+      const value = scrollable > 0 ? Math.min(100, Math.max(0, (window.scrollY / scrollable) * 100)) : 0;
+      progress.style.setProperty('--reading-progress', `${value}%`);
+      progress.setAttribute('aria-valuenow', String(Math.round(value)));
+    };
+    let progressFrame = 0;
+    window.addEventListener('scroll', () => {
+      if (progressFrame) return;
+      progressFrame = window.requestAnimationFrame(() => {
+        updateProgress();
+        progressFrame = 0;
+      });
+    }, { passive: true });
+    updateProgress();
+
+    const copyButton = document.querySelector<HTMLButtonElement>('[data-copy-link]');
+    const copyStatus = document.getElementById('copy-status');
+    copyButton?.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(window.location.href);
+        copyButton.firstChild!.textContent = 'Copied ';
+        if (copyStatus) copyStatus.textContent = 'Page link copied to clipboard.';
+      } catch {
+        if (copyStatus) copyStatus.textContent = 'Unable to copy automatically. Copy the URL from your browser.';
+      }
+    });
+
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const contentBlocks = document.querySelectorAll<HTMLElement>('[data-case-content] > *');
+    if (!reducedMotion && 'IntersectionObserver' in window) {
+      const revealObserver = new IntersectionObserver((entries) => entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          revealObserver.unobserve(entry.target);
+        }
+      }), { threshold: .08 });
+      contentBlocks.forEach((block) => { block.dataset.revealReady = 'true'; revealObserver.observe(block); });
+    }
+  </script>
+</BaseLayout>
+<style>
+  .reading-progress { --reading-progress: 0%; position: fixed; z-index: 50; inset: 0 0 auto var(--sidebar-width); height: var(--space-1); pointer-events: none; }
+  .reading-progress span { display: block; width: var(--reading-progress); height: 100%; background: var(--color-accent); transition: width var(--duration-1) linear; }
+  .project-hero { padding: clamp(var(--space-10), 14vw, 13rem) var(--space-lg) var(--space-xl); border-bottom: var(--border-width) solid var(--color-line); }
+  .project-hero__inner { width: min(100%, var(--content-width)); margin-inline: auto; }
+  .project-hero__nav { display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-lg); }
+  .back-link, .copy-link { color: var(--color-muted); font: inherit; font-size: var(--font-size-1); letter-spacing: .06em; text-transform: uppercase; }
+  .back-link { transition: color var(--duration-1) var(--ease-standard), transform var(--duration-1) var(--ease-standard); }
+  .back-link:hover { color: var(--color-accent); transform: translateX(calc(var(--space-1) * -1)); }
+  .copy-link { display: inline-flex; align-items: center; gap: var(--space-2); padding: var(--space-2) 0; border: 0; border-bottom: var(--border-width) solid var(--color-line); background: transparent; cursor: pointer; transition: color var(--duration-1) var(--ease-standard), border-color var(--duration-1) var(--ease-standard); }
+  .copy-link:hover { color: var(--color-accent); border-color: var(--color-accent); }
+  h1 { max-width: 11ch; margin: var(--space-md) 0; font-size: var(--step-4); font-weight: 450; line-height: .82; letter-spacing: -.075em; text-wrap: balance; }
+  .project-hero__description { max-width: 44rem; margin: 0 0 var(--space-md); color: var(--color-muted); font-size: var(--step-1); }
+  .project-hero__context { display: flex; flex-wrap: wrap; gap: var(--space-4); margin-bottom: var(--space-lg); color: var(--color-muted); font-size: var(--font-size-1); letter-spacing: .1em; text-transform: uppercase; }
+  .project-hero__context span + span::before { content: '/'; margin-right: var(--space-4); color: var(--color-line); }
+  .project-cover { width: 100%; max-height: var(--measure); object-fit: cover; }
+  .overview-heading { display: grid; grid-template-columns: .7fr 1.3fr; gap: var(--space-lg); align-items: end; margin-bottom: var(--space-lg); }
+  .overview-heading h2, .related-projects h2 { max-width: 12ch; margin: 0; font-size: var(--step-3); font-weight: 500; line-height: 1; letter-spacing: -.055em; }
+  .metadata { display: grid; grid-template-columns: repeat(3, 1fr); margin: 0; border-top: var(--border-width) solid var(--color-line); }
+  .metadata div { min-height: 8rem; padding: var(--space-md) var(--space-sm) var(--space-md) 0; border-bottom: var(--border-width) solid var(--color-line); }
+  .metadata dt { margin-bottom: var(--space-2); color: var(--color-muted); font-size: var(--font-size-1); font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+  .metadata dd { max-width: 22rem; margin: 0; color: var(--color-text); font-size: var(--step-0); }
+  .project-links { display: flex; align-items: center; gap: var(--space-md); margin-top: var(--space-md); }
+  .project-body__grid { display: grid; grid-template-columns: minmax(13rem,.35fr) minmax(0,1fr); gap: var(--space-lg); align-items: start; }
+  .reading-sidebar { min-width: 0; }
+  .reading-sidebar__inner { position: sticky; top: var(--space-md); }
+  .reading-time { display: grid; gap: var(--space-1); padding-bottom: var(--space-md); border-bottom: var(--border-width) solid var(--color-line); }
+  .reading-time span, .reading-sidebar nav > p { margin: 0; color: var(--color-muted); font-size: var(--font-size-1); letter-spacing: .1em; text-transform: uppercase; }
+  .reading-time strong { font-size: var(--step-0); font-weight: 500; }
+  .reading-sidebar nav { margin-top: var(--space-md); }
+  .reading-sidebar ol { display: grid; gap: var(--space-2); margin: var(--space-sm) 0 0; padding: 0; list-style: none; }
+  .reading-sidebar a { display: grid; grid-template-columns: var(--space-6) 1fr; gap: var(--space-2); padding-block: var(--space-1); color: var(--color-muted); font-size: var(--font-size-2); transition: color var(--duration-1) var(--ease-standard), transform var(--duration-1) var(--ease-standard); }
+  .reading-sidebar a span { color: var(--color-line); font-size: var(--font-size-1); }
+  .reading-sidebar a:hover { color: var(--color-accent); transform: translateX(var(--space-1)); }
+  .prose { width: min(100%, var(--measure)); }
+  .prose :global(h2) { scroll-margin-top: var(--space-lg); margin: var(--space-xl) 0 var(--space-md); font-size: var(--step-2); font-weight: 500; line-height: 1.08; letter-spacing: -.04em; }
+  .prose :global(h2:first-child) { margin-top: 0; }
+  .prose :global(p), .prose :global(li) { color: var(--color-muted); }
+  .prose :global(p) { margin: 0 0 var(--space-md); }
+  .prose :global(ul), .prose :global(ol) { margin: 0 0 var(--space-md); padding-left: var(--space-5); }
+  .prose :global(li) { margin-bottom: var(--space-2); padding-left: var(--space-1); }
+  .prose :global(img) { width: 100%; margin-block: var(--space-lg); }
+  .prose :global(a) { color: var(--color-accent); text-decoration: underline; text-underline-offset: var(--space-1); }
+  :global([data-case-content] > [data-reveal-ready]) { opacity: 0; transform: translateY(var(--space-4)); transition: opacity var(--duration-4) var(--ease-standard), transform var(--duration-4) var(--ease-standard); }
+  :global([data-case-content] > [data-reveal-ready].is-visible) { opacity: 1; transform: none; }
+  .related-projects h2 { margin: var(--space-sm) 0 var(--space-lg); }
+  .project-pagination { display: grid; grid-template-columns: 1fr 1fr; border-top: var(--border-width) solid var(--color-line); }
+  .project-pagination a { display: grid; align-content: end; min-height: 14rem; padding: var(--space-md); transition: color var(--duration-1) var(--ease-standard), background var(--duration-2) var(--ease-standard), transform var(--duration-1) var(--ease-standard); }
+  .project-pagination a + a { border-left: var(--border-width) solid var(--color-line); text-align: right; }
+  .project-pagination a:hover { background: var(--surface-1); color: var(--color-accent); transform: translateY(calc(var(--space-1) * -1)); }
+  .project-pagination span, .project-pagination small { color: var(--color-muted); font-size: var(--font-size-1); letter-spacing: .1em; text-transform: uppercase; }
+  .project-pagination strong { margin-block: var(--space-2); font-size: var(--step-1); font-weight: 500; }
+  .project-contact h2 { max-width: 13ch; margin: var(--space-md) 0; font-size: var(--step-3); font-weight: 500; line-height: 1; letter-spacing: -.055em; }
+  .project-contact :global(.reveal > p:not(.eyebrow)) { max-width: 36rem; margin: 0 0 var(--space-md); color: var(--color-muted); }
+  @media (max-width: 780px) {
+    .reading-progress { left: 0; top: var(--nav-height); }
+    .project-hero { padding: var(--space-xl) var(--space-md); }
+    .overview-heading, .project-body__grid { grid-template-columns: 1fr; }
+    .metadata { grid-template-columns: repeat(2, 1fr); }
+    .reading-sidebar__inner { position: static; }
+    .reading-time { grid-template-columns: auto 1fr; align-items: baseline; }
+    .reading-sidebar nav { overflow-x: auto; padding-bottom: var(--space-sm); }
+    .reading-sidebar ol { display: flex; width: max-content; }
+    .reading-sidebar a { grid-template-columns: auto auto; padding-right: var(--space-sm); white-space: nowrap; }
+  }
+  @media (max-width: 520px) {
+    .project-hero__nav { align-items: flex-start; }
+    .project-hero__context { gap: var(--space-2); }
+    .project-hero__context span + span::before { margin-right: var(--space-2); }
+    .metadata, .project-pagination { grid-template-columns: 1fr; }
+    .metadata div { min-height: 0; }
+    .project-pagination a + a { border-top: var(--border-width) solid var(--color-line); border-left: 0; text-align: left; }
+    .project-pagination a { min-height: 10rem; padding-inline: 0; }
+    .project-links { align-items: flex-start; flex-direction: column; }
+  }
+  @media (prefers-reduced-motion: reduce) { :global([data-case-content] > [data-reveal-ready]) { opacity: 1; transform: none; } }
+</style>
