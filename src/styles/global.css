@@ -30,7 +30,7 @@ img, svg { display: block; max-width: 100%; }
 .js .reveal[data-reveal-ready] [data-motion-image] { clip-path: inset(0 0 100% 0); transition: clip-path var(--duration-4) var(--ease-enter); }
 .js .reveal[data-reveal-ready].is-visible [data-motion-image] { clip-path: inset(0); }
 
-@keyframes page-enter { from { opacity: 0; } }
+@keyframes page-enter { from { opacity: 0; } to { opacity: 1; } }
 
 @media (max-width: 780px) { html { scroll-padding-top: var(--nav-height); } .site-main { margin-left: 0; padding-top: var(--nav-height); } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation-duration: var(--duration-instant) !important; animation-iteration-count: 1 !important; transition-duration: var(--duration-instant) !important; } [data-motion-image] { opacity: 1; transform: none; clip-path: none !important; } }

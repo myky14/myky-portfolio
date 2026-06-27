@@ -5,6 +5,7 @@ import Heading from '../components/Heading.astro';
 import Button from '../components/Button.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import Reveal from '../components/Reveal.astro';
+import HeroMotionShape from '../components/HeroMotionShape.astro';
 import { profile } from '../data/profile';
 import { experience } from '../data/experience';
 import { getFeaturedProjects } from '../lib/projects';
@@ -13,14 +14,14 @@ const projects = await getFeaturedProjects();
 ---
 <BaseLayout>
   <section class="hero" id="home" aria-labelledby="hero-title">
-    <div class="hero__orb" aria-hidden="true"></div>
+    <HeroMotionShape />
     <div class="hero__top"><p class="eyebrow">Portfolio / 2026</p><p>Based in {profile.location}<br />Available for opportunities</p></div>
     <div class="hero__main">
-      <Reveal><p class="hero__intro">Hello, I’m</p><h1 id="hero-title"><span class="hero__name-line">Ky</span><span class="hero__name-line hero__name-line--outline">Nguyen.</span></h1></Reveal>
-      <Reveal delay={140} class="hero__summary">
+      <div class="hero__identity"><p class="hero__intro">Hello, I’m</p><h1 id="hero-title" aria-label="Ky Nguyen"><span class="hero__name-line">KY</span><span class="hero__name-line hero__name-line--outline">NGUYEN</span></h1></div>
+      <div class="hero__summary hero__animated-panel">
         <dl class="hero__facts"><div><dt>Role</dt><dd>{profile.role}</dd></div><div><dt>Location</dt><dd>{profile.location} / ICT</dd></div><div><dt>Contact</dt><dd><a href={`mailto:${profile.email}`}>Email me ↗</a></dd></div></dl>
         <p>{profile.summary}</p><Button href="#projects" label="View selected work" />
-      </Reveal>
+      </div>
     </div>
     <div class="hero__foot"><span>Data / Decisions / Clarity</span><a href="#projects">Scroll to explore <i aria-hidden="true">↓</i></a></div>
   </section>
@@ -68,9 +69,10 @@ const projects = await getFeaturedProjects();
   .hero__top > p:last-child { margin: 0; text-align: right; }
   .hero__main { position: relative; z-index: 2; display: grid; grid-template-columns: minmax(0,1.45fr) minmax(20rem,.55fr); align-items: end; gap: clamp(var(--space-7),8vw,10rem); width: min(100%, var(--content-width)); margin-block: clamp(var(--space-8),10vh,var(--space-10)); margin-inline: auto; }
   .hero__intro { margin: 0 0 var(--space-sm); color: var(--color-muted); font-size: var(--step-0); letter-spacing: .04em; }
-  h1 { margin: 0; font-size: var(--font-size-display); font-weight: 450; line-height: .72; letter-spacing: -.09em; }
+  h1 { margin: 0; max-width: 100%; font-size: clamp(4rem, 9.5vw, 10.5rem); font-weight: 900; font-synthesis: weight; line-height: .82; letter-spacing: -.06em; text-transform: uppercase; }
   .hero__name-line { display: block; width: fit-content; }
-  .hero__name-line--outline { color: transparent; -webkit-text-stroke: var(--border-width) var(--color-muted); }
+  .hero__name-line:not(.hero__name-line--outline) { text-shadow: 0 0 1px currentColor; }
+  .hero__name-line--outline { color: transparent; -webkit-text-stroke: 1.5px color-mix(in oklab, var(--color-text) 68%, transparent); opacity: .92; text-shadow: 0 0 1px rgba(238, 242, 240, .18); }
   .hero__summary { padding-bottom: var(--space-1); }
   .hero__summary > p { max-width: 29rem; margin: var(--space-md) 0; color: var(--color-muted); font-size: var(--step-1); line-height: 1.45; }
   :global(.hero__facts) { display: grid; gap: var(--space-2); margin: 0; padding: 0 0 var(--space-md); border-bottom: var(--border-width) solid var(--color-line); }
@@ -85,9 +87,6 @@ const projects = await getFeaturedProjects();
   .hero__foot a::after { content: ''; position: absolute; inset: auto 0 0; height: var(--border-width); background: var(--color-accent); transform: scaleX(0); transform-origin: right; transition: transform var(--duration-3) var(--ease-standard); }
   .hero__foot a:hover::after { transform: scaleX(1); transform-origin: left; }
   .hero__foot i { display: inline-block; margin-left: var(--space-2); color: var(--color-accent); font-style: normal; }
-  .hero__orb { position: absolute; width: clamp(15rem,35vw,34rem); aspect-ratio: 1; top: 12%; right: 8%; border: var(--border-width) solid rgba(114,217,199,.14); border-radius: var(--radius-round); background: radial-gradient(circle at 38% 35%, rgba(114,217,199,.11), transparent 58%); filter: blur(.2px); }
-  .hero__orb::before, .hero__orb::after { content: ''; position: absolute; inset: 12%; border: var(--border-width) solid rgba(114,217,199,.09); border-radius: var(--radius-round); }
-  .hero__orb::after { inset: 25%; background: rgba(103,232,212,.035); }
   :global(.heading-copy) { max-width: 32rem; margin: var(--space-md) 0 0; color: var(--color-muted); }
   .projects { margin-top: var(--space-lg); }
   .projects__archive { display: flex; justify-content: flex-end; padding-top: var(--space-md); border-top: var(--border-width) solid var(--color-line); }
@@ -115,16 +114,13 @@ const projects = await getFeaturedProjects();
   footer a { color: var(--color-text); }
   @media (max-width: 980px) { .hero__main { grid-template-columns: 1fr; gap: var(--space-lg); } .hero__summary { max-width: 32rem; } .about__grid, .resume__grid { grid-template-columns: 1fr; } }
   @media (max-width: 780px) { .hero { min-height: calc(100vh - var(--nav-height)); min-height: calc(100svh - var(--nav-height)); padding-inline: var(--space-md); } .hero__top .eyebrow { display: none; } .hero__top { justify-content: flex-end; } h1 { line-height: .82; } .hero__foot { margin-top: var(--space-lg); } :global(.timeline__item) { grid-template-columns: 1fr; gap: var(--space-2); } .toolbox ul { grid-template-columns: repeat(2,1fr); } footer { padding-inline: var(--space-md); flex-direction: column; } }
-  @media (max-width: 480px) { h1 { font-size: clamp(var(--font-size-8), 25vw, 7rem); } .hero__top > p:last-child { font-size: var(--font-size-1); } .contact__email { font-size: var(--font-size-2); } .contact__links { flex-direction: column; align-items: flex-start; } }
+  @media (max-width: 480px) { h1 { font-size: clamp(3.5rem, 20vw, 6rem); letter-spacing: -.045em; } .hero__top > p:last-child { font-size: var(--font-size-1); } .contact__email { font-size: var(--font-size-2); } .contact__links { flex-direction: column; align-items: flex-start; } }
   @media (prefers-reduced-motion: no-preference) {
     :global(.js) .hero__intro { animation: intro-in var(--duration-4) var(--ease-enter) var(--motion-stagger-1) both; }
     :global(.js) .hero__name-line { animation: name-in var(--duration-4) var(--ease-enter) var(--motion-stagger-1) both; }
     :global(.js) .hero__name-line--outline { animation-delay: var(--motion-stagger-2); }
-    :global(.js) .hero__facts > div { animation: intro-in var(--duration-3) var(--ease-enter) both; }
-    :global(.js) .hero__facts > div:nth-child(1) { animation-delay: var(--motion-stagger-1); }
-    :global(.js) .hero__facts > div:nth-child(2) { animation-delay: var(--motion-stagger-2); }
-    :global(.js) .hero__facts > div:nth-child(3) { animation-delay: var(--motion-stagger-3); }
+    :global(.js) .hero__animated-panel { animation: intro-in var(--duration-4) var(--ease-enter) var(--motion-stagger-3) both; }
   }
-  @keyframes intro-in { from { opacity: 0; transform: translateY(var(--space-3)); } }
-  @keyframes name-in { from { opacity: 0; transform: translateY(var(--space-5)); } }
+  @keyframes intro-in { from { opacity: 0; transform: translateY(var(--space-3)); } to { opacity: 1; transform: none; } }
+  @keyframes name-in { from { opacity: 0; transform: translateY(var(--space-5)); } to { opacity: 1; transform: none; } }
 </style>

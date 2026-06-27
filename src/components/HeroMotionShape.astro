@@ -1,0 +1,172 @@
+<div class="hero-motion" data-hero-shape aria-hidden="true">
+  <div class="hero-motion__tilt">
+    <div class="torus">
+      <span class="torus__ring torus__ring--1"></span>
+      <span class="torus__ring torus__ring--2"></span>
+      <span class="torus__ring torus__ring--3"></span>
+      <span class="torus__ring torus__ring--4"></span>
+      <span class="torus__ring torus__ring--5"></span>
+      <span class="torus__ring torus__ring--6"></span>
+      <span class="torus__ring torus__ring--7"></span>
+      <span class="torus__ring torus__ring--8"></span>
+      <span class="torus__core"></span>
+      <span class="torus__node torus__node--1"></span>
+      <span class="torus__node torus__node--2"></span>
+    </div>
+  </div>
+</div>
+
+<script>
+  const shape = document.querySelector<HTMLElement>('[data-hero-shape]');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const finePointer = window.matchMedia('(pointer: fine)').matches;
+
+  if (shape && !reducedMotion && finePointer) {
+    let frame = 0;
+    let currentX = 0;
+    let currentY = 0;
+    let targetX = 0;
+    let targetY = 0;
+    let settleTimer = 0;
+
+    const render = () => {
+      currentX += (targetX - currentX) * 0.08;
+      currentY += (targetY - currentY) * 0.08;
+      shape.style.setProperty('--shape-x', `${(currentX * 8).toFixed(2)}px`);
+      shape.style.setProperty('--shape-y', `${(currentY * 8).toFixed(2)}px`);
+      shape.style.setProperty('--shape-rotate-x', `${(currentY * -6).toFixed(2)}deg`);
+      shape.style.setProperty('--shape-rotate-y', `${(currentX * 8).toFixed(2)}deg`);
+
+      if (Math.abs(targetX - currentX) > 0.002 || Math.abs(targetY - currentY) > 0.002) {
+        frame = window.requestAnimationFrame(render);
+      } else {
+        frame = 0;
+      }
+    };
+
+    const requestRender = () => {
+      if (!frame) frame = window.requestAnimationFrame(render);
+    };
+
+    window.addEventListener('pointermove', (event) => {
+      targetX = (event.clientX / window.innerWidth - 0.5) * 2;
+      targetY = (event.clientY / window.innerHeight - 0.5) * 2;
+      requestRender();
+      window.clearTimeout(settleTimer);
+      settleTimer = window.setTimeout(() => {
+        targetX = 0;
+        targetY = 0;
+        requestRender();
+      }, 180);
+    }, { passive: true });
+
+    document.documentElement.addEventListener('pointerleave', () => {
+      targetX = 0;
+      targetY = 0;
+      requestRender();
+    }, { passive: true });
+  }
+</script>
+
+<style>
+  .hero-motion {
+    --shape-x: 0px;
+    --shape-y: 0px;
+    --shape-rotate-x: 0deg;
+    --shape-rotate-y: 0deg;
+    position: absolute;
+    z-index: 1;
+    top: 50%;
+    right: clamp(var(--space-4), 6vw, var(--space-10));
+    width: clamp(18rem, 38vw, 38rem);
+    aspect-ratio: 1;
+    pointer-events: none;
+    opacity: .56;
+    transform: translateY(-50%);
+    perspective: 60rem;
+  }
+
+  .hero-motion__tilt {
+    width: 100%;
+    height: 100%;
+    transform: translate3d(var(--shape-x), var(--shape-y), 0) rotateX(var(--shape-rotate-x)) rotateY(var(--shape-rotate-y));
+    transform-style: preserve-3d;
+    will-change: transform;
+  }
+
+  .torus {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+  }
+
+  .torus::before,
+  .torus::after {
+    content: '';
+    position: absolute;
+    inset: 20%;
+    border-radius: var(--radius-round);
+    background: radial-gradient(ellipse at center, rgba(114, 217, 199, .13), rgba(114, 217, 199, .04) 42%, transparent 70%);
+  }
+
+  .torus::after {
+    inset: 32%;
+    background: radial-gradient(circle, transparent 22%, rgba(114, 217, 199, .1) 32%, transparent 68%);
+    box-shadow: inset 0 0 var(--space-8) rgba(114, 217, 199, .05);
+  }
+
+  .torus__ring {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 78%;
+    height: 32%;
+    border: 1.25px solid rgba(114, 217, 199, .42);
+    border-radius: var(--radius-round);
+    transform-style: preserve-3d;
+    backface-visibility: visible;
+  }
+
+  .torus__ring--1 { transform: translate(-50%, -50%) rotateX(62deg) rotateY(0deg) rotateZ(0deg); }
+  .torus__ring--2 { width: 80%; transform: translate(-50%, -50%) rotateX(62deg) rotateY(20deg) rotateZ(22deg); opacity: .88; }
+  .torus__ring--3 { width: 80%; transform: translate(-50%, -50%) rotateX(62deg) rotateY(-20deg) rotateZ(-22deg); opacity: .82; }
+  .torus__ring--4 { width: 76%; height: 30%; transform: translate(-50%, -50%) rotateX(74deg) rotateY(34deg) rotateZ(48deg); opacity: .68; }
+  .torus__ring--5 { width: 76%; height: 30%; transform: translate(-50%, -50%) rotateX(50deg) rotateY(-34deg) rotateZ(-48deg); opacity: .62; }
+  .torus__ring--6 { width: 84%; height: 35%; transform: translate(-50%, -50%) rotateX(68deg) rotateY(14deg) rotateZ(72deg); opacity: .5; }
+  .torus__ring--7 { width: 84%; height: 35%; transform: translate(-50%, -50%) rotateX(56deg) rotateY(-14deg) rotateZ(-72deg); opacity: .44; }
+  .torus__ring--8 { width: 70%; height: 27%; border-width: var(--focus-width); transform: translate(-50%, -50%) rotateX(64deg) rotateY(38deg) rotateZ(90deg); opacity: .3; }
+
+  .torus__core {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 25%;
+    aspect-ratio: 1;
+    border: var(--border-width) solid rgba(114, 217, 199, .22);
+    border-radius: var(--radius-round);
+    background: radial-gradient(circle, rgba(8, 11, 12, .72) 0 34%, rgba(114, 217, 199, .08) 38%, transparent 68%);
+    transform: translate(-50%, -50%) rotateX(62deg);
+    box-shadow: 0 0 var(--space-7) rgba(114, 217, 199, .08);
+  }
+
+  .torus__node {
+    position: absolute;
+    width: var(--space-2);
+    aspect-ratio: 1;
+    border-radius: var(--radius-round);
+    background: var(--color-accent);
+    box-shadow: 0 0 var(--space-4) var(--color-accent);
+  }
+
+  .torus__node--1 { top: 36%; left: 17%; opacity: .72; }
+  .torus__node--2 { right: 16%; bottom: 38%; opacity: .5; }
+
+  @media (max-width: 780px) {
+    .hero-motion { display: none; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-motion__tilt { transform: none; transition: none; }
+  }
+</style>

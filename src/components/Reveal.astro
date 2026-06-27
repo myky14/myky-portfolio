@@ -21,6 +21,6 @@ const { delay = 0, class: className = '' } = Astro.props;
 <style>
   .reveal { opacity: 1; transform: none; }
   :global(.js) .reveal[data-reveal-ready] { opacity: 0; transform: translateY(var(--motion-distance-md)); transition: opacity var(--duration-4) var(--ease-enter), transform var(--duration-4) var(--ease-enter); transition-delay: var(--delay); }
-  .reveal.is-visible { opacity: 1; transform: translateY(0); }
+  :global(.js) .reveal[data-reveal-ready].is-visible, .reveal.is-visible { opacity: 1; transform: translateY(0); }
   @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; } }
 </style>

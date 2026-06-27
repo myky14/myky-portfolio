@@ -1,71 +1,78 @@
 ---
-title: Retail Performance Lens
+title: Retail Sales Analysis
 slug: retail-performance-lens
-description: A decision-focused analysis that turns multi-store transaction data into a clear view of revenue, margin, and product performance.
+description: A draft portfolio case study exploring how transaction data can be cleaned, modeled, and presented for practical retail performance analysis.
 year: 2026
 role: Data Analyst
-company: Independent Case Study
-duration: 3 weeks
-status: Complete
+company: Independent Learning Project
+duration: To be confirmed
+status: Draft
 stack:
   - Power BI
   - SQL
   - DAX
 featured: true
-github: https://github.com/myky14
 order: 1
 category: Sales intelligence
-outcome: Identified high-volume, low-margin categories and seasonal opportunities for a more profitable product mix.
 visual: retail
 theme: mint
 ---
 
 ## Overview
 
-This case study explores how transaction-level retail data can be shaped into a concise view of commercial performance. It is structured around the decisions a store or category manager needs to make, rather than around charts alone.
+This draft case study is designed to demonstrate an end-to-end junior data analyst workflow using retail transaction data. The finished version will document how the data was assessed, cleaned, modeled, analyzed, and communicated without presenting unverified business impact.
 
 ## Problem
 
-Sales totals provided only a partial picture. The analysis needed to reveal where volume, margin, seasonality, and product mix were working together—or pulling in different directions.
+Transaction exports are often difficult to use directly because they may contain inconsistent categories, missing values, duplicate records, and unclear metric definitions. The project frames a realistic analysis question: how can raw sales records be converted into a dependable view of performance that a non-technical stakeholder could interpret?
 
 ## Objectives
 
-- Establish a dependable view of revenue and margin.
-- Compare performance across stores and product categories.
-- Identify patterns that could inform inventory and promotion decisions.
+- Define reproducible sales and profitability measures from the available fields.
+- Check data quality before interpreting trends or comparing segments.
+- Explore performance across time, location, and product dimensions where the dataset supports it.
+- Present findings with enough context to separate evidence from recommendation.
 
 ## Dataset
 
-The working dataset represents anonymized retail transactions across multiple stores, categories, and reporting periods. Production case studies can document source, scale, field definitions, and data-quality constraints here.
+TODO: Replace this section with the real dataset source, license, row count, date coverage, grain, important fields, and known limitations. Confirm that the data can be shared publicly and remove or anonymize sensitive fields where necessary.
 
 ## Process
 
-The workflow covered validation, cleaning, exploratory analysis, metric definition, and iterative dashboard design. Each stage was checked against the business question before moving forward.
+The intended workflow begins with structural profiling and validation, followed by cleaning rules that can be reproduced in code or query steps. Exploratory analysis will then test whether comparisons are meaningful before any dashboard measures or recommendations are finalized.
+
+Planned documentation for the completed case study includes:
+
+- checks for missing values, duplicates, invalid types, and inconsistent labels;
+- explicit metric definitions and reconciliation totals;
+- exploratory comparisons at appropriate levels of detail;
+- a small set of visuals selected for the decision question;
+- a final validation pass against source data.
 
 ## Architecture
 
-Future projects can place a pipeline diagram, data model, or system overview in this section.
+The final project will document the actual path from source file or database tables through transformation, analysis, and presentation. The architecture description will distinguish raw data, cleaned tables, calculated measures, and reporting outputs.
 
 ## Implementation
 
-The implementation separated reusable measures from presentation logic and organized the report around progressive levels of detail: portfolio, store, category, and product.
+Implementation notes will explain the real SQL queries, Python notebooks, spreadsheet steps, or BI model used in the completed analysis. Reusable calculations will be separated from display choices so readers can inspect how each reported value was produced.
 
 ## Challenges
 
-The main challenge was distinguishing meaningful shifts from changes caused by product mix and uneven transaction coverage.
+Likely analytical risks include incomplete transaction coverage, inconsistent category labels, changing product mix, and comparisons across periods with different levels of activity. The final case study will report only the challenges actually encountered and how they affected interpretation.
 
 ## Results
 
-The analysis highlighted categories where strong volume concealed weak margin and identified seasonal windows with potential for better assortment planning.
+TODO: Replace this section with findings verified against the completed analysis. Include enough context to show the comparison period, segment definition, and evidence behind each observation. Do not state financial or operational impact unless it was measured.
 
 ## Metrics
 
-Production-ready case studies can add validated before-and-after measures, model accuracy, processing time, or business impact here.
+No quantitative claims are included in this draft. The completed section should define each reported metric, its unit, calculation, filtering assumptions, and relevant time period. Remove the section if the project does not produce meaningful verified metrics.
 
 ## Gallery
 
-Supporting charts, report screens, and process artifacts can be added here as the project develops.
+TODO: Add only real project artifacts, such as a data-quality summary, model diagram, query excerpt, or final dashboard screen. Provide descriptive alt text and avoid exposing private data.
 
 ## Lessons Learned
 
-A useful analytical product needs a clear decision path. Fewer, better-contextualized metrics proved more valuable than a broad collection of disconnected views.
+The final reflection should identify what changed in the analysis after validation, which technical choices were effective, and what would be improved in a second iteration. This section will be completed from actual project notes rather than inferred outcomes.
