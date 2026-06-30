@@ -1,6 +1,13 @@
 import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
 
+const seoSchema = z.object({
+  title: z.string().optional(),
+  description: z.string().optional(),
+  image: z.string().optional(),
+  keywords: z.array(z.string()).optional(),
+}).optional();
+
 const projects = defineCollection({
   loader: glob({
     pattern: '**/*.{md,mdx}',
@@ -14,6 +21,7 @@ const projects = defineCollection({
     order: z.number().int().positive(),
     title: z.string(),
     subtitle: z.string(),
+    seo: seoSchema,
     tags: z.array(z.string()).min(1),
     github: z.string().url().optional(),
     demo: z.string().url().optional(),
@@ -34,9 +42,11 @@ const pages = defineCollection({
     page_id: z.literal('home'),
     language: z.enum(['en', 'vi']),
     seo: z.object({
-      title: z.string(),
-      description: z.string(),
-    }),
+      title: z.string().optional(),
+      description: z.string().optional(),
+      image: z.string().optional(),
+      keywords: z.array(z.string()).optional(),
+    }).optional(),
     hero: z.object({
       eyebrow: z.string(),
       greeting: z.string(),

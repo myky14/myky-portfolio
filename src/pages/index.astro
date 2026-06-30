@@ -9,6 +9,7 @@ import HeroMotionShape from '../components/HeroMotionShape.astro';
 import { getTranslations, getLocalizedPath, type Locale } from '../i18n/config';
 import { getHomeContent } from '../lib/pages';
 import { getFeaturedProjects } from '../lib/projects';
+import { absoluteUrl, getHomeSeo } from '../lib/seo';
 
 interface Props { locale?: Locale }
 const locale = Astro.props.locale ?? 'en';
@@ -17,10 +18,22 @@ const { profile, home: homeUi } = t;
 const home = await getHomeContent(locale);
 const projects = await getFeaturedProjects(locale);
 const projectPath = getLocalizedPath('/projects', locale);
+const seo = getHomeSeo(home, homeUi.meta.title, homeUi.meta.description);
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: profile.fullName,
+  alternateName: profile.displayName,
+  jobTitle: profile.role,
+  url: absoluteUrl(getLocalizedPath('/', locale), Astro.site),
+  email: `mailto:${profile.email}`,
+  sameAs: [profile.linkedin, profile.github],
+  knowsAbout: profile.tools,
+};
 // Enable when the localized PDF has been added to public/.
 const resumeAvailable = false;
 ---
-<BaseLayout locale={locale} title={home.seo.title} description={home.seo.description}>
+<BaseLayout locale={locale} title={seo.title} description={seo.description} image={seo.image} keywords={seo.keywords} {structuredData}>
   <section class="hero" id="home" aria-labelledby="hero-title">
     <HeroMotionShape />
     <div class="hero__top"><p class="eyebrow">{home.hero.eyebrow}</p><p>{home.hero.location}<br />{home.hero.availability}</p></div>

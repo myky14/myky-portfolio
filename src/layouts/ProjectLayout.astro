@@ -9,6 +9,7 @@ import Reveal from '../components/Reveal.astro';
 import { getLocalizedPath, getTranslations, type Locale } from '../i18n/config';
 import { getProjectMedia } from '../lib/projectMedia';
 import { getProjectById, getProjectVisualType } from '../lib/projects';
+import { absoluteUrl, getProjectSeo } from '../lib/seo';
 
 type ProjectHeading = { depth: number; slug: string; text: string };
 
@@ -36,6 +37,23 @@ const alternatePath = getLocalizedPath(`/projects/${data.project_id}`, otherLoca
 const projectHref = (projectId: string) => getLocalizedPath(`/projects/${projectId}`, locale);
 const visualType = getProjectVisualType(project);
 const media = getProjectMedia(data.project_id);
+const seo = getProjectSeo(project, profile.displayName);
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'CreativeWork',
+  name: data.title,
+  description: seo.description,
+  url: absoluteUrl(getLocalizedPath(`/projects/${data.project_id}`, locale), Astro.site),
+  inLanguage: locale,
+  author: {
+    '@type': 'Person',
+    name: profile.fullName,
+    url: absoluteUrl(getLocalizedPath('/', locale), Astro.site),
+  },
+  keywords: data.tags,
+  ...(data.course ? { educationalLevel: data.course } : {}),
+  ...((data.github || data.demo) ? { sameAs: [data.github, data.demo].filter(Boolean) } : {}),
+};
 const projectType = data.tier === 'featured'
   ? locale === 'vi' ? 'Dự án nổi bật' : 'Featured project'
   : data.tier === 'pillar'
@@ -49,7 +67,7 @@ const metaItems = [
   data.status && { label: t.status, value: data.status },
 ].filter(Boolean) as { label: string; value: string }[];
 ---
-<BaseLayout {locale} {alternatePath} title={`${data.title} — ${profile.displayName}`} description={data.subtitle}>
+<BaseLayout {locale} {alternatePath} title={seo.title} description={seo.description} image={seo.image} keywords={seo.keywords ?? data.tags} ogType="article" {structuredData}>
   <div class="reading-progress" role="progressbar" aria-label={t.progress} aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
 
   <article class="case-study">

@@ -1,18 +1,38 @@
 ---
 import '../styles/global.css';
 import Nav from '../components/Nav.astro';
-import { getLocalizedPath, getTranslations, type Locale } from '../i18n/config';
+import { getTranslations, type Locale } from '../i18n/config';
+import { getAlternateUrls, getCanonicalUrl, resolveSeoImage, siteName } from '../lib/seo';
 
-interface Props { title?: string; description?: string; locale?: Locale; alternatePath?: string; }
+interface Props {
+  title?: string;
+  description?: string;
+  locale?: Locale;
+  alternatePath?: string;
+  image?: string;
+  keywords?: string[];
+  robots?: string;
+  ogType?: 'website' | 'article';
+  structuredData?: Record<string, unknown> | Record<string, unknown>[];
+}
+
 const locale = Astro.props.locale ?? 'en';
 const { profile, common, home } = getTranslations(locale);
 const {
-  title = home.meta.title, description = home.meta.description, alternatePath,
+  title = home.meta.title,
+  description = home.meta.description,
+  alternatePath,
+  image,
+  keywords,
+  robots = 'index, follow',
+  ogType = 'website',
+  structuredData,
 } = Astro.props;
-const canonicalURL = new URL(Astro.url.pathname, Astro.site);
-const otherPath = alternatePath ?? getLocalizedPath(Astro.url.pathname, locale === 'en' ? 'vi' : 'en');
-const enURL = new URL(locale === 'en' ? Astro.url.pathname : otherPath, Astro.site);
-const viURL = new URL(locale === 'vi' ? Astro.url.pathname : otherPath, Astro.site);
+const canonicalURL = getCanonicalUrl(Astro.url.pathname, Astro.site);
+const alternateUrls = getAlternateUrls(Astro.url.pathname, locale, alternatePath, Astro.site);
+const ogImage = resolveSeoImage({ image }, Astro.site);
+const keywordsContent = keywords?.filter(Boolean).join(', ');
+const jsonLd = structuredData ? JSON.stringify(structuredData).replace(/</g, '\\u003c') : '';
 ---
 <!doctype html>
 <html lang={locale}>
@@ -22,21 +42,29 @@ const viURL = new URL(locale === 'vi' ? Astro.url.pathname : otherPath, Astro.si
     <meta name="generator" content={Astro.generator} />
     <meta name="description" content={description} />
     <meta name="author" content={profile.fullName} />
+    <meta name="robots" content={robots} />
+    {keywordsContent && <meta name="keywords" content={keywordsContent} />}
     <meta name="theme-color" content="#080b0c" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="canonical" href={canonicalURL} />
-    <link rel="alternate" hreflang="en" href={enURL} />
-    <link rel="alternate" hreflang="vi" href={viURL} />
-    <link rel="alternate" hreflang="x-default" href={enURL} />
-    <meta property="og:type" content="website" />
+    <link rel="alternate" hreflang="en" href={alternateUrls.en} />
+    <link rel="alternate" hreflang="vi" href={alternateUrls.vi} />
+    <link rel="alternate" hreflang="x-default" href={alternateUrls.default} />
+    <meta property="og:type" content={ogType} />
     <meta property="og:url" content={canonicalURL} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:site_name" content={`${profile.displayName} Portfolio`} />
+    <meta property="og:site_name" content={siteName} />
     <meta property="og:locale" content={locale === 'vi' ? 'vi_VN' : 'en_US'} />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:locale:alternate" content={locale === 'vi' ? 'en_US' : 'vi_VN'} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:alt" content={title} />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content={title} />
+    {jsonLd && <script is:inline type="application/ld+json" set:html={jsonLd} />}
     <script is:inline>document.documentElement.classList.add('js');</script>
     <title>{title}</title>
   </head>
