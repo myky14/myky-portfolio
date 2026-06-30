@@ -1,19 +1,8 @@
 ---
 import { render, type CollectionEntry } from 'astro:content';
 import ProjectLayout from '../../../layouts/ProjectLayout.astro';
+import { splitProjectContent } from '../../../lib/projectContent';
 import { getAdjacentProjects, getProjects } from '../../../lib/projects';
-
-const splitSupplementaryHtml = (project: CollectionEntry<'projects'>) => {
-  const html = project.rendered?.html ?? '';
-  if (project.data.project_id !== 'change-management-tiki') return { contentHtml: html, supplementaryHtml: '' };
-  const parts = html.split(/<hr\s*\/?>/i);
-  return {
-    contentHtml: parts[0] ?? html,
-    supplementaryHtml: parts.slice(1).join('<hr />').trim(),
-  };
-};
-
-const isSupplementaryHeading = (text: string) => /^case study phụ/i.test(text);
 
 export async function getStaticPaths() {
   const projects = await getProjects('vi');
@@ -31,11 +20,8 @@ interface Props {
 
 const { project, previous, next } = Astro.props;
 const { headings } = await render(project);
-const { contentHtml, supplementaryHtml } = splitSupplementaryHtml(project);
-const visibleHeadings = project.data.project_id === 'change-management-tiki'
-  ? headings.filter((heading) => !isSupplementaryHeading(heading.text))
-  : headings;
+const { contentHtml, supplementaryHtml, headings: contentHeadings } = splitProjectContent(project, headings);
 const wordCount = (project.body ?? '').trim().split(/\s+/).filter(Boolean).length;
 const readingMinutes = Math.max(1, Math.ceil(wordCount / 220));
 ---
-<ProjectLayout locale="vi" {project} {previous} {next} headings={visibleHeadings} {readingMinutes} {contentHtml} {supplementaryHtml} />
+<ProjectLayout locale="vi" {project} {previous} {next} headings={contentHeadings} {readingMinutes} {contentHtml} {supplementaryHtml} />
