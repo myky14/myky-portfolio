@@ -41,6 +41,7 @@ export const common = {
     copiedStatus: 'Page link copied to clipboard.',
     copyError: 'Unable to copy automatically. Copy the URL from your browser.',
     caseStudy: 'Case study',
+    screenshots: 'Project Screenshots',
     summary: 'Project summary',
     minRead: 'min read',
     coverAlt: '{title} project cover',

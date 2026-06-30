@@ -41,6 +41,7 @@ export const common = {
     copiedStatus: 'Đã sao chép liên kết trang.',
     copyError: 'Không thể tự động sao chép. Vui lòng sao chép URL từ trình duyệt.',
     caseStudy: 'Nghiên cứu',
+    screenshots: 'Hình ảnh dự án',
     summary: 'Tóm tắt dự án',
     minRead: 'phút đọc',
     coverAlt: 'Ảnh bìa dự án {title}',

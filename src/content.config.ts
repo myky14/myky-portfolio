@@ -45,4 +45,69 @@ const academicProjects = defineCollection({
   }),
 });
 
-export const collections = { projects, academicProjects };
+const pages = defineCollection({
+  loader: glob({
+    pattern: '*.md',
+    base: './src/content/pages',
+  }),
+  schema: z.object({
+    page_id: z.literal('home'),
+    language: z.enum(['en', 'vi']),
+    seo: z.object({
+      title: z.string(),
+      description: z.string(),
+    }),
+    hero: z.object({
+      eyebrow: z.string(),
+      greeting: z.string(),
+      name: z.string(),
+      role: z.string(),
+      location: z.string(),
+      availability: z.string(),
+      tagline: z.string(),
+      cta_primary: z.string(),
+      cta_secondary: z.string(),
+      meta: z.object({
+        role: z.string(),
+        location: z.string(),
+        contact: z.string(),
+      }),
+    }),
+    about: z.object({
+      eyebrow: z.string(),
+      title: z.string(),
+      body: z.array(z.string()).min(1),
+      highlights: z.array(z.object({
+        label: z.string(),
+        value: z.string(),
+      })).default([]),
+    }),
+    experience: z.object({
+      eyebrow: z.string(),
+      title: z.string(),
+      items: z.array(z.object({
+        period: z.string(),
+        title: z.string(),
+        organization: z.string(),
+        description: z.string(),
+        tags: z.array(z.string()).default([]),
+      })),
+    }),
+    contact: z.object({
+      eyebrow: z.string(),
+      title: z.string(),
+      body: z.string(),
+      email_label: z.string(),
+      linkedin_label: z.string(),
+    }),
+    resume: z.object({
+      eyebrow: z.string(),
+      title: z.string(),
+      body: z.string(),
+      download_label: z.string(),
+      unavailable_label: z.string(),
+    }),
+  }),
+});
+
+export const collections = { projects, academicProjects, pages };

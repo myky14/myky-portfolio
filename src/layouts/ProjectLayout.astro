@@ -1,11 +1,13 @@
 ---
 import type { CollectionEntry } from 'astro:content';
+import { Image } from 'astro:assets';
 import BaseLayout from './BaseLayout.astro';
 import Section from '../components/Section.astro';
 import Button from '../components/Button.astro';
 import ProjectVisual from '../components/ProjectVisual.astro';
 import Reveal from '../components/Reveal.astro';
 import { getLocalizedPath, getTranslations, type Locale } from '../i18n/config';
+import { getProjectMedia } from '../lib/projectMedia';
 import { getProjectById, getProjectVisualType } from '../lib/projects';
 
 type ProjectHeading = { depth: number; slug: string; text: string };
@@ -31,6 +33,7 @@ await getProjectById(otherLocale, data.project_id);
 const alternatePath = getLocalizedPath(`/projects/${data.project_id}`, otherLocale);
 const projectHref = (projectId: string) => getLocalizedPath(`/projects/${projectId}`, locale);
 const visualType = getProjectVisualType(project);
+const media = getProjectMedia(data.project_id);
 const projectType = data.tier === 'featured'
   ? locale === 'vi' ? 'Dự án nổi bật' : 'Featured project'
   : locale === 'vi' ? 'Dự án trọng tâm' : 'Pillar project';
@@ -62,7 +65,16 @@ const metaItems = [
           </div>
         </Reveal>
         <Reveal delay={120}>
-          <div data-motion-image><ProjectVisual type={visualType} title={data.title} /></div>
+          {media ? <figure class="project-hero-media" data-motion-image>
+            <div class="project-media-card__chrome" aria-hidden="true"><span></span><span></span><span></span></div>
+            <div class="project-hero-media__frame">
+              <Image src={media.hero.src} alt={media.hero.alt[locale]} widths={[720, 1040, 1400]} sizes="(max-width: 780px) 100vw, 960px" loading="eager" />
+            </div>
+            <figcaption class="project-media-caption">
+              <strong>{media.hero.title[locale]}</strong>
+              <span>{media.hero.caption[locale]}</span>
+            </figcaption>
+          </figure> : <div class="project-visual-fallback" data-motion-image><ProjectVisual type={visualType} title={data.title} /></div>}
         </Reveal>
       </div>
     </header>
@@ -100,6 +112,26 @@ const metaItems = [
         <div class="prose" data-case-content><slot /></div>
       </div>
     </Section>
+
+    {media && media.gallery.length > 0 && <Section class="project-gallery" labelledby="project-gallery-title">
+      <Reveal>
+        <p class="eyebrow">{t.caseStudy}</p><h2 id="project-gallery-title">{t.screenshots}</h2>
+      </Reveal>
+      <div class="gallery-grid">
+        {media.gallery.map((item) => <Reveal>
+          <figure class="project-media-card">
+            <div class="project-media-card__chrome" aria-hidden="true"><span></span><span></span><span></span></div>
+            <div class="project-media-frame">
+              <Image src={item.src} alt={item.alt[locale]} widths={[640, 960, 1280]} sizes="(max-width: 780px) 100vw, 880px" loading="lazy" />
+            </div>
+            <figcaption class="project-media-caption">
+              <strong>{item.title[locale]}</strong>
+              <span>{item.caption[locale]}</span>
+            </figcaption>
+          </figure>
+        </Reveal>)}
+      </div>
+    </Section>}
 
     <Section class="related-projects" labelledby="related-projects-title">
       <Reveal>
@@ -177,6 +209,9 @@ const metaItems = [
   .project-hero__description { max-width: 44rem; margin: 0 0 var(--space-md); color: var(--color-muted); font-size: var(--step-1); }
   .project-hero__context { display: flex; flex-wrap: wrap; gap: var(--space-4); margin-bottom: var(--space-lg); color: var(--color-muted); font-size: var(--font-size-1); letter-spacing: .1em; text-transform: uppercase; }
   .project-hero__context span + span::before { content: '/'; margin-right: var(--space-4); color: var(--color-line); }
+  .project-hero-media { margin: 0; border: var(--border-width) solid var(--color-line); background: color-mix(in srgb, var(--surface-1) 38%, transparent); box-shadow: var(--shadow-2); }
+  .project-hero-media__frame { max-height: clamp(20rem, 52vw, 36rem); overflow: hidden; background: #050707; }
+  .project-hero-media__frame :global(img) { display: block; width: 100%; height: 100%; max-height: clamp(20rem, 52vw, 36rem); object-fit: cover; object-position: top center; }
   .overview-heading { display: grid; grid-template-columns: .7fr 1.3fr; gap: var(--space-lg); align-items: end; margin-bottom: var(--space-lg); }
   .overview-heading h2, .related-projects h2 { max-width: 12ch; margin: 0; font-size: var(--step-3); font-weight: 500; line-height: 1; letter-spacing: -.055em; }
   .metadata { display: grid; grid-template-columns: repeat(3, 1fr); margin: 0; border-top: var(--border-width) solid var(--color-line); }
@@ -208,6 +243,16 @@ const metaItems = [
   .prose :global(a) { color: var(--color-accent); text-decoration: underline; text-underline-offset: var(--space-1); }
   :global([data-case-content] > [data-reveal-ready]) { opacity: 0; transform: translateY(var(--space-4)); transition: opacity var(--duration-4) var(--ease-standard), transform var(--duration-4) var(--ease-standard); }
   :global([data-case-content] > [data-reveal-ready].is-visible) { opacity: 1; transform: none; }
+  .project-gallery h2 { max-width: 12ch; margin: var(--space-sm) 0 var(--space-lg); font-size: var(--step-3); font-weight: 500; line-height: 1; letter-spacing: -.055em; }
+  .gallery-grid { display: grid; gap: var(--space-lg); }
+  .project-media-card { margin: 0; border: var(--border-width) solid var(--color-line); background: color-mix(in srgb, var(--surface-1) 38%, transparent); }
+  .project-media-card__chrome { display: flex; gap: var(--space-2); padding: var(--space-3) var(--space-4); border-bottom: var(--border-width) solid var(--color-line); }
+  .project-media-card__chrome span { width: var(--space-2); aspect-ratio: 1; border: var(--border-width) solid var(--color-muted); border-radius: var(--radius-round); opacity: .6; }
+  .project-media-frame { max-height: min(64vh, 44rem); overflow: auto; background: #050707; }
+  .project-media-frame :global(img) { display: block; width: 100%; height: auto; }
+  .project-media-caption { display: grid; gap: var(--space-1); padding: var(--space-sm) var(--space-4) var(--space-md); border-top: var(--border-width) solid var(--color-line); }
+  .project-media-caption strong { color: var(--color-text); font-size: var(--step--1); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+  .project-media-caption span { max-width: 44rem; color: var(--color-muted); font-size: var(--font-size-2); }
   .related-projects h2 { margin: var(--space-sm) 0 var(--space-lg); }
   .project-pagination { display: grid; grid-template-columns: 1fr 1fr; border-top: var(--border-width) solid var(--color-line); }
   .project-pagination a { display: grid; align-content: end; min-height: 14rem; padding: var(--space-md); transition: color var(--duration-1) var(--ease-standard), background var(--duration-2) var(--ease-standard), transform var(--duration-1) var(--ease-standard); }
@@ -222,6 +267,8 @@ const metaItems = [
     .project-hero { padding: var(--space-xl) var(--space-md); }
     .overview-heading, .project-body__grid { grid-template-columns: 1fr; }
     .metadata { grid-template-columns: repeat(2, 1fr); }
+    .project-hero-media__frame, .project-hero-media__frame :global(img) { max-height: 28rem; }
+    .project-media-frame { max-height: 32rem; }
     .reading-sidebar__inner { position: static; }
     .reading-time { grid-template-columns: auto 1fr; align-items: baseline; }
     .reading-sidebar nav { overflow-x: auto; padding-bottom: var(--space-sm); }

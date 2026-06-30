@@ -7,67 +7,72 @@ import ProjectCard from '../components/ProjectCard.astro';
 import Reveal from '../components/Reveal.astro';
 import HeroMotionShape from '../components/HeroMotionShape.astro';
 import { getTranslations, getLocalizedPath, type Locale } from '../i18n/config';
+import { getHomeContent } from '../lib/pages';
 import { getFeaturedProjects } from '../lib/projects';
 
 interface Props { locale?: Locale }
 const locale = Astro.props.locale ?? 'en';
 const t = getTranslations(locale);
-const { profile, experience, home } = t;
+const { profile, home: homeUi } = t;
+const home = await getHomeContent(locale);
 const projects = await getFeaturedProjects(locale);
 const projectPath = getLocalizedPath('/projects', locale);
 // Enable when the localized PDF has been added to public/.
 const resumeAvailable = false;
 ---
-<BaseLayout locale={locale} title={home.meta.title} description={home.meta.description}>
+<BaseLayout locale={locale} title={home.seo.title} description={home.seo.description}>
   <section class="hero" id="home" aria-labelledby="hero-title">
     <HeroMotionShape />
-    <div class="hero__top"><p class="eyebrow">{home.portfolio}</p><p>{home.basedIn} {profile.location}<br />{home.available}</p></div>
+    <div class="hero__top"><p class="eyebrow">{home.hero.eyebrow}</p><p>{home.hero.location}<br />{home.hero.availability}</p></div>
     <div class="hero__main">
-      <div class="hero__identity"><p class="hero__intro">{home.hello}</p><h1 id="hero-title" aria-label="Ky Nguyen"><span class="hero__name-line">KY</span><span class="hero__name-line hero__name-line--outline">NGUYEN</span></h1></div>
+      <div class="hero__identity"><p class="hero__intro">{home.hero.greeting}</p><h1 id="hero-title" aria-label={home.hero.name}><span class="hero__name-line">KY</span><span class="hero__name-line hero__name-line--outline">NGUYEN</span></h1></div>
       <div class="hero__summary hero__animated-panel">
-        <dl class="hero__facts"><div><dt>{home.role}</dt><dd>{profile.role}</dd></div><div><dt>{home.location}</dt><dd>{profile.location} / ICT</dd></div><div><dt>{home.contact}</dt><dd><a href={`mailto:${profile.email}`}>{home.emailMe}</a></dd></div></dl>
-        <p>{profile.summary}</p><Button href="#projects" label={home.viewWork} />
+        <dl class="hero__facts"><div><dt>{home.hero.meta.role}</dt><dd>{home.hero.role}</dd></div><div><dt>{home.hero.meta.location}</dt><dd>{home.hero.location}</dd></div><div><dt>{home.hero.meta.contact}</dt><dd><a href={`mailto:${profile.email}`}>{home.contact.email_label}</a></dd></div></dl>
+        <p>{home.hero.tagline}</p><Button href="#projects" label={home.hero.cta_primary} />
       </div>
     </div>
-    <div class="hero__foot"><span>{home.tagline}</span><a href="#projects">{home.scroll} <i aria-hidden="true">↓</i></a></div>
+    <div class="hero__foot"><span>{home.hero.tagline}</span><a href="#projects">{home.hero.cta_secondary} <i aria-hidden="true">↓</i></a></div>
   </section>
 
   <Section id="projects" labelledby="projects-title">
-    <Reveal><Heading eyebrow={home.selectedEyebrow} title={home.selectedTitle} id="projects-title"><p class="heading-copy">{home.selectedCopy}</p></Heading></Reveal>
+    <Reveal><Heading eyebrow={homeUi.selectedEyebrow} title={homeUi.selectedTitle} id="projects-title"><p class="heading-copy">{homeUi.selectedCopy}</p></Heading></Reveal>
     <div class="projects">{projects.map((project) => <ProjectCard {project} {locale} />)}</div>
-    <div class="projects__archive"><Button href={projectPath} label={home.viewAll} variant="text" /></div>
+    <div class="projects__archive"><Button href={projectPath} label={homeUi.viewAll} variant="text" /></div>
   </Section>
 
   <Section id="about" labelledby="about-title" class="about">
     <div class="about__grid">
-      <Reveal><Heading eyebrow={home.aboutEyebrow} title={home.aboutTitle} id="about-title" /></Reveal>
+      <Reveal><Heading eyebrow={home.about.eyebrow} title={home.about.title} id="about-title" /></Reveal>
       <Reveal delay={100} class="about__copy">
-        {profile.about.map((paragraph) => <p>{paragraph}</p>)}
-        <div class="toolbox"><p>{home.toolkit}</p><ul>{profile.tools.map((tool) => <li>{tool}</li>)}</ul></div>
+        {home.about.body.map((paragraph) => <p>{paragraph}</p>)}
+        {home.about.highlights.map((highlight) => (
+          <div class="toolbox"><p>{highlight.label}</p><ul>{highlight.value.split(',').map((item) => <li>{item.trim()}</li>)}</ul></div>
+        ))}
       </Reveal>
     </div>
   </Section>
 
   <Section id="experience" labelledby="experience-title">
-    <Reveal><Heading eyebrow={home.experienceEyebrow} title={home.experienceTitle} id="experience-title" /></Reveal>
+    <Reveal><Heading eyebrow={home.experience.eyebrow} title={home.experience.title} id="experience-title" /></Reveal>
     <div class="timeline">
-      {experience.map((item, index) => <Reveal delay={index * 80} class="timeline__item"><p class="timeline__period">{item.period}</p><div><h3>{item.role}</h3><p>{item.organization}</p></div><p>{item.description}</p></Reveal>)}
+      {home.experience.items.map((item, index) => <Reveal delay={index * 80} class="timeline__item"><p class="timeline__period">{item.period}</p><div><h3>{item.title}</h3><p>{item.organization}</p></div><p>{item.description}</p></Reveal>)}
     </div>
   </Section>
 
   <Section id="contact" labelledby="contact-title" class="contact">
     <Reveal>
-      <p class="eyebrow">{home.contactEyebrow}</p><h2 id="contact-title">{home.contactTitle}</h2>
+      <p class="eyebrow">{home.contact.eyebrow}</p><h2 id="contact-title">{home.contact.title}</h2>
+      <p class="contact__body">{home.contact.body}</p>
       <a class="contact__email" href={`mailto:${profile.email}`}>{profile.email}<span aria-hidden="true">↗</span></a>
-      <div class="contact__links"><Button href={profile.linkedin} label="LinkedIn" variant="text" external /><Button href={profile.github} label="GitHub" variant="text" external /></div>
+      <div class="contact__links"><Button href={profile.linkedin} label={home.contact.linkedin_label} variant="text" external /><Button href={profile.github} label="GitHub" variant="text" external /></div>
     </Reveal>
   </Section>
 
   <Section id="resume" labelledby="resume-title" class="resume">
-    <Reveal><div class="resume__grid"><div><p class="eyebrow">{home.resumeEyebrow}</p><h2 id="resume-title">{home.resumeTitle}</h2></div><p>{home.resumeCopy}</p>{resumeAvailable ? <Button href={profile.resumePath} label={home.downloadResume} download /> : <Button label={home.resumeSoon} disabled />}</div></Reveal>
+    <Reveal><div class="resume__grid"><div><p class="eyebrow">{home.resume.eyebrow}</p><h2 id="resume-title">{home.resume.title}</h2></div><p>{home.resume.body}</p>{resumeAvailable ? <Button href={profile.resumePath} label={home.resume.download_label} download /> : <Button label={home.resume.unavailable_label} disabled />}</div></Reveal>
   </Section>
 
-  <footer><p>© {new Date().getFullYear()} {profile.fullName}</p><p>{home.footer}</p><a href="#home">{home.backTop}</a></footer>
+  <footer><p>© {new Date().getFullYear()} {profile.fullName}</p><p>{homeUi.footer}</p><a href="#home">{homeUi.backTop}</a></footer>
 </BaseLayout>
 <style>
   .hero { position: relative; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; justify-content: space-between; padding: clamp(var(--space-5),3vw,var(--space-7)) var(--space-lg); border-bottom: var(--border-width) solid var(--color-line); scroll-margin-top: 0; }
@@ -109,6 +114,7 @@ const resumeAvailable = false;
   :global(.timeline__item h3) { margin: 0; font-size: var(--step-1); font-weight: 500; }
   :global(.timeline__item div p) { margin: 0; color: var(--color-accent); font-size: var(--step--1); }
   .contact h2 { max-width: 14ch; margin: var(--space-md) 0 var(--space-lg); font-size: var(--step-3); font-weight: 500; line-height: 1; letter-spacing: -.055em; }
+  .contact__body { max-width: 36rem; margin: calc(var(--space-lg) * -0.5) 0 var(--space-lg); color: var(--color-muted); font-size: var(--step-0); }
   .contact__email { display: flex; justify-content: space-between; align-items: center; padding: var(--space-sm) 0; border-top: var(--border-width) solid var(--color-line); border-bottom: var(--border-width) solid var(--color-line); font-size: clamp(var(--font-size-3),3vw,2.5rem); transition: color var(--duration-1) var(--ease-standard), padding var(--duration-3) var(--ease-standard); }
   .contact__email:hover { padding-inline: var(--space-4); color: var(--color-accent); }
   .contact__links { display: flex; gap: var(--space-md); margin-top: var(--space-md); }
