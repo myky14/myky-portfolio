@@ -16,6 +16,7 @@ const projects = defineCollection({
     subtitle: z.string(),
     tags: z.array(z.string()).min(1),
     github: z.string().url().optional(),
+    demo: z.string().url().optional(),
     course: z.string().optional(),
     score: z.union([z.string(), z.number()]).transform(String).optional(),
     team_size: z.union([z.string(), z.number()]).transform(String).optional(),

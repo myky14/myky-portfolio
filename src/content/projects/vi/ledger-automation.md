@@ -7,6 +7,7 @@ title: "Ledger Automation Pipeline"
 subtitle: "Tự động hóa quy trình xử lý ledger kế toán bằng Python"
 tags: ["Python", "Pandas", "OpenPyXL", "RapidFuzz", "Streamlit", "Automation"]
 github: "https://github.com/myky14/accounting-ledger-automation"
+demo: "https://kynguyen-ledger-automation.streamlit.app/"
 status: "Personal Project · Prototype v2.0"
 ---
 

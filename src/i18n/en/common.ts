@@ -31,6 +31,8 @@ export const common = {
     scope: 'Scope',
     view: 'View case study',
     viewLabel: 'View {title} case study',
+    demo: 'Live Demo',
+    demoLabel: 'Open {title} live demo',
   },
   detail: {
     back: '← Back to projects',
@@ -51,6 +53,7 @@ export const common = {
     status: 'Status',
     focus: 'Focus',
     live: 'View live project',
+    demo: 'Live Demo',
     source: 'View source',
     content: 'Case study content',
     readingTime: 'Reading time',

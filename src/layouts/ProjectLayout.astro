@@ -77,8 +77,9 @@ const metaItems = [
         {metaItems.map((item) => <div><dt>{item.label}</dt><dd>{item.value}</dd></div>)}
         <div><dt>{t.stack}</dt><dd>{data.tags.join(' · ')}</dd></div>
       </dl>
-      {data.github && <div class="project-links">
-        <Button href={data.github} label={t.source} variant="text" external />
+      {(data.demo || data.github) && <div class="project-links">
+        {data.demo && <Button href={data.demo} label={t.demo} external />}
+        {data.github && <Button href={data.github} label={t.source} variant="text" external />}
       </div>}
     </Section>
 

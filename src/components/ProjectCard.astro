@@ -28,7 +28,10 @@ const metaLabel = locale === 'vi' ? 'Dự án' : 'Project';
       {data.status && <span>{data.status}</span>}
     </div>}
     <ul aria-label={t.tools}>{data.tags.map((tag) => <li>{tag}</li>)}</ul>
-    <a class="project__cta" href={href}>{t.view} <i aria-hidden="true">↗</i></a>
+    <div class="project__actions">
+      <a class="project__cta" href={href}>{t.view} <i aria-hidden="true">↗</i></a>
+      {data.demo && <a class="project__demo" href={data.demo} target="_blank" rel="noopener noreferrer" aria-label={t.demoLabel.replace('{title}', data.title)}>{t.demo}</a>}
+    </div>
   </Reveal>
   <Reveal delay={120}>
     <a class="project__visual-link" href={href} aria-label={t.viewLabel.replace('{title}', data.title)} data-motion-image>
@@ -52,9 +55,12 @@ const metaLabel = locale === 'vi' ? 'Dự án' : 'Project';
   .project__facts span + span::before { content: '/'; margin-right: var(--space-2); color: var(--color-line); }
   ul { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: var(--space-md) 0 0; padding: 0; list-style: none; }
   li { padding: var(--space-1) var(--space-3); border: var(--border-width) solid var(--color-line); color: var(--color-muted); font-size: var(--font-size-1); font-weight: 700; text-transform: uppercase; }
-  .project__cta { display: inline-flex; align-items: center; gap: var(--space-3); margin-top: var(--space-md); color: var(--color-text); font-size: var(--font-size-1); font-weight: 700; letter-spacing: .1em; text-transform: uppercase; transition: color var(--duration-1) var(--ease-standard), transform var(--duration-1) var(--ease-standard); }
+  .project__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-md); margin-top: var(--space-md); }
+  .project__cta { display: inline-flex; align-items: center; gap: var(--space-3); color: var(--color-text); font-size: var(--font-size-1); font-weight: 700; letter-spacing: .1em; text-transform: uppercase; transition: color var(--duration-1) var(--ease-standard), transform var(--duration-1) var(--ease-standard); }
   .project__cta i { color: var(--project-accent); font-style: normal; }
   .project__cta:hover { color: var(--project-accent); transform: translateX(var(--space-1)); }
+  .project__demo { color: var(--color-muted); font-size: var(--font-size-1); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; border-bottom: var(--border-width) solid var(--color-line); transition: color var(--duration-1) var(--ease-standard), border-color var(--duration-1) var(--ease-standard); }
+  .project__demo:hover { color: var(--project-accent); border-color: var(--project-accent); }
   .project__visual-link { display: block; transition: transform var(--duration-3) var(--ease-enter); }
   @media (hover: hover) {
     .project:hover .project__visual-link { transform: scale(var(--motion-scale)); }

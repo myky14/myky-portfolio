@@ -31,6 +31,8 @@ export const common = {
     scope: 'Phạm vi',
     view: 'Xem nghiên cứu',
     viewLabel: 'Xem nghiên cứu {title}',
+    demo: 'Xem Demo',
+    demoLabel: 'Mở demo của {title}',
   },
   detail: {
     back: '← Về danh sách dự án',
@@ -51,6 +53,7 @@ export const common = {
     status: 'Trạng thái',
     focus: 'Trọng tâm',
     live: 'Xem dự án trực tiếp',
+    demo: 'Xem Demo',
     source: 'Xem mã nguồn',
     content: 'Nội dung nghiên cứu',
     readingTime: 'Thời gian đọc',

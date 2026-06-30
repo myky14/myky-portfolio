@@ -7,7 +7,7 @@ const { href, label, variant = 'primary', external = false, download = false, di
     <span>{label}</span><span aria-hidden="true">—</span>
   </span>
 ) : (
-  <a class:list={['button', `button--${variant}`]} {href} target={external ? '_blank' : undefined} rel={external ? 'noreferrer' : undefined} {download} aria-label={external ? `${label} (opens in a new tab)` : label}>
+  <a class:list={['button', `button--${variant}`]} {href} target={external ? '_blank' : undefined} rel={external ? 'noopener noreferrer' : undefined} {download} aria-label={external ? `${label} (opens in a new tab)` : label}>
     <span>{label}</span><span aria-hidden="true">↗</span>
   </a>
 )}
