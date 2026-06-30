@@ -5,18 +5,21 @@ import Reveal from './Reveal.astro';
 import { getLocalizedPath, getTranslations, type Locale } from '../i18n/config';
 import { getProjectVisualType } from '../lib/projects';
 
-interface Props { project: CollectionEntry<'projects'>; locale: Locale; }
-const { project, locale } = Astro.props;
+interface Props { project: CollectionEntry<'projects'>; locale: Locale; compact?: boolean; }
+const { project, locale, compact = false } = Astro.props;
 const { data } = project;
 const t = getTranslations(locale).common.card;
 const href = getLocalizedPath(`/projects/${data.project_id}`, locale);
 const visualType = getProjectVisualType(project);
 const tierLabel = data.tier === 'featured'
   ? locale === 'vi' ? 'Nổi bật' : 'Featured'
-  : locale === 'vi' ? 'Trọng tâm' : 'Pillar';
+  : data.tier === 'pillar'
+    ? locale === 'vi' ? 'Trọng tâm' : 'Pillar'
+    : locale === 'vi' ? 'Học thuật' : 'Academic';
 const metaLabel = locale === 'vi' ? 'Dự án' : 'Project';
+const visibleTags = compact ? data.tags.slice(0, 4) : data.tags;
 ---
-<article class:list={['project', `project--${visualType}`, { 'project--featured': data.tier === 'featured' }]} aria-labelledby={`project-${data.project_id}`}>
+<article class:list={['project', `project--${visualType}`, { 'project--featured': data.tier === 'featured', 'project--compact': compact }]} aria-labelledby={`project-${data.project_id}`}>
   <Reveal class="project__copy">
     <div class="project__meta"><span>{metaLabel} / {String(data.order).padStart(2, '0')}</span><span>{tierLabel}</span></div>
     <h3 id={`project-${data.project_id}`}>{data.title}</h3>
@@ -27,17 +30,17 @@ const metaLabel = locale === 'vi' ? 'Dự án' : 'Project';
       {data.role_highlight && <span>{data.role_highlight}</span>}
       {data.status && <span>{data.status}</span>}
     </div>}
-    <ul aria-label={t.tools}>{data.tags.map((tag) => <li>{tag}</li>)}</ul>
+    <ul aria-label={t.tools}>{visibleTags.map((tag) => <li>{tag}</li>)}</ul>
     <div class="project__actions">
       <a class="project__cta" href={href}>{t.view} <i aria-hidden="true">↗</i></a>
       {data.demo && <a class="project__demo" href={data.demo} target="_blank" rel="noopener noreferrer" aria-label={t.demoLabel.replace('{title}', data.title)}>{t.demo}</a>}
     </div>
   </Reveal>
-  <Reveal delay={120}>
+  {!compact && <Reveal delay={120}>
     <a class="project__visual-link" href={href} aria-label={t.viewLabel.replace('{title}', data.title)} data-motion-image>
       <ProjectVisual type={visualType} title={data.title} />
     </a>
-  </Reveal>
+  </Reveal>}
 </article>
 <style>
   .project { --project-accent: var(--color-accent); display: grid; grid-template-columns: minmax(19rem,.72fr) minmax(28rem,1.28fr); gap: clamp(var(--space-7), 7vw, var(--space-10)); align-items: center; padding: clamp(var(--space-9), 9vw, 9rem) 0; border-top: var(--border-width) solid var(--color-line); }
@@ -47,6 +50,12 @@ const metaLabel = locale === 'vi' ? 'Dự án' : 'Project';
   .project--retention { --project-accent: #e6bd68; }
   .project--featured { padding-top: clamp(var(--space-8), 8vw, 8rem); }
   .project--featured h3 { font-size: var(--step-3); }
+  .project--compact { grid-template-columns: 1fr; gap: 0; align-items: stretch; padding: var(--space-md); border: var(--border-width) solid var(--color-line); background: color-mix(in srgb, var(--surface-1) 42%, transparent); }
+  .project--compact:nth-child(even) { grid-template-columns: 1fr; }
+  .project--compact:nth-child(even) > :first-child { order: initial; }
+  .project--compact h3 { max-width: 18ch; font-size: var(--step-1); }
+  .project--compact .project__category { max-width: none; }
+  .project--compact .project__facts { margin-top: var(--space-sm); }
   .project__meta { display: flex; justify-content: space-between; gap: var(--space-4); padding-bottom: var(--space-sm); border-bottom: var(--border-width) solid var(--color-line); color: var(--color-muted); font-size: var(--font-size-1); font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
   .project__meta span:first-child { color: var(--project-accent); }
   h3 { margin: var(--space-md) 0 var(--space-xs); max-width: 13ch; font-size: var(--step-2); font-weight: 500; line-height: 1.02; letter-spacing: -.05em; text-wrap: balance; }
@@ -67,6 +76,6 @@ const metaLabel = locale === 'vi' ? 'Dự án' : 'Project';
     .project:hover .project__cta i { transform: translate(.15rem, -.15rem); }
     .project__cta i { transition: transform var(--duration-2) var(--ease-enter); }
   }
-  @media (max-width: 980px) { .project, .project:nth-child(even) { grid-template-columns: 1fr; gap: var(--space-lg); } .project:nth-child(even) > :first-child { order: initial; } .project__copy { max-width: 40rem; } }
-  @media (max-width: 600px) { .project { padding-block: var(--space-xl); } }
+  @media (max-width: 980px) { .project, .project:nth-child(even) { grid-template-columns: 1fr; gap: var(--space-lg); } .project:nth-child(even) > :first-child { order: initial; } .project__copy { max-width: 40rem; } .project--compact { gap: 0; } }
+  @media (max-width: 600px) { .project { padding-block: var(--space-xl); } .project--compact { padding: var(--space-md); } }
 </style>

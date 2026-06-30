@@ -4,18 +4,11 @@ import { getLocalizedPath, type Locale } from '../i18n/config';
 export type ProjectEntry = CollectionEntry<'projects'>;
 export type ProjectVisualType = 'retail' | 'operations' | 'retention';
 
-const expectedProjectIds = [
-  'ledger-automation',
-  'bi-data-model',
-  'credit-score-classification',
-  'bestprice-flight-booking',
-  'bigdata-hadoop-spark',
-] as const;
 const featuredProjectId = 'ledger-automation';
 
 function validateProjectTranslations(projects: ProjectEntry[]): void {
   const seen = new Map<string, string>();
-  const ordersByLanguage = new Map<Locale, Map<number, string>>();
+  const ordersByLanguageAndTier = new Map<string, Map<number, string>>();
 
   for (const project of projects) {
     const key = `${project.data.language}:${project.data.project_id}`;
@@ -28,15 +21,16 @@ function validateProjectTranslations(projects: ProjectEntry[]): void {
     }
     seen.set(key, project.id);
 
-    const orders = ordersByLanguage.get(project.data.language) ?? new Map<number, string>();
+    const orderKey = `${project.data.language}:${project.data.tier}`;
+    const orders = ordersByLanguageAndTier.get(orderKey) ?? new Map<number, string>();
     const existingOrderId = orders.get(project.data.order);
     if (existingOrderId) {
       throw new Error(
-        `[projects] Duplicate order "${project.data.order}" found in "${existingOrderId}" and "${project.id}" for language "${project.data.language}".`,
+        `[projects] Duplicate order "${project.data.order}" found in "${existingOrderId}" and "${project.id}" for language "${project.data.language}" and tier "${project.data.tier}".`,
       );
     }
     orders.set(project.data.order, project.id);
-    ordersByLanguage.set(project.data.language, orders);
+    ordersByLanguageAndTier.set(orderKey, orders);
   }
 
   const ids = new Map<string, Set<Locale>>();
@@ -44,20 +38,6 @@ function validateProjectTranslations(projects: ProjectEntry[]): void {
     const present = ids.get(project.data.project_id) ?? new Set<Locale>();
     present.add(project.data.language);
     ids.set(project.data.project_id, present);
-  }
-
-  if (ids.size !== expectedProjectIds.length) {
-    throw new Error(`[projects] Expected exactly ${expectedProjectIds.length} main project IDs, found ${ids.size}.`);
-  }
-
-  for (const expectedId of expectedProjectIds) {
-    if (!ids.has(expectedId)) throw new Error(`[projects] Missing required main project "${expectedId}".`);
-  }
-
-  for (const projectId of ids.keys()) {
-    if (!expectedProjectIds.includes(projectId as (typeof expectedProjectIds)[number])) {
-      throw new Error(`[projects] Unexpected main project "${projectId}". Update expectedProjectIds if this is intentional.`);
-    }
   }
 
   for (const [projectId, present] of ids) {
@@ -79,10 +59,14 @@ function validateProjectTranslations(projects: ProjectEntry[]): void {
       }
     }
 
-    const expectedTier = projectId === featuredProjectId ? 'featured' : 'pillar';
-    if (first.data.tier !== expectedTier || second.data.tier !== expectedTier) {
-      throw new Error(`Project "${projectId}" must use tier "${expectedTier}" in every language.`);
+    if (projectId === featuredProjectId && (first.data.tier !== 'featured' || second.data.tier !== 'featured')) {
+      throw new Error(`Project "${featuredProjectId}" must use tier "featured" in every language.`);
     }
+  }
+
+  const featured = projects.filter((project) => project.data.tier === 'featured');
+  if (featured.length !== 2 || featured.some((project) => project.data.project_id !== featuredProjectId)) {
+    throw new Error(`[projects] "${featuredProjectId}" must be the only featured project.`);
   }
 }
 
@@ -98,6 +82,14 @@ export async function getProjects(locale: Locale): Promise<ProjectEntry[]> {
 
 export async function getFeaturedProjects(locale: Locale): Promise<ProjectEntry[]> {
   return (await getProjects(locale)).filter((project) => project.data.tier === 'featured');
+}
+
+export async function getPrimaryProjects(locale: Locale): Promise<ProjectEntry[]> {
+  return (await getProjects(locale)).filter((project) => project.data.tier === 'featured' || project.data.tier === 'pillar');
+}
+
+export async function getMoreProjects(locale: Locale): Promise<ProjectEntry[]> {
+  return (await getProjects(locale)).filter((project) => project.data.tier === 'more');
 }
 
 export async function getProjectById(locale: Locale, projectId: string): Promise<ProjectEntry | undefined> {

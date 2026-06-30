@@ -57,6 +57,7 @@ export const common = {
     demo: 'Live Demo',
     source: 'View source',
     content: 'Case study content',
+    supplementary: 'Supplementary Case Study',
     readingTime: 'Reading time',
     minutes: 'minutes',
     contents: 'Contents',

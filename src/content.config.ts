@@ -10,7 +10,7 @@ const projects = defineCollection({
   schema: z.object({
     project_id: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
     language: z.enum(['en', 'vi']),
-    tier: z.enum(['featured', 'pillar']),
+    tier: z.enum(['featured', 'pillar', 'more']),
     order: z.number().int().positive(),
     title: z.string(),
     subtitle: z.string(),
@@ -22,26 +22,6 @@ const projects = defineCollection({
     team_size: z.union([z.string(), z.number()]).transform(String).optional(),
     status: z.string().optional(),
     role_highlight: z.string().optional(),
-  }),
-});
-
-const academicProjects = defineCollection({
-  loader: glob({
-    pattern: '**/*.{md,mdx}',
-    base: './src/content/academic-projects',
-    generateId: ({ entry }) => entry.replace(/\.(md|mdx)$/, ''),
-  }),
-  schema: z.object({
-    project_id: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
-    language: z.enum(['en', 'vi']),
-    order: z.number().int().positive(),
-    title: z.string(),
-    summary: z.string(),
-    tags: z.array(z.string()).default([]),
-    github: z.string().url().optional(),
-    course: z.string().optional(),
-    year: z.union([z.string(), z.number()]).transform(String).optional(),
-    status: z.string().optional(),
   }),
 });
 
@@ -110,4 +90,4 @@ const pages = defineCollection({
   }),
 });
 
-export const collections = { projects, academicProjects, pages };
+export const collections = { projects, pages };

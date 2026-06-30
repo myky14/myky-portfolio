@@ -19,9 +19,11 @@ interface Props {
   headings: ProjectHeading[];
   readingMinutes: number;
   locale: Locale;
+  contentHtml?: string;
+  supplementaryHtml?: string;
 }
 
-const { project, previous = null, next = null, headings, readingMinutes, locale } = Astro.props;
+const { project, previous = null, next = null, headings, readingMinutes, locale, contentHtml, supplementaryHtml = '' } = Astro.props;
 const { data } = project;
 const sections = headings.filter((heading) => heading.depth === 2);
 const translations = getTranslations(locale);
@@ -36,7 +38,9 @@ const visualType = getProjectVisualType(project);
 const media = getProjectMedia(data.project_id);
 const projectType = data.tier === 'featured'
   ? locale === 'vi' ? 'Dự án nổi bật' : 'Featured project'
-  : locale === 'vi' ? 'Dự án trọng tâm' : 'Pillar project';
+  : data.tier === 'pillar'
+    ? locale === 'vi' ? 'Dự án trọng tâm' : 'Pillar project'
+    : locale === 'vi' ? 'Dự án học thuật' : 'Academic project';
 const metaItems = [
   data.course && { label: locale === 'vi' ? 'Môn học' : 'Course', value: data.course },
   data.score && { label: locale === 'vi' ? 'Điểm' : 'Score', value: data.score },
@@ -109,7 +113,13 @@ const metaItems = [
             </nav>}
           </div>
         </aside>
-        <div class="prose" data-case-content><slot /></div>
+        <div class="prose" data-case-content>
+          {contentHtml ? <Fragment set:html={contentHtml} /> : <slot />}
+          {supplementaryHtml && <details class="supplementary-case">
+            <summary>{t.supplementary}</summary>
+            <div class="supplementary-case__content" set:html={supplementaryHtml} />
+          </details>}
+        </div>
       </div>
     </Section>
 
@@ -241,6 +251,11 @@ const metaItems = [
   .prose :global(blockquote) { margin: var(--space-lg) 0; padding-left: var(--space-md); border-left: var(--focus-width) solid var(--color-accent); color: var(--color-text); }
   .prose :global(img) { width: 100%; margin-block: var(--space-lg); }
   .prose :global(a) { color: var(--color-accent); text-decoration: underline; text-underline-offset: var(--space-1); }
+  .supplementary-case { margin-top: var(--space-xl); border: var(--border-width) solid var(--color-line); background: color-mix(in srgb, var(--surface-1) 36%, transparent); }
+  .supplementary-case summary { padding: var(--space-md); color: var(--color-text); cursor: pointer; font-size: var(--step-0); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+  .supplementary-case summary::marker { color: var(--color-accent); }
+  .supplementary-case__content { padding: 0 var(--space-md) var(--space-md); border-top: var(--border-width) solid var(--color-line); }
+  .supplementary-case__content :global(h2:first-child) { margin-top: var(--space-md); }
   :global([data-case-content] > [data-reveal-ready]) { opacity: 0; transform: translateY(var(--space-4)); transition: opacity var(--duration-4) var(--ease-standard), transform var(--duration-4) var(--ease-standard); }
   :global([data-case-content] > [data-reveal-ready].is-visible) { opacity: 1; transform: none; }
   .project-gallery h2 { max-width: 12ch; margin: var(--space-sm) 0 var(--space-lg); font-size: var(--step-3); font-weight: 500; line-height: 1; letter-spacing: -.055em; }

@@ -57,6 +57,7 @@ export const common = {
     demo: 'Xem Demo',
     source: 'Xem mã nguồn',
     content: 'Nội dung nghiên cứu',
+    supplementary: 'Case study phụ',
     readingTime: 'Thời gian đọc',
     minutes: 'phút',
     contents: 'Mục lục',

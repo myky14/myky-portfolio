@@ -4,13 +4,13 @@ import Section from '../../components/Section.astro';
 import Heading from '../../components/Heading.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
 import Reveal from '../../components/Reveal.astro';
-import { getProjects } from '../../lib/projects';
+import { getPrimaryProjects } from '../../lib/projects';
 import { getLocalizedPath, getTranslations, type Locale } from '../../i18n/config';
 
 interface Props { locale?: Locale }
 const locale = Astro.props.locale ?? 'en';
 const t = getTranslations(locale).common.archive;
-const projects = await getProjects(locale);
+const projects = await getPrimaryProjects(locale);
 const featured = projects.filter((project) => project.data.tier === 'featured');
 const pillars = projects.filter((project) => project.data.tier === 'pillar');
 const morePath = getLocalizedPath('/projects/more', locale);

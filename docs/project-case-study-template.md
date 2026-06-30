@@ -60,4 +60,4 @@ TODO
 TODO
 ```
 
-For smaller secondary work, add compact entries to `src/content/academic-projects/en/` and `src/content/academic-projects/vi/` using the same `project_id`. These appear only on `/projects/more` and `/vi/projects/more`, not as full case-study detail pages.
+For smaller secondary work, use the same project frontmatter and set `tier: more`. Add the English file to `src/content/projects/en/` and the Vietnamese file to `src/content/projects/vi/` with the same `project_id`. These appear on `/projects/more` and `/vi/projects/more`, and they still use the shared detail route.
