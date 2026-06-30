@@ -5,7 +5,8 @@ import Section from '../components/Section.astro';
 import Button from '../components/Button.astro';
 import ProjectVisual from '../components/ProjectVisual.astro';
 import Reveal from '../components/Reveal.astro';
-import { profile } from '../data/profile';
+import { getLocalizedPath, getTranslations, type Locale } from '../i18n/config';
+import { getProjectById, getProjectVisualType } from '../lib/projects';
 
 type ProjectHeading = { depth: number; slug: string; text: string };
 
@@ -15,33 +16,53 @@ interface Props {
   next?: CollectionEntry<'projects'> | null;
   headings: ProjectHeading[];
   readingMinutes: number;
+  locale: Locale;
 }
 
-const { project, previous = null, next = null, headings, readingMinutes } = Astro.props;
+const { project, previous = null, next = null, headings, readingMinutes, locale } = Astro.props;
 const { data } = project;
 const sections = headings.filter((heading) => heading.depth === 2);
+const translations = getTranslations(locale);
+const t = translations.common.detail;
+const profile = translations.profile;
+const archivePath = getLocalizedPath('/projects', locale);
+const otherLocale: Locale = locale === 'en' ? 'vi' : 'en';
+await getProjectById(otherLocale, data.project_id);
+const alternatePath = getLocalizedPath(`/projects/${data.project_id}`, otherLocale);
+const projectHref = (projectId: string) => getLocalizedPath(`/projects/${projectId}`, locale);
+const visualType = getProjectVisualType(project);
+const projectType = data.tier === 'featured'
+  ? locale === 'vi' ? 'Dự án nổi bật' : 'Featured project'
+  : locale === 'vi' ? 'Dự án trọng tâm' : 'Pillar project';
+const metaItems = [
+  data.course && { label: locale === 'vi' ? 'Môn học' : 'Course', value: data.course },
+  data.score && { label: locale === 'vi' ? 'Điểm' : 'Score', value: data.score },
+  data.team_size && { label: locale === 'vi' ? 'Quy mô nhóm' : 'Team size', value: data.team_size },
+  data.role_highlight && { label: locale === 'vi' ? 'Vai trò' : 'Role', value: data.role_highlight },
+  data.status && { label: t.status, value: data.status },
+].filter(Boolean) as { label: string; value: string }[];
 ---
-<BaseLayout title={`${data.title} — ${profile.displayName}`} description={data.description}>
-  <div class="reading-progress" role="progressbar" aria-label="Case study reading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
+<BaseLayout {locale} {alternatePath} title={`${data.title} — ${profile.displayName}`} description={data.subtitle}>
+  <div class="reading-progress" role="progressbar" aria-label={t.progress} aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
 
   <article class="case-study">
     <header class="project-hero">
       <div class="project-hero__inner">
         <Reveal>
           <div class="project-hero__nav">
-            <a class="back-link" href="/projects">← Back to projects</a>
-            <button class="copy-link" type="button" data-copy-link aria-describedby="copy-status">Copy link <span aria-hidden="true">⧉</span></button>
+            <a class="back-link" href={archivePath}>{t.back}</a>
+            <button class="copy-link" type="button" data-copy-link data-copied={t.copied} data-success={t.copiedStatus} data-error={t.copyError} aria-describedby="copy-status">{t.copy} <span aria-hidden="true">⧉</span></button>
             <span class="sr-only" id="copy-status" aria-live="polite"></span>
           </div>
-          <p class="eyebrow">Case study / {String(data.order).padStart(2, '0')}</p>
+          <p class="eyebrow">{projectType} / {String(data.order).padStart(2, '0')}</p>
           <h1>{data.title}</h1>
-          <p class="project-hero__description">{data.description}</p>
-          <div class="project-hero__context" aria-label="Project summary">
-            <span>{data.category}</span><span>{data.year}</span><span>{readingMinutes} min read</span>
+          <p class="project-hero__description">{data.subtitle}</p>
+          <div class="project-hero__context" aria-label={t.summary}>
+            <span>{projectType}</span><span>{readingMinutes} {t.minRead}</span>
           </div>
         </Reveal>
         <Reveal delay={120}>
-          {data.cover ? <div data-motion-image><img class="project-cover" src={data.cover} alt={`${data.title} project cover`} /></div> : <div data-motion-image><ProjectVisual type={data.visual} title={data.title} /></div>}
+          <div data-motion-image><ProjectVisual type={visualType} title={data.title} /></div>
         </Reveal>
       </div>
     </header>
@@ -49,36 +70,30 @@ const sections = headings.filter((heading) => heading.depth === 2);
     <Section class="project-overview" labelledby="project-overview-title">
       <Reveal>
         <div class="overview-heading">
-          <p class="eyebrow">At a glance</p>
-          <h2 id="project-overview-title">Project overview</h2>
+          <p class="eyebrow">{t.glance}</p><h2 id="project-overview-title">{t.overview}</h2>
         </div>
       </Reveal>
       <dl class="metadata">
-        <div><dt>Role</dt><dd>{data.role}</dd></div>
-        <div><dt>Timeline</dt><dd>{data.duration} · {data.year}</dd></div>
-        <div><dt>Stack</dt><dd>{data.stack.join(' · ')}</dd></div>
-        <div><dt>Company</dt><dd>{data.company}</dd></div>
-        <div><dt>Status</dt><dd>{data.status}</dd></div>
-        <div><dt>Focus</dt><dd>{data.category}</dd></div>
+        {metaItems.map((item) => <div><dt>{item.label}</dt><dd>{item.value}</dd></div>)}
+        <div><dt>{t.stack}</dt><dd>{data.tags.join(' · ')}</dd></div>
       </dl>
-      {(data.demo || data.github) && <div class="project-links">
-        {data.demo && <Button href={data.demo} label="View live project" external />}
-        {data.github && <Button href={data.github} label="View source" variant="text" external />}
+      {data.github && <div class="project-links">
+        <Button href={data.github} label={t.source} variant="text" external />
       </div>}
     </Section>
 
     <Section class="project-body" labelledby="case-study-content">
-      <h2 id="case-study-content" class="sr-only">Case study content</h2>
+      <h2 id="case-study-content" class="sr-only">{t.content}</h2>
       <div class="project-body__grid">
         <aside class="reading-sidebar">
           <div class="reading-sidebar__inner">
-            <div class="reading-time"><span>Reading time</span><strong>{readingMinutes} minutes</strong></div>
-            <nav aria-label="Table of contents">
-              <p>Contents</p>
+            <div class="reading-time"><span>{t.readingTime}</span><strong>{readingMinutes} {t.minutes}</strong></div>
+            {sections.length > 0 && <nav aria-label={t.toc}>
+              <p>{t.contents}</p>
               <ol>
                 {sections.map((heading, index) => <li><a href={`#${heading.slug}`}><span>{String(index + 1).padStart(2, '0')}</span>{heading.text}</a></li>)}
               </ol>
-            </nav>
+            </nav>}
           </div>
         </aside>
         <div class="prose" data-case-content><slot /></div>
@@ -87,21 +102,17 @@ const sections = headings.filter((heading) => heading.depth === 2);
 
     <Section class="related-projects" labelledby="related-projects-title">
       <Reveal>
-        <p class="eyebrow">Continue exploring</p>
-        <h2 id="related-projects-title">Related projects</h2>
+        <p class="eyebrow">{t.continue}</p><h2 id="related-projects-title">{t.related}</h2>
       </Reveal>
-      <nav class="project-pagination" aria-label="Project navigation">
-        {previous ? <a href={`/projects/${previous.data.slug}`}><span>Previous project</span><strong>← {previous.data.title}</strong><small>{previous.data.category}</small></a> : <a href="/projects"><span>Back to projects</span><strong>← Project archive</strong><small>View all case studies</small></a>}
-        {next ? <a href={`/projects/${next.data.slug}`}><span>Next project</span><strong>{next.data.title} →</strong><small>{next.data.category}</small></a> : <a href="/projects"><span>Next</span><strong>All projects →</strong><small>Return to the archive</small></a>}
+      <nav class="project-pagination" aria-label={t.projectNav}>
+        {previous ? <a href={projectHref(previous.data.project_id)}><span>{t.previous}</span><strong>← {previous.data.title}</strong><small>{previous.data.tier}</small></a> : <a href={archivePath}><span>{t.backProjects}</span><strong>← {t.archive}</strong><small>{t.allStudies}</small></a>}
+        {next ? <a href={projectHref(next.data.project_id)}><span>{t.nextProject}</span><strong>{next.data.title} →</strong><small>{next.data.tier}</small></a> : <a href={archivePath}><span>{t.next}</span><strong>{t.allProjects}</strong><small>{t.returnArchive}</small></a>}
       </nav>
     </Section>
 
     <Section class="project-contact" labelledby="project-contact-title">
       <Reveal>
-        <p class="eyebrow">Start a conversation</p>
-        <h2 id="project-contact-title">Have a question worth exploring?</h2>
-        <p>I’m open to data roles, thoughtful collaborations, and conversations about the work behind this case study.</p>
-        <Button href={`mailto:${profile.email}`} label="Get in touch" />
+        <p class="eyebrow">{t.conversation}</p><h2 id="project-contact-title">{t.question}</h2><p>{t.contactCopy}</p><Button href={`mailto:${profile.email}`} label={t.getInTouch} />
       </Reveal>
     </Section>
   </article>
@@ -130,10 +141,10 @@ const sections = headings.filter((heading) => heading.depth === 2);
     copyButton?.addEventListener('click', async () => {
       try {
         await navigator.clipboard.writeText(window.location.href);
-        copyButton.firstChild!.textContent = 'Copied ';
-        if (copyStatus) copyStatus.textContent = 'Page link copied to clipboard.';
+        copyButton.firstChild!.textContent = `${copyButton.dataset.copied ?? 'Copied'} `;
+        if (copyStatus) copyStatus.textContent = copyButton.dataset.success ?? '';
       } catch {
-        if (copyStatus) copyStatus.textContent = 'Unable to copy automatically. Copy the URL from your browser.';
+        if (copyStatus) copyStatus.textContent = copyButton.dataset.error ?? '';
       }
     });
 
@@ -161,11 +172,10 @@ const sections = headings.filter((heading) => heading.depth === 2);
   .back-link:hover { color: var(--color-accent); transform: translateX(calc(var(--space-1) * -1)); }
   .copy-link { display: inline-flex; align-items: center; gap: var(--space-2); padding: var(--space-2) 0; border: 0; border-bottom: var(--border-width) solid var(--color-line); background: transparent; cursor: pointer; transition: color var(--duration-1) var(--ease-standard), border-color var(--duration-1) var(--ease-standard); }
   .copy-link:hover { color: var(--color-accent); border-color: var(--color-accent); }
-  h1 { max-width: 11ch; margin: var(--space-md) 0; font-size: var(--step-4); font-weight: 450; line-height: .82; letter-spacing: -.075em; text-wrap: balance; }
+  h1 { max-width: 12ch; margin: var(--space-md) 0; font-size: var(--step-4); font-weight: 450; line-height: .82; letter-spacing: -.075em; text-wrap: balance; }
   .project-hero__description { max-width: 44rem; margin: 0 0 var(--space-md); color: var(--color-muted); font-size: var(--step-1); }
   .project-hero__context { display: flex; flex-wrap: wrap; gap: var(--space-4); margin-bottom: var(--space-lg); color: var(--color-muted); font-size: var(--font-size-1); letter-spacing: .1em; text-transform: uppercase; }
   .project-hero__context span + span::before { content: '/'; margin-right: var(--space-4); color: var(--color-line); }
-  .project-cover { width: 100%; max-height: var(--measure); object-fit: cover; }
   .overview-heading { display: grid; grid-template-columns: .7fr 1.3fr; gap: var(--space-lg); align-items: end; margin-bottom: var(--space-lg); }
   .overview-heading h2, .related-projects h2 { max-width: 12ch; margin: 0; font-size: var(--step-3); font-weight: 500; line-height: 1; letter-spacing: -.055em; }
   .metadata { display: grid; grid-template-columns: repeat(3, 1fr); margin: 0; border-top: var(--border-width) solid var(--color-line); }
@@ -187,10 +197,12 @@ const sections = headings.filter((heading) => heading.depth === 2);
   .prose { width: min(100%, var(--measure)); }
   .prose :global(h2) { scroll-margin-top: var(--space-lg); margin: var(--space-xl) 0 var(--space-md); font-size: var(--step-2); font-weight: 500; line-height: 1.08; letter-spacing: -.04em; }
   .prose :global(h2:first-child) { margin-top: 0; }
+  .prose :global(h3) { margin: var(--space-lg) 0 var(--space-sm); font-size: var(--step-1); font-weight: 500; letter-spacing: -.03em; }
   .prose :global(p), .prose :global(li) { color: var(--color-muted); }
   .prose :global(p) { margin: 0 0 var(--space-md); }
   .prose :global(ul), .prose :global(ol) { margin: 0 0 var(--space-md); padding-left: var(--space-5); }
   .prose :global(li) { margin-bottom: var(--space-2); padding-left: var(--space-1); }
+  .prose :global(blockquote) { margin: var(--space-lg) 0; padding-left: var(--space-md); border-left: var(--focus-width) solid var(--color-accent); color: var(--color-text); }
   .prose :global(img) { width: 100%; margin-block: var(--space-lg); }
   .prose :global(a) { color: var(--color-accent); text-decoration: underline; text-underline-offset: var(--space-1); }
   :global([data-case-content] > [data-reveal-ready]) { opacity: 0; transform: translateY(var(--space-4)); transition: opacity var(--duration-4) var(--ease-standard), transform var(--duration-4) var(--ease-standard); }

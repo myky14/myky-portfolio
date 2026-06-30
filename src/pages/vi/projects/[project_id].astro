@@ -1,18 +1,13 @@
 ---
 import { render, type CollectionEntry } from 'astro:content';
-import ProjectLayout from '../../layouts/ProjectLayout.astro';
-import { getProjects } from '../../lib/projects';
+import ProjectLayout from '../../../layouts/ProjectLayout.astro';
+import { getAdjacentProjects, getProjects } from '../../../lib/projects';
 
 export async function getStaticPaths() {
-  const projects = await getProjects();
-
-  return projects.map((project, index) => ({
-    params: { slug: project.data.slug },
-    props: {
-      project,
-      previous: projects[index - 1] ?? null,
-      next: projects[index + 1] ?? null,
-    },
+  const projects = await getProjects('vi');
+  return Promise.all(projects.map(async (project) => {
+    const { previous, next } = await getAdjacentProjects('vi', project.data.project_id);
+    return { params: { project_id: project.data.project_id }, props: { project, previous, next } };
   }));
 }
 
@@ -27,6 +22,6 @@ const { Content, headings } = await render(project);
 const wordCount = (project.body ?? '').trim().split(/\s+/).filter(Boolean).length;
 const readingMinutes = Math.max(1, Math.ceil(wordCount / 220));
 ---
-<ProjectLayout {project} {previous} {next} {headings} {readingMinutes}>
+<ProjectLayout locale="vi" {project} {previous} {next} {headings} {readingMinutes}>
   <Content />
 </ProjectLayout>

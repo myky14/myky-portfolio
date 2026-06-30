@@ -6,44 +6,50 @@ import Button from '../components/Button.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import Reveal from '../components/Reveal.astro';
 import HeroMotionShape from '../components/HeroMotionShape.astro';
-import { profile } from '../data/profile';
-import { experience } from '../data/experience';
+import { getTranslations, getLocalizedPath, type Locale } from '../i18n/config';
 import { getFeaturedProjects } from '../lib/projects';
 
-const projects = await getFeaturedProjects();
+interface Props { locale?: Locale }
+const locale = Astro.props.locale ?? 'en';
+const t = getTranslations(locale);
+const { profile, experience, home } = t;
+const projects = await getFeaturedProjects(locale);
+const projectPath = getLocalizedPath('/projects', locale);
+// Enable when the localized PDF has been added to public/.
+const resumeAvailable = false;
 ---
-<BaseLayout>
+<BaseLayout locale={locale} title={home.meta.title} description={home.meta.description}>
   <section class="hero" id="home" aria-labelledby="hero-title">
     <HeroMotionShape />
-    <div class="hero__top"><p class="eyebrow">Portfolio / 2026</p><p>Based in {profile.location}<br />Available for opportunities</p></div>
+    <div class="hero__top"><p class="eyebrow">{home.portfolio}</p><p>{home.basedIn} {profile.location}<br />{home.available}</p></div>
     <div class="hero__main">
-      <div class="hero__identity"><p class="hero__intro">Hello, I’m</p><h1 id="hero-title" aria-label="Ky Nguyen"><span class="hero__name-line">KY</span><span class="hero__name-line hero__name-line--outline">NGUYEN</span></h1></div>
+      <div class="hero__identity"><p class="hero__intro">{home.hello}</p><h1 id="hero-title" aria-label="Ky Nguyen"><span class="hero__name-line">KY</span><span class="hero__name-line hero__name-line--outline">NGUYEN</span></h1></div>
       <div class="hero__summary hero__animated-panel">
-        <dl class="hero__facts"><div><dt>Role</dt><dd>{profile.role}</dd></div><div><dt>Location</dt><dd>{profile.location} / ICT</dd></div><div><dt>Contact</dt><dd><a href={`mailto:${profile.email}`}>Email me ↗</a></dd></div></dl>
-        <p>{profile.summary}</p><Button href="#projects" label="View selected work" />
+        <dl class="hero__facts"><div><dt>{home.role}</dt><dd>{profile.role}</dd></div><div><dt>{home.location}</dt><dd>{profile.location} / ICT</dd></div><div><dt>{home.contact}</dt><dd><a href={`mailto:${profile.email}`}>{home.emailMe}</a></dd></div></dl>
+        <p>{profile.summary}</p><Button href="#projects" label={home.viewWork} />
       </div>
     </div>
-    <div class="hero__foot"><span>Data / Decisions / Clarity</span><a href="#projects">Scroll to explore <i aria-hidden="true">↓</i></a></div>
+    <div class="hero__foot"><span>{home.tagline}</span><a href="#projects">{home.scroll} <i aria-hidden="true">↓</i></a></div>
   </section>
 
   <Section id="projects" labelledby="projects-title">
-    <Reveal><Heading eyebrow="Selected work" title="Analysis with a point of view." id="projects-title"><p class="heading-copy">Selected studies shaped around the questions a growing business needs answered.</p></Heading></Reveal>
-    <div class="projects">{projects.map((project) => <ProjectCard {project} />)}</div>
-    <div class="projects__archive"><Button href="/projects" label="View all projects" variant="text" /></div>
+    <Reveal><Heading eyebrow={home.selectedEyebrow} title={home.selectedTitle} id="projects-title"><p class="heading-copy">{home.selectedCopy}</p></Heading></Reveal>
+    <div class="projects">{projects.map((project) => <ProjectCard {project} {locale} />)}</div>
+    <div class="projects__archive"><Button href={projectPath} label={home.viewAll} variant="text" /></div>
   </Section>
 
   <Section id="about" labelledby="about-title" class="about">
     <div class="about__grid">
-      <Reveal><Heading eyebrow="Details / About" title="Curiosity, made useful." id="about-title" /></Reveal>
+      <Reveal><Heading eyebrow={home.aboutEyebrow} title={home.aboutTitle} id="about-title" /></Reveal>
       <Reveal delay={100} class="about__copy">
         {profile.about.map((paragraph) => <p>{paragraph}</p>)}
-        <div class="toolbox"><p>Toolkit</p><ul>{profile.tools.map((tool) => <li>{tool}</li>)}</ul></div>
+        <div class="toolbox"><p>{home.toolkit}</p><ul>{profile.tools.map((tool) => <li>{tool}</li>)}</ul></div>
       </Reveal>
     </div>
   </Section>
 
   <Section id="experience" labelledby="experience-title">
-    <Reveal><Heading eyebrow="Experience" title="Always learning. Always clarifying." id="experience-title" /></Reveal>
+    <Reveal><Heading eyebrow={home.experienceEyebrow} title={home.experienceTitle} id="experience-title" /></Reveal>
     <div class="timeline">
       {experience.map((item, index) => <Reveal delay={index * 80} class="timeline__item"><p class="timeline__period">{item.period}</p><div><h3>{item.role}</h3><p>{item.organization}</p></div><p>{item.description}</p></Reveal>)}
     </div>
@@ -51,17 +57,17 @@ const projects = await getFeaturedProjects();
 
   <Section id="contact" labelledby="contact-title" class="contact">
     <Reveal>
-      <p class="eyebrow">Contact</p><h2 id="contact-title">Have a question<br />worth exploring?</h2>
+      <p class="eyebrow">{home.contactEyebrow}</p><h2 id="contact-title">{home.contactTitle}</h2>
       <a class="contact__email" href={`mailto:${profile.email}`}>{profile.email}<span aria-hidden="true">↗</span></a>
       <div class="contact__links"><Button href={profile.linkedin} label="LinkedIn" variant="text" external /><Button href={profile.github} label="GitHub" variant="text" external /></div>
     </Reveal>
   </Section>
 
   <Section id="resume" labelledby="resume-title" class="resume">
-    <Reveal><div class="resume__grid"><div><p class="eyebrow">Resume</p><h2 id="resume-title">The concise version.</h2></div><p>Skills, experience, and selected work—packaged for a quick review. The downloadable PDF is currently being prepared.</p>{profile.resumePath ? <Button href={profile.resumePath} label="Download resume" download /> : <Button label="Resume coming soon" disabled />}</div></Reveal>
+    <Reveal><div class="resume__grid"><div><p class="eyebrow">{home.resumeEyebrow}</p><h2 id="resume-title">{home.resumeTitle}</h2></div><p>{home.resumeCopy}</p>{resumeAvailable ? <Button href={profile.resumePath} label={home.downloadResume} download /> : <Button label={home.resumeSoon} disabled />}</div></Reveal>
   </Section>
 
-  <footer><p>© {new Date().getFullYear()} {profile.fullName}</p><p>Designed with intent. Built with Astro.</p><a href="#home">Back to top ↑</a></footer>
+  <footer><p>© {new Date().getFullYear()} {profile.fullName}</p><p>{home.footer}</p><a href="#home">{home.backTop}</a></footer>
 </BaseLayout>
 <style>
   .hero { position: relative; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; justify-content: space-between; padding: clamp(var(--space-5),3vw,var(--space-7)) var(--space-lg); border-bottom: var(--border-width) solid var(--color-line); scroll-margin-top: 0; }

@@ -1,17 +1,21 @@
 ---
 import '../styles/global.css';
 import Nav from '../components/Nav.astro';
-import { profile } from '../data/profile';
+import { getLocalizedPath, getTranslations, type Locale } from '../i18n/config';
 
-interface Props { title?: string; description?: string; }
+interface Props { title?: string; description?: string; locale?: Locale; alternatePath?: string; }
+const locale = Astro.props.locale ?? 'en';
+const { profile, common, home } = getTranslations(locale);
 const {
-  title = `${profile.displayName} — ${profile.role}`,
-  description = `${profile.fullName} is a ${profile.role} in ${profile.location}, turning complex data into clear, actionable insight.`,
+  title = home.meta.title, description = home.meta.description, alternatePath,
 } = Astro.props;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+const otherPath = alternatePath ?? getLocalizedPath(Astro.url.pathname, locale === 'en' ? 'vi' : 'en');
+const enURL = new URL(locale === 'en' ? Astro.url.pathname : otherPath, Astro.site);
+const viURL = new URL(locale === 'vi' ? Astro.url.pathname : otherPath, Astro.site);
 ---
 <!doctype html>
-<html lang="en">
+<html lang={locale}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width" />
@@ -21,12 +25,15 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
     <meta name="theme-color" content="#080b0c" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="canonical" href={canonicalURL} />
+    <link rel="alternate" hreflang="en" href={enURL} />
+    <link rel="alternate" hreflang="vi" href={viURL} />
+    <link rel="alternate" hreflang="x-default" href={enURL} />
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonicalURL} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:site_name" content={`${profile.displayName} Portfolio`} />
-    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale" content={locale === 'vi' ? 'vi_VN' : 'en_US'} />
     <meta name="twitter:card" content="summary" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
@@ -34,8 +41,74 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
     <title>{title}</title>
   </head>
   <body>
-    <a class="skip-link" href="#main-content">Skip to content</a>
-    <Nav />
+    <a class="skip-link" href="#main-content">{common.skip}</a>
+    <Nav {locale} {alternatePath} />
     <main class="site-main" id="main-content"><slot /></main>
+    <script is:inline>
+      (() => {
+        const storageKey = 'myky:locale-scroll';
+        const reduceMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const scrollRatio = () => {
+          const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+          return scrollable > 0 ? Math.min(1, Math.max(0, window.scrollY / scrollable)) : 0;
+        };
+        const projectHeadings = () => [...document.querySelectorAll('[data-case-content] h2[id], [data-case-content] h3[id]')];
+        const nearestHeading = () => {
+          const headings = projectHeadings();
+          if (!headings.length) return null;
+          const anchorLine = Math.min(window.innerHeight * 0.35, 220);
+          let best = headings[0];
+          let bestDistance = Number.POSITIVE_INFINITY;
+          headings.forEach((heading) => {
+            const distance = Math.abs(heading.getBoundingClientRect().top - anchorLine);
+            if (distance < bestDistance) {
+              best = heading;
+              bestDistance = distance;
+            }
+          });
+          return { id: best.id, index: headings.indexOf(best) };
+        };
+        const saveLocaleScroll = (event) => {
+          const link = event.currentTarget;
+          if (!(link instanceof HTMLAnchorElement)) return;
+          const target = new URL(link.href, window.location.href);
+          if (target.origin !== window.location.origin) return;
+          const heading = projectHeadings().length ? nearestHeading() : null;
+          sessionStorage.setItem(storageKey, JSON.stringify({
+            targetPath: target.pathname,
+            ratio: scrollRatio(),
+            headingId: heading?.id ?? null,
+            headingIndex: heading?.index ?? null,
+          }));
+        };
+        const restoreLocaleScroll = () => {
+          const raw = sessionStorage.getItem(storageKey);
+          if (!raw) return;
+          sessionStorage.removeItem(storageKey);
+          let state;
+          try {
+            state = JSON.parse(raw);
+          } catch {
+            return;
+          }
+          if (!state || state.targetPath !== window.location.pathname) return;
+          requestAnimationFrame(() => requestAnimationFrame(() => {
+            const headings = projectHeadings();
+            const targetHeading = headings.length
+              ? document.getElementById(state.headingId) ?? headings[state.headingIndex]
+              : null;
+            if (targetHeading) {
+              targetHeading.scrollIntoView({ block: 'start', behavior: reduceMotion() ? 'auto' : 'smooth' });
+              return;
+            }
+            const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+            if (scrollable > 0) window.scrollTo({ top: scrollable * Math.min(1, Math.max(0, state.ratio ?? 0)), behavior: reduceMotion() ? 'auto' : 'smooth' });
+          }));
+        };
+        document.querySelectorAll('[data-locale-switch]').forEach((link) => link.addEventListener('click', saveLocaleScroll));
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', restoreLocaleScroll, { once: true });
+        else restoreLocaleScroll();
+      })();
+    </script>
   </body>
 </html>

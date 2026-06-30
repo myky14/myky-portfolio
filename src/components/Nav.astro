@@ -1,23 +1,29 @@
 ---
-import { navigation, profile } from '../data/profile';
-const isHome = Astro.url.pathname === '/';
-const projectRouteActive = Astro.url.pathname.startsWith('/projects');
-const resolveHref = (label: string, href: string) => {
+import { getLocaleFromUrl, getLocalizedPath, getTranslations, type Locale } from '../i18n/config';
+interface Props { locale?: Locale; alternatePath?: string }
+const locale = Astro.props.locale ?? getLocaleFromUrl(Astro.url);
+const { navigation, profile, common } = getTranslations(locale);
+const homePath = getLocalizedPath('/', locale);
+const isHome = Astro.url.pathname === homePath;
+const projectRouteActive = Astro.url.pathname.startsWith(getLocalizedPath('/projects', locale));
+const resolveHref = (key: string, href: string) => {
   if (isHome) return href;
-  if (label === 'Projects') return '/projects';
-  return `/${href}`;
+  if (key === 'projects') return getLocalizedPath('/projects', locale);
+  return `${homePath}${href}`;
 };
+const alternateLocale: Locale = locale === 'en' ? 'vi' : 'en';
+const alternatePath = Astro.props.alternatePath ?? getLocalizedPath(Astro.url.pathname, alternateLocale);
 ---
 <header class="nav">
-  <a class="nav__brand" href={isHome ? '#home' : '/'} aria-label={`${profile.displayName}, back to home`}>
-    <span>KN</span><span class="nav__name">{profile.displayName}</span>
+  <a class="nav__brand" href={isHome ? '#home' : homePath} aria-label="Ky Nguyen">
+    <span class="nav__mark" aria-hidden="true">KN</span><span class="nav__name">{profile.displayName}</span>
   </a>
-  <nav aria-label="Primary navigation">
+  <nav aria-label={common.primaryNav}>
     <ul>
-      {navigation.map((item, index) => <li><a href={resolveHref(item.label, item.href)} data-section-link={isHome ? item.href.slice(1) : undefined} class:list={{ 'is-active': !isHome && item.label === 'Projects' && projectRouteActive }} aria-current={!isHome && item.label === 'Projects' && projectRouteActive ? 'page' : undefined}><span>0{index + 1}</span>{item.label}</a></li>)}
+      {navigation.map((item, index) => <li><a href={resolveHref(item.key, item.href)} data-section-link={isHome ? item.href.slice(1) : undefined} class:list={{ 'is-active': !isHome && item.key === 'projects' && projectRouteActive }} aria-current={!isHome && item.key === 'projects' && projectRouteActive ? 'page' : undefined}><span>0{index + 1}</span>{item.label}</a></li>)}
     </ul>
   </nav>
-  <a class="nav__status" href={`mailto:${profile.email}`} aria-label={`Email ${profile.displayName}`}><i></i><span>Available</span></a>
+  <div class="language-switcher" aria-label={common.languageNav}><a href={locale === 'en' ? Astro.url.pathname : alternatePath} aria-current={locale === 'en' ? 'true' : undefined} data-locale-switch>EN</a><span>/</span><a href={locale === 'vi' ? Astro.url.pathname : alternatePath} aria-current={locale === 'vi' ? 'true' : undefined} data-locale-switch>VI</a></div>
 </header>
 <script>
   const links = [...document.querySelectorAll<HTMLAnchorElement>('[data-section-link]')];
@@ -44,27 +50,30 @@ const resolveHref = (label: string, href: string) => {
   }
 </script>
 <style>
-  .nav { position: fixed; z-index: 20; inset: 0 auto 0 0; width: var(--sidebar-width); display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: var(--space-5) 0; background: color-mix(in srgb, var(--surface-page) 88%, transparent); border-right: var(--border-width) solid var(--color-line); backdrop-filter: blur(var(--space-4)); }
-  .nav__brand { display: grid; place-items: center; width: var(--control-height); aspect-ratio: 1; border: var(--border-width) solid var(--color-accent); color: var(--color-accent); font-weight: 800; letter-spacing: -.08em; }
+  .nav { position: fixed; z-index: 20; inset: 0 auto 0 0; width: var(--sidebar-width); display: flex; flex-direction: column; align-items: center; padding: var(--space-5) 0; background: color-mix(in srgb, var(--surface-page) 88%, transparent); border-right: var(--border-width) solid var(--color-line); backdrop-filter: blur(var(--space-4)); }
+  .nav__brand { display: grid; place-items: center; width: var(--control-height); aspect-ratio: 1; border: var(--border-width) solid var(--color-accent); color: var(--color-accent); }
+  .nav__mark { display: grid; place-items: center; width: 100%; height: 100%; padding: var(--space-2); color: currentColor; font-family: var(--font-display); font-size: 1.25rem; font-weight: 900; line-height: 1; letter-spacing: -.06em; }
   .nav__name { display: none; }
-  ul { display: flex; flex-direction: column; gap: var(--space-6); margin: 0; padding: 0; list-style: none; }
+  nav { margin-top: calc(var(--space-6) + var(--space-1)); }
+  ul { display: flex; flex-direction: column; gap: var(--space-4); margin: 0; padding: 0; list-style: none; }
   nav a { position: relative; display: flex; align-items: center; gap: var(--space-2); padding: var(--space-1) var(--space-2); writing-mode: vertical-rl; transform: rotate(180deg); color: var(--color-muted); font-size: var(--font-size-1); font-weight: 700; letter-spacing: .1em; text-transform: uppercase; transition: color var(--duration-1) var(--ease-standard); }
   nav a::after { content: ''; position: absolute; right: calc(var(--space-2) * -1); top: 0; width: var(--border-width); height: 100%; background: var(--color-accent); opacity: 0; transform: scaleY(0); transform-origin: bottom; transition: transform var(--duration-3) var(--ease-enter), opacity var(--duration-2) var(--ease-standard); }
   nav a:hover, nav a.is-active { color: var(--color-text); }
   nav a:hover::after, nav a.is-active::after { opacity: 1; transform: scaleY(1); }
   nav a span { color: var(--color-accent); font-size: var(--font-size-1); }
-  .nav__status { display: flex; align-items: center; gap: var(--space-2); writing-mode: vertical-rl; transform: rotate(180deg); color: var(--color-muted); font-size: var(--font-size-1); letter-spacing: .12em; text-transform: uppercase; }
-  .nav__status i { width: var(--space-2); aspect-ratio: 1; border-radius: var(--radius-round); background: var(--color-accent); box-shadow: 0 0 0 var(--space-1) var(--color-accent-soft); }
+  .language-switcher { display: flex; gap: var(--space-1); margin-top: auto; color: var(--color-muted); font-size: var(--font-size-1); font-weight: 700; letter-spacing: .08em; }
+  .language-switcher a[aria-current="true"] { color: var(--color-accent); }
   @media (max-width: 780px) {
-    .nav { inset: 0 0 auto; width: auto; height: var(--nav-height); flex-direction: row; padding: 0 var(--space-md); border-right: 0; border-bottom: var(--border-width) solid var(--color-line); }
-    .nav__brand { display: flex; width: auto; aspect-ratio: auto; gap: var(--space-3); border: 0; letter-spacing: normal; }
-    .nav__brand > span:first-child { display: grid; place-items: center; width: var(--control-height); aspect-ratio: 1; border: var(--border-width) solid var(--color-accent); letter-spacing: -.08em; }
+    .nav { inset: 0 0 auto; width: auto; height: var(--nav-height); flex-direction: row; justify-content: space-between; padding: 0 var(--space-md); border-right: 0; border-bottom: var(--border-width) solid var(--color-line); }
+    .nav__brand { display: flex; width: auto; aspect-ratio: auto; gap: var(--space-3); border: 0; }
+    .nav__mark { width: var(--control-height); aspect-ratio: 1; border: var(--border-width) solid var(--color-accent); }
     .nav__name { display: inline; color: var(--color-text); font-size: var(--font-size-2); }
-    nav { min-width: 0; overflow-x: auto; scrollbar-width: none; }
+    nav { min-width: 0; margin-top: 0; overflow-x: auto; scrollbar-width: none; }
     nav::-webkit-scrollbar { display: none; }
     ul { flex-direction: row; gap: var(--space-1); }
     nav a { min-height: var(--control-height); padding: var(--space-2); writing-mode: horizontal-tb; transform: none; font-size: var(--font-size-1); white-space: nowrap; }
-    nav a span, nav a::after, .nav__status { display: none; }
+    nav a span, nav a::after { display: none; }
+    .language-switcher { margin-top: 0; }
   }
   @media (max-width: 500px) {
     .nav { gap: var(--space-2); padding-inline: var(--space-sm) 0; }
