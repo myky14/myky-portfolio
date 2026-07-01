@@ -9,10 +9,11 @@ interface Props {
   tags: string[];
   demo?: string;
   github?: string;
+  externalLinkLabel: string;
   t: ReturnType<typeof getTranslations>['common']['detail'];
 }
 
-const { items, tags, demo, github, t } = Astro.props;
+const { items, tags, demo, github, externalLinkLabel, t } = Astro.props;
 ---
 <Section class="project-overview" labelledby="project-overview-title">
   <Reveal>
@@ -25,7 +26,7 @@ const { items, tags, demo, github, t } = Astro.props;
     <div><dt>{t.stack}</dt><dd>{tags.join(' · ')}</dd></div>
   </dl>
   {(demo || github) && <div class="project-links">
-    {demo && <Button href={demo} label={t.demo} external />}
-    {github && <Button href={github} label={t.source} variant="text" external />}
+    {demo && <Button href={demo} label={t.demo} external externalLabel={externalLinkLabel.replace('{label}', t.demo)} />}
+    {github && <Button href={github} label={t.source} variant="text" external externalLabel={externalLinkLabel.replace('{label}', t.source)} />}
   </div>}
 </Section>

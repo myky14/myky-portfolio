@@ -4,6 +4,8 @@ export const common = {
   primaryNav: 'Primary navigation',
   languageNav: 'Language selection',
   backHome: 'back to home',
+  externalLink: '{label} (opens in a new tab)',
+  abstractVisual: 'Abstract data visualization for {title}',
   project: {
     label: 'Project',
     tiers: {

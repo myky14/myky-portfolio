@@ -4,6 +4,8 @@ export const common = {
   primaryNav: 'Điều hướng chính',
   languageNav: 'Chọn ngôn ngữ',
   backHome: 'về trang chủ',
+  externalLink: '{label} (mở trong tab mới)',
+  abstractVisual: 'Hình minh họa dữ liệu trừu tượng cho {title}',
   project: {
     label: 'Dự án',
     tiers: {

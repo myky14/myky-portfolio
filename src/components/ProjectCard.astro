@@ -14,6 +14,8 @@ const href = getLocalizedPath(`/projects/${data.project_id}`, locale);
 const visualType = getProjectVisualType(project);
 const tierLabel = translations.project.tiers[data.tier];
 const metaLabel = translations.project.label;
+const visualLabel = translations.abstractVisual.replace('{title}', data.title);
+const demoLabel = translations.externalLink.replace('{label}', t.demoLabel.replace('{title}', data.title));
 const visibleTags = compact ? data.tags.slice(0, 4) : data.tags;
 ---
 <article class:list={['project', `project--${visualType}`, { 'project--featured': data.tier === 'featured', 'project--compact': compact }]} aria-labelledby={`project-${data.project_id}`}>
@@ -30,12 +32,12 @@ const visibleTags = compact ? data.tags.slice(0, 4) : data.tags;
     <ul aria-label={t.tools}>{visibleTags.map((tag) => <li>{tag}</li>)}</ul>
     <div class="project__actions">
       <a class="project__cta" href={href}>{t.view} <i aria-hidden="true">↗</i></a>
-      {data.demo && <a class="project__demo" href={data.demo} target="_blank" rel="noopener noreferrer" aria-label={t.demoLabel.replace('{title}', data.title)}>{t.demo}</a>}
+      {data.demo && <a class="project__demo" href={data.demo} target="_blank" rel="noopener noreferrer" aria-label={demoLabel}>{t.demo}</a>}
     </div>
   </Reveal>
   {!compact && <Reveal delay={120}>
     <a class="project__visual-link" href={href} aria-label={t.viewLabel.replace('{title}', data.title)} data-motion-image>
-      <ProjectVisual type={visualType} title={data.title} />
+      <ProjectVisual type={visualType} label={visualLabel} />
     </a>
   </Reveal>}
 </article>

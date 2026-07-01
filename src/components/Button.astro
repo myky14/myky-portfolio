@@ -1,13 +1,13 @@
 ---
-interface Props { href?: string; label: string; variant?: 'primary'|'text'; external?: boolean; download?: boolean; disabled?: boolean; }
-const { href, label, variant = 'primary', external = false, download = false, disabled = false } = Astro.props;
+interface Props { href?: string; label: string; variant?: 'primary'|'text'; external?: boolean; externalLabel?: string; download?: boolean; disabled?: boolean; }
+const { href, label, variant = 'primary', external = false, externalLabel, download = false, disabled = false } = Astro.props;
 ---
 {disabled || !href ? (
   <span class:list={['button', `button--${variant}`, 'button--disabled']} aria-disabled="true">
     <span>{label}</span><span aria-hidden="true">—</span>
   </span>
 ) : (
-  <a class:list={['button', `button--${variant}`]} {href} target={external ? '_blank' : undefined} rel={external ? 'noopener noreferrer' : undefined} {download} aria-label={external ? `${label} (opens in a new tab)` : label}>
+  <a class:list={['button', `button--${variant}`]} {href} target={external ? '_blank' : undefined} rel={external ? 'noopener noreferrer' : undefined} {download} aria-label={external ? externalLabel ?? label : label}>
     <span>{label}</span><span aria-hidden="true">↗</span>
   </a>
 )}

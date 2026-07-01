@@ -68,12 +68,12 @@ const alternatePath = Astro.props.alternatePath ?? getLocalizedPath(Astro.url.pa
     .nav__brand { display: flex; width: auto; aspect-ratio: auto; gap: var(--space-3); border: 0; }
     .nav__mark { width: var(--control-height); aspect-ratio: 1; border: var(--border-width) solid var(--color-accent); }
     .nav__name { display: inline; color: var(--color-text); font-size: var(--font-size-2); }
-    nav { min-width: 0; margin-top: 0; overflow-x: auto; scrollbar-width: none; }
+    nav { flex: 1 1 auto; min-width: 0; margin-top: 0; overflow-x: auto; overscroll-behavior-inline: contain; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
     nav::-webkit-scrollbar { display: none; }
     ul { flex-direction: row; gap: var(--space-1); }
     nav a { min-height: var(--control-height); padding: var(--space-2); writing-mode: horizontal-tb; transform: none; font-size: var(--font-size-1); white-space: nowrap; }
     nav a span, nav a::after { display: none; }
-    .language-switcher { margin-top: 0; }
+    .language-switcher { flex: 0 0 auto; margin-top: 0; }
   }
   @media (max-width: 500px) {
     .nav { gap: var(--space-2); padding-inline: var(--space-sm) 0; }

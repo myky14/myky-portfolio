@@ -13,11 +13,12 @@ interface Props {
   readingMinutes: number;
   archivePath: string;
   visualType: 'retail' | 'operations' | 'retention';
+  visualLabel: string;
   media?: ProjectMedia;
   t: ReturnType<typeof getTranslations>['common']['detail'];
 }
 
-const { project, locale, projectType, readingMinutes, archivePath, visualType, media, t } = Astro.props;
+const { project, locale, projectType, readingMinutes, archivePath, visualType, visualLabel, media, t } = Astro.props;
 const { data } = project;
 ---
 <header class="project-hero">
@@ -45,7 +46,7 @@ const { data } = project;
           <strong>{media.hero.title[locale]}</strong>
           {media.hero.caption && <span>{media.hero.caption[locale]}</span>}
         </figcaption>
-      </figure> : <div class="project-visual-fallback" data-motion-image><ProjectVisual type={visualType} title={data.title} /></div>}
+      </figure> : <div class="project-visual-fallback" data-motion-image><ProjectVisual type={visualType} label={visualLabel} /></div>}
     </Reveal>
   </div>
 </header>

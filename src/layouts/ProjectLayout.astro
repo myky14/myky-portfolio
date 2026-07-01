@@ -41,6 +41,7 @@ const projectHref = (projectId: string) => getLocalizedPath(`/projects/${project
 const previousHref = previous ? projectHref(previous.data.project_id) : undefined;
 const nextHref = next ? projectHref(next.data.project_id) : undefined;
 const visualType = getProjectVisualType(project);
+const visualLabel = translations.common.abstractVisual.replace('{title}', data.title);
 const media = getProjectMedia(data.project_id);
 const seo = getProjectSeo(project, profile.displayName);
 const seoImage = seo.image ?? media?.hero?.src.src;
@@ -73,8 +74,8 @@ const metaItems = [
   <ProjectReadingProgress label={t.progress} />
 
   <article class="case-study">
-    <ProjectHero {project} {locale} {projectType} {readingMinutes} {archivePath} {visualType} {media} {t} />
-    <ProjectMetadata items={metaItems} tags={data.tags} demo={data.demo} github={data.github} {t} />
+    <ProjectHero {project} {locale} {projectType} {readingMinutes} {archivePath} {visualType} {visualLabel} {media} {t} />
+    <ProjectMetadata items={metaItems} tags={data.tags} demo={data.demo} github={data.github} externalLinkLabel={translations.common.externalLink} {t} />
     <ProjectContent {sections} {readingMinutes} {contentHtml} {supplementaryHtml} {t}><slot /></ProjectContent>
     <ProjectGallery items={media?.gallery} {locale} {t} />
     <ProjectPagination {previous} {next} {previousHref} {nextHref} {archivePath} tierLabels={projectLabels.tiers} {t} />

@@ -1,8 +1,8 @@
 ---
-interface Props { type: 'retail'|'operations'|'retention'; title: string; }
-const { type, title } = Astro.props;
+interface Props { type: 'retail'|'operations'|'retention'; label: string; }
+const { type, label } = Astro.props;
 ---
-<div class:list={['visual', `visual--${type}`]} role="img" aria-label={`Abstract data visualization for ${title}`}>
+<div class:list={['visual', `visual--${type}`]} role="img" aria-label={label}>
   <div class="visual__top"><span>Selected analysis</span><b>{type === 'retail' ? 'RPL / 01' : type === 'operations' ? 'DOS / 02' : 'CRS / 03'}</b></div>
   <div class="visual__index" aria-hidden="true">{type === 'retail' ? '01' : type === 'operations' ? '02' : '03'}</div>
   <div class="composition" aria-hidden="true">

@@ -1,9 +1,10 @@
 import type { CollectionEntry } from 'astro:content';
+import { existsSync } from 'node:fs';
 import type { Locale } from '../i18n/config';
 import { getLocalizedPath } from '../i18n/config';
 
 export const siteUrl = 'https://myky-portfolio.vercel.app';
-export const defaultSeoImage = '/favicon.svg';
+export const defaultSeoImage = existsSync(new URL('../../public/og-image.png', import.meta.url)) ? '/og-image.png' : '/favicon.svg';
 export const siteName = 'Ky Nguyen Portfolio';
 
 type SeoInput = {

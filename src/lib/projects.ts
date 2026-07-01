@@ -110,5 +110,3 @@ export function getProjectVisualType(project: ProjectEntry): ProjectVisualType {
   const visuals: ProjectVisualType[] = ['retail', 'operations', 'retention'];
   return visuals[(project.data.order - 1) % visuals.length];
 }
-
-export const getAllProjects = getProjects;

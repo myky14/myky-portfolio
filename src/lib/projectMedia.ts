@@ -13,7 +13,6 @@ export type ProjectMediaItem = {
   title: LocalizedText;
   alt: LocalizedText;
   caption?: LocalizedText;
-  variant?: 'hero' | 'gallery';
 };
 
 export type ProjectMedia = {
@@ -102,12 +101,4 @@ const projectMediaRegistry: Record<string, ProjectMedia> = {
 
 export function getProjectMedia(projectId: string): ProjectMedia | undefined {
   return projectMediaRegistry[projectId];
-}
-
-export function hasProjectMedia(projectId: string): boolean {
-  return projectId in projectMediaRegistry;
-}
-
-export function getProjectHeroImage(projectId: string): ImageMetadata | undefined {
-  return getProjectMedia(projectId)?.hero?.src;
 }
