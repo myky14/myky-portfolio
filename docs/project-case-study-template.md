@@ -61,3 +61,25 @@ TODO
 ```
 
 For smaller secondary work, use the same project frontmatter and set `tier: more`. Add the English file to `src/content/projects/en/` and the Vietnamese file to `src/content/projects/vi/` with the same `project_id`. These appear on `/projects/more` and `/vi/projects/more`, and they still use the shared detail route.
+
+## Optional supplementary content
+
+Add a thematic break after the main case study when a project needs supplementary material:
+
+```md
+## If I did it again
+
+Main case-study content.
+
+---
+
+## Supplementary topic
+
+Supplementary content.
+```
+
+Everything after the first `---` renders inside the localized, collapsed supplementary section. The convention works for any project and requires no component change.
+
+## Optional project media
+
+Keep screenshots in `src/assets/projects/<project_id>/`, then import and register them under the matching `project_id` in `src/lib/projectMedia.ts`. The registry accepts an optional hero image and gallery items with localized titles, alt text, and captions. This preserves Astro image optimization; do not move project images to `public`.
