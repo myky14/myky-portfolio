@@ -1,0 +1,26 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Section from '../Section.astro';
+import Reveal from '../Reveal.astro';
+import type { getTranslations } from '../../i18n/config';
+
+interface Props {
+  previous?: CollectionEntry<'projects'> | null;
+  next?: CollectionEntry<'projects'> | null;
+  previousHref?: string;
+  nextHref?: string;
+  archivePath: string;
+  t: ReturnType<typeof getTranslations>['common']['detail'];
+}
+
+const { previous, next, previousHref, nextHref, archivePath, t } = Astro.props;
+---
+<Section class="related-projects" labelledby="related-projects-title">
+  <Reveal>
+    <p class="eyebrow">{t.continue}</p><h2 id="related-projects-title">{t.related}</h2>
+  </Reveal>
+  <nav class="project-pagination" aria-label={t.projectNav}>
+    {previous && previousHref ? <a href={previousHref}><span>{t.previous}</span><strong>← {previous.data.title}</strong><small>{previous.data.tier}</small></a> : <a href={archivePath}><span>{t.backProjects}</span><strong>← {t.archive}</strong><small>{t.allStudies}</small></a>}
+    {next && nextHref ? <a href={nextHref}><span>{t.nextProject}</span><strong>{next.data.title} →</strong><small>{next.data.tier}</small></a> : <a href={archivePath}><span>{t.next}</span><strong>{t.allProjects}</strong><small>{t.returnArchive}</small></a>}
+  </nav>
+</Section>

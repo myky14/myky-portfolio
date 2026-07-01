@@ -6,21 +6,22 @@ import employeeReview from '../assets/projects/ledger-automation/employee-review
 import finalOutput from '../assets/projects/ledger-automation/final-output.png';
 import type { Locale } from '../i18n/config';
 
-type LocalizedText = Record<Locale, string>;
+export type LocalizedText = Record<Locale, string>;
 
 export type ProjectMediaItem = {
   src: ImageMetadata;
   title: LocalizedText;
-  caption: LocalizedText;
   alt: LocalizedText;
+  caption?: LocalizedText;
+  variant?: 'hero' | 'gallery';
 };
 
 export type ProjectMedia = {
-  hero: ProjectMediaItem;
-  gallery: ProjectMediaItem[];
+  hero?: ProjectMediaItem;
+  gallery?: ProjectMediaItem[];
 };
 
-export const projectMedia: Record<string, ProjectMedia> = {
+const projectMediaRegistry: Record<string, ProjectMedia> = {
   'ledger-automation': {
     hero: {
       src: streamlitHome,
@@ -100,5 +101,13 @@ export const projectMedia: Record<string, ProjectMedia> = {
 };
 
 export function getProjectMedia(projectId: string): ProjectMedia | undefined {
-  return projectMedia[projectId];
+  return projectMediaRegistry[projectId];
+}
+
+export function hasProjectMedia(projectId: string): boolean {
+  return projectId in projectMediaRegistry;
+}
+
+export function getProjectHeroImage(projectId: string): ImageMetadata | undefined {
+  return getProjectMedia(projectId)?.hero?.src;
 }

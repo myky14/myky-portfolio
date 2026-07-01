@@ -1,11 +1,13 @@
 ---
 import type { CollectionEntry } from 'astro:content';
-import { Image } from 'astro:assets';
 import BaseLayout from './BaseLayout.astro';
-import Section from '../components/Section.astro';
-import Button from '../components/Button.astro';
-import ProjectVisual from '../components/ProjectVisual.astro';
-import Reveal from '../components/Reveal.astro';
+import ProjectReadingProgress from '../components/project/ProjectReadingProgress.astro';
+import ProjectHero from '../components/project/ProjectHero.astro';
+import ProjectMetadata from '../components/project/ProjectMetadata.astro';
+import ProjectContent from '../components/project/ProjectContent.astro';
+import ProjectGallery from '../components/project/ProjectGallery.astro';
+import ProjectPagination from '../components/project/ProjectPagination.astro';
+import ProjectCTA from '../components/project/ProjectCTA.astro';
 import { getLocalizedPath, getTranslations, type Locale } from '../i18n/config';
 import { getProjectMedia } from '../lib/projectMedia';
 import { getProjectById, getProjectVisualType } from '../lib/projects';
@@ -35,9 +37,12 @@ const otherLocale: Locale = locale === 'en' ? 'vi' : 'en';
 await getProjectById(otherLocale, data.project_id);
 const alternatePath = getLocalizedPath(`/projects/${data.project_id}`, otherLocale);
 const projectHref = (projectId: string) => getLocalizedPath(`/projects/${projectId}`, locale);
+const previousHref = previous ? projectHref(previous.data.project_id) : undefined;
+const nextHref = next ? projectHref(next.data.project_id) : undefined;
 const visualType = getProjectVisualType(project);
 const media = getProjectMedia(data.project_id);
 const seo = getProjectSeo(project, profile.displayName);
+const seoImage = seo.image ?? media?.hero?.src.src;
 const structuredData = {
   '@context': 'https://schema.org',
   '@type': 'CreativeWork',
@@ -67,162 +72,19 @@ const metaItems = [
   data.status && { label: t.status, value: data.status },
 ].filter(Boolean) as { label: string; value: string }[];
 ---
-<BaseLayout {locale} {alternatePath} title={seo.title} description={seo.description} image={seo.image} keywords={seo.keywords ?? data.tags} ogType="article" {structuredData}>
-  <div class="reading-progress" role="progressbar" aria-label={t.progress} aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
+<BaseLayout {locale} {alternatePath} title={seo.title} description={seo.description} image={seoImage} keywords={seo.keywords ?? data.tags} ogType="article" {structuredData}>
+  <ProjectReadingProgress label={t.progress} />
 
   <article class="case-study">
-    <header class="project-hero">
-      <div class="project-hero__inner">
-        <Reveal>
-          <div class="project-hero__nav">
-            <a class="back-link" href={archivePath}>{t.back}</a>
-            <button class="copy-link" type="button" data-copy-link data-copied={t.copied} data-success={t.copiedStatus} data-error={t.copyError} aria-describedby="copy-status">{t.copy} <span aria-hidden="true">⧉</span></button>
-            <span class="sr-only" id="copy-status" aria-live="polite"></span>
-          </div>
-          <p class="eyebrow">{projectType} / {String(data.order).padStart(2, '0')}</p>
-          <h1>{data.title}</h1>
-          <p class="project-hero__description">{data.subtitle}</p>
-          <div class="project-hero__context" aria-label={t.summary}>
-            <span>{projectType}</span><span>{readingMinutes} {t.minRead}</span>
-          </div>
-        </Reveal>
-        <Reveal delay={120}>
-          {media ? <figure class="project-hero-media" data-motion-image>
-            <div class="project-media-card__chrome" aria-hidden="true"><span></span><span></span><span></span></div>
-            <div class="project-hero-media__frame">
-              <Image src={media.hero.src} alt={media.hero.alt[locale]} widths={[720, 1040, 1400]} sizes="(max-width: 780px) 100vw, 960px" loading="eager" />
-            </div>
-            <figcaption class="project-media-caption">
-              <strong>{media.hero.title[locale]}</strong>
-              <span>{media.hero.caption[locale]}</span>
-            </figcaption>
-          </figure> : <div class="project-visual-fallback" data-motion-image><ProjectVisual type={visualType} title={data.title} /></div>}
-        </Reveal>
-      </div>
-    </header>
-
-    <Section class="project-overview" labelledby="project-overview-title">
-      <Reveal>
-        <div class="overview-heading">
-          <p class="eyebrow">{t.glance}</p><h2 id="project-overview-title">{t.overview}</h2>
-        </div>
-      </Reveal>
-      <dl class="metadata">
-        {metaItems.map((item) => <div><dt>{item.label}</dt><dd>{item.value}</dd></div>)}
-        <div><dt>{t.stack}</dt><dd>{data.tags.join(' · ')}</dd></div>
-      </dl>
-      {(data.demo || data.github) && <div class="project-links">
-        {data.demo && <Button href={data.demo} label={t.demo} external />}
-        {data.github && <Button href={data.github} label={t.source} variant="text" external />}
-      </div>}
-    </Section>
-
-    <Section class="project-body" labelledby="case-study-content">
-      <h2 id="case-study-content" class="sr-only">{t.content}</h2>
-      <div class="project-body__grid">
-        <aside class="reading-sidebar">
-          <div class="reading-sidebar__inner">
-            <div class="reading-time"><span>{t.readingTime}</span><strong>{readingMinutes} {t.minutes}</strong></div>
-            {sections.length > 0 && <nav aria-label={t.toc}>
-              <p>{t.contents}</p>
-              <ol>
-                {sections.map((heading, index) => <li><a href={`#${heading.slug}`}><span>{String(index + 1).padStart(2, '0')}</span>{heading.text}</a></li>)}
-              </ol>
-            </nav>}
-          </div>
-        </aside>
-        <div class="prose" data-case-content>
-          {contentHtml ? <Fragment set:html={contentHtml} /> : <slot />}
-          {supplementaryHtml && <details class="supplementary-case">
-            <summary>{t.supplementary}</summary>
-            <div class="supplementary-case__content" set:html={supplementaryHtml} />
-          </details>}
-        </div>
-      </div>
-    </Section>
-
-    {media && media.gallery.length > 0 && <Section class="project-gallery" labelledby="project-gallery-title">
-      <Reveal>
-        <p class="eyebrow">{t.caseStudy}</p><h2 id="project-gallery-title">{t.screenshots}</h2>
-      </Reveal>
-      <div class="gallery-grid">
-        {media.gallery.map((item) => <Reveal>
-          <figure class="project-media-card">
-            <div class="project-media-card__chrome" aria-hidden="true"><span></span><span></span><span></span></div>
-            <div class="project-media-frame">
-              <Image src={item.src} alt={item.alt[locale]} widths={[640, 960, 1280]} sizes="(max-width: 780px) 100vw, 880px" loading="lazy" />
-            </div>
-            <figcaption class="project-media-caption">
-              <strong>{item.title[locale]}</strong>
-              <span>{item.caption[locale]}</span>
-            </figcaption>
-          </figure>
-        </Reveal>)}
-      </div>
-    </Section>}
-
-    <Section class="related-projects" labelledby="related-projects-title">
-      <Reveal>
-        <p class="eyebrow">{t.continue}</p><h2 id="related-projects-title">{t.related}</h2>
-      </Reveal>
-      <nav class="project-pagination" aria-label={t.projectNav}>
-        {previous ? <a href={projectHref(previous.data.project_id)}><span>{t.previous}</span><strong>← {previous.data.title}</strong><small>{previous.data.tier}</small></a> : <a href={archivePath}><span>{t.backProjects}</span><strong>← {t.archive}</strong><small>{t.allStudies}</small></a>}
-        {next ? <a href={projectHref(next.data.project_id)}><span>{t.nextProject}</span><strong>{next.data.title} →</strong><small>{next.data.tier}</small></a> : <a href={archivePath}><span>{t.next}</span><strong>{t.allProjects}</strong><small>{t.returnArchive}</small></a>}
-      </nav>
-    </Section>
-
-    <Section class="project-contact" labelledby="project-contact-title">
-      <Reveal>
-        <p class="eyebrow">{t.conversation}</p><h2 id="project-contact-title">{t.question}</h2><p>{t.contactCopy}</p><Button href={`mailto:${profile.email}`} label={t.getInTouch} />
-      </Reveal>
-    </Section>
+    <ProjectHero {project} {locale} {projectType} {readingMinutes} {archivePath} {visualType} {media} {t} />
+    <ProjectMetadata items={metaItems} tags={data.tags} demo={data.demo} github={data.github} {t} />
+    <ProjectContent {sections} {readingMinutes} {contentHtml} {supplementaryHtml} {t}><slot /></ProjectContent>
+    <ProjectGallery items={media?.gallery} {locale} {t} />
+    <ProjectPagination {previous} {next} {previousHref} {nextHref} {archivePath} {t} />
+    <ProjectCTA email={profile.email} {t} />
   </article>
-
-  <script>
-    const progress = document.querySelector<HTMLElement>('.reading-progress');
-    const updateProgress = () => {
-      if (!progress) return;
-      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
-      const value = scrollable > 0 ? Math.min(100, Math.max(0, (window.scrollY / scrollable) * 100)) : 0;
-      progress.style.setProperty('--reading-progress', `${value}%`);
-      progress.setAttribute('aria-valuenow', String(Math.round(value)));
-    };
-    let progressFrame = 0;
-    window.addEventListener('scroll', () => {
-      if (progressFrame) return;
-      progressFrame = window.requestAnimationFrame(() => {
-        updateProgress();
-        progressFrame = 0;
-      });
-    }, { passive: true });
-    updateProgress();
-
-    const copyButton = document.querySelector<HTMLButtonElement>('[data-copy-link]');
-    const copyStatus = document.getElementById('copy-status');
-    copyButton?.addEventListener('click', async () => {
-      try {
-        await navigator.clipboard.writeText(window.location.href);
-        copyButton.firstChild!.textContent = `${copyButton.dataset.copied ?? 'Copied'} `;
-        if (copyStatus) copyStatus.textContent = copyButton.dataset.success ?? '';
-      } catch {
-        if (copyStatus) copyStatus.textContent = copyButton.dataset.error ?? '';
-      }
-    });
-
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const contentBlocks = document.querySelectorAll<HTMLElement>('[data-case-content] > *');
-    if (!reducedMotion && 'IntersectionObserver' in window) {
-      const revealObserver = new IntersectionObserver((entries) => entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible');
-          revealObserver.unobserve(entry.target);
-        }
-      }), { threshold: .08 });
-      contentBlocks.forEach((block) => { block.dataset.revealReady = 'true'; revealObserver.observe(block); });
-    }
-  </script>
 </BaseLayout>
-<style>
+<style is:global>
   .reading-progress { --reading-progress: 0%; position: fixed; z-index: 50; inset: 0 0 auto var(--sidebar-width); height: var(--space-1); pointer-events: none; }
   .reading-progress span { display: block; width: var(--reading-progress); height: 100%; background: var(--color-accent); transition: width var(--duration-1) linear; }
   .project-hero { padding: clamp(var(--space-10), 14vw, 13rem) var(--space-lg) var(--space-xl); border-bottom: var(--border-width) solid var(--color-line); }

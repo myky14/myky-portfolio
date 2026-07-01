@@ -1,0 +1,44 @@
+---
+import Section from '../Section.astro';
+import ProjectSidebar from './ProjectSidebar.astro';
+import type { getTranslations } from '../../i18n/config';
+
+type ProjectHeading = { depth: number; slug: string; text: string };
+
+interface Props {
+  sections: ProjectHeading[];
+  readingMinutes: number;
+  contentHtml?: string;
+  supplementaryHtml?: string;
+  t: ReturnType<typeof getTranslations>['common']['detail'];
+}
+
+const { sections, readingMinutes, contentHtml, supplementaryHtml = '', t } = Astro.props;
+---
+<Section class="project-body" labelledby="case-study-content">
+  <h2 id="case-study-content" class="sr-only">{t.content}</h2>
+  <div class="project-body__grid">
+    <ProjectSidebar {sections} {readingMinutes} {t} />
+    <div class="prose" data-case-content>
+      {contentHtml ? <Fragment set:html={contentHtml} /> : <slot />}
+      {supplementaryHtml && <details class="supplementary-case">
+        <summary>{t.supplementary}</summary>
+        <div class="supplementary-case__content" set:html={supplementaryHtml} />
+      </details>}
+    </div>
+  </div>
+</Section>
+
+<script>
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const contentBlocks = document.querySelectorAll<HTMLElement>('[data-case-content] > *');
+  if (!reducedMotion && 'IntersectionObserver' in window) {
+    const revealObserver = new IntersectionObserver((entries) => entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        revealObserver.unobserve(entry.target);
+      }
+    }), { threshold: .08 });
+    contentBlocks.forEach((block) => { block.dataset.revealReady = 'true'; revealObserver.observe(block); });
+  }
+</script>

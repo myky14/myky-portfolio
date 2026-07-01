@@ -1,0 +1,31 @@
+---
+import Section from '../Section.astro';
+import Reveal from '../Reveal.astro';
+import Button from '../Button.astro';
+import type { getTranslations } from '../../i18n/config';
+
+interface Props {
+  items: { label: string; value: string }[];
+  tags: string[];
+  demo?: string;
+  github?: string;
+  t: ReturnType<typeof getTranslations>['common']['detail'];
+}
+
+const { items, tags, demo, github, t } = Astro.props;
+---
+<Section class="project-overview" labelledby="project-overview-title">
+  <Reveal>
+    <div class="overview-heading">
+      <p class="eyebrow">{t.glance}</p><h2 id="project-overview-title">{t.overview}</h2>
+    </div>
+  </Reveal>
+  <dl class="metadata">
+    {items.map((item) => <div><dt>{item.label}</dt><dd>{item.value}</dd></div>)}
+    <div><dt>{t.stack}</dt><dd>{tags.join(' · ')}</dd></div>
+  </dl>
+  {(demo || github) && <div class="project-links">
+    {demo && <Button href={demo} label={t.demo} external />}
+    {github && <Button href={github} label={t.source} variant="text" external />}
+  </div>}
+</Section>

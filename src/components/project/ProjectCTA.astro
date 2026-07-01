@@ -1,0 +1,18 @@
+---
+import Section from '../Section.astro';
+import Reveal from '../Reveal.astro';
+import Button from '../Button.astro';
+import type { getTranslations } from '../../i18n/config';
+
+interface Props {
+  email: string;
+  t: ReturnType<typeof getTranslations>['common']['detail'];
+}
+
+const { email, t } = Astro.props;
+---
+<Section class="project-contact" labelledby="project-contact-title">
+  <Reveal>
+    <p class="eyebrow">{t.conversation}</p><h2 id="project-contact-title">{t.question}</h2><p>{t.contactCopy}</p><Button href={`mailto:${email}`} label={t.getInTouch} />
+  </Reveal>
+</Section>
