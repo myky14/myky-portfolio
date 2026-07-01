@@ -4,6 +4,25 @@ export const common = {
   primaryNav: 'Primary navigation',
   languageNav: 'Language selection',
   backHome: 'back to home',
+  project: {
+    label: 'Project',
+    tiers: {
+      featured: 'Featured',
+      pillar: 'Pillar',
+      more: 'Academic',
+    },
+    types: {
+      featured: 'Featured project',
+      pillar: 'Pillar project',
+      more: 'Academic project',
+    },
+    metadata: {
+      course: 'Course',
+      score: 'Score',
+      teamSize: 'Team size',
+      role: 'Role',
+    },
+  },
   archive: {
     title: 'Projects — Ky Nguyen',
     description: 'Selected data analysis case studies by Ky Nguyen.',

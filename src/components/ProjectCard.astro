@@ -8,15 +8,12 @@ import { getProjectVisualType } from '../lib/projects';
 interface Props { project: CollectionEntry<'projects'>; locale: Locale; compact?: boolean; }
 const { project, locale, compact = false } = Astro.props;
 const { data } = project;
-const t = getTranslations(locale).common.card;
+const translations = getTranslations(locale).common;
+const t = translations.card;
 const href = getLocalizedPath(`/projects/${data.project_id}`, locale);
 const visualType = getProjectVisualType(project);
-const tierLabel = data.tier === 'featured'
-  ? locale === 'vi' ? 'Nổi bật' : 'Featured'
-  : data.tier === 'pillar'
-    ? locale === 'vi' ? 'Trọng tâm' : 'Pillar'
-    : locale === 'vi' ? 'Học thuật' : 'Academic';
-const metaLabel = locale === 'vi' ? 'Dự án' : 'Project';
+const tierLabel = translations.project.tiers[data.tier];
+const metaLabel = translations.project.label;
 const visibleTags = compact ? data.tags.slice(0, 4) : data.tags;
 ---
 <article class:list={['project', `project--${visualType}`, { 'project--featured': data.tier === 'featured', 'project--compact': compact }]} aria-labelledby={`project-${data.project_id}`}>

@@ -31,6 +31,7 @@ const { data } = project;
 const sections = headings.filter((heading) => heading.depth === 2);
 const translations = getTranslations(locale);
 const t = translations.common.detail;
+const projectLabels = translations.common.project;
 const profile = translations.profile;
 const archivePath = getLocalizedPath('/projects', locale);
 const otherLocale: Locale = locale === 'en' ? 'vi' : 'en';
@@ -59,16 +60,12 @@ const structuredData = {
   ...(data.course ? { educationalLevel: data.course } : {}),
   ...((data.github || data.demo) ? { sameAs: [data.github, data.demo].filter(Boolean) } : {}),
 };
-const projectType = data.tier === 'featured'
-  ? locale === 'vi' ? 'Dự án nổi bật' : 'Featured project'
-  : data.tier === 'pillar'
-    ? locale === 'vi' ? 'Dự án trọng tâm' : 'Pillar project'
-    : locale === 'vi' ? 'Dự án học thuật' : 'Academic project';
+const projectType = projectLabels.types[data.tier];
 const metaItems = [
-  data.course && { label: locale === 'vi' ? 'Môn học' : 'Course', value: data.course },
-  data.score && { label: locale === 'vi' ? 'Điểm' : 'Score', value: data.score },
-  data.team_size && { label: locale === 'vi' ? 'Quy mô nhóm' : 'Team size', value: data.team_size },
-  data.role_highlight && { label: locale === 'vi' ? 'Vai trò' : 'Role', value: data.role_highlight },
+  data.course && { label: projectLabels.metadata.course, value: data.course },
+  data.score && { label: projectLabels.metadata.score, value: data.score },
+  data.team_size && { label: projectLabels.metadata.teamSize, value: data.team_size },
+  data.role_highlight && { label: projectLabels.metadata.role, value: data.role_highlight },
   data.status && { label: t.status, value: data.status },
 ].filter(Boolean) as { label: string; value: string }[];
 ---
@@ -80,7 +77,7 @@ const metaItems = [
     <ProjectMetadata items={metaItems} tags={data.tags} demo={data.demo} github={data.github} {t} />
     <ProjectContent {sections} {readingMinutes} {contentHtml} {supplementaryHtml} {t}><slot /></ProjectContent>
     <ProjectGallery items={media?.gallery} {locale} {t} />
-    <ProjectPagination {previous} {next} {previousHref} {nextHref} {archivePath} {t} />
+    <ProjectPagination {previous} {next} {previousHref} {nextHref} {archivePath} tierLabels={projectLabels.tiers} {t} />
     <ProjectCTA email={profile.email} {t} />
   </article>
 </BaseLayout>

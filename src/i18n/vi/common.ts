@@ -4,6 +4,25 @@ export const common = {
   primaryNav: 'Điều hướng chính',
   languageNav: 'Chọn ngôn ngữ',
   backHome: 'về trang chủ',
+  project: {
+    label: 'Dự án',
+    tiers: {
+      featured: 'Nổi bật',
+      pillar: 'Trọng tâm',
+      more: 'Học thuật',
+    },
+    types: {
+      featured: 'Dự án nổi bật',
+      pillar: 'Dự án trọng tâm',
+      more: 'Dự án học thuật',
+    },
+    metadata: {
+      course: 'Môn học',
+      score: 'Điểm',
+      teamSize: 'Quy mô nhóm',
+      role: 'Vai trò',
+    },
+  },
   archive: {
     title: 'Dự án — Ky Nguyen',
     description: 'Các dự án phân tích dữ liệu tiêu biểu của Ky Nguyen.',
