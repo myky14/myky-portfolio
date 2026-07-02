@@ -3,6 +3,7 @@
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 1rem; background: var(--color-bg); }
 body { margin: 0; background: var(--surface-page); color: var(--color-text); font-family: var(--font-sans); font-size: var(--step-0); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+:where(h1, h2, h3, h4, h5, h6) { font-family: var(--font-heading); }
 .js body { animation: page-enter var(--duration-3) var(--ease-enter) both; }
 body::before { content: ''; position: fixed; inset: 0; z-index: -1; opacity: .18; pointer-events: none; background-image: radial-gradient(rgba(255,255,255,.18) .5px, transparent .5px); background-size: 5px 5px; }
 a { color: inherit; text-decoration: none; }

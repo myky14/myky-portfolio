@@ -6,9 +6,10 @@ order: 3
 title: "Dự đoán xếp hạng tín dụng khách hàng"
 subtitle: "So sánh các mô hình phân loại Machine Learning trên Orange Data Mining"
 tags: ["Machine Learning", "Classification", "Orange Data Mining", "Data Preprocessing", "Model Evaluation"]
-course: "Khoa học dữ liệu — HK2 2024–2025"
+course: "Khoa học dữ liệu — 3/2025"
 score: "8.5/10"
 team_size: 3
+role_highlight: "Team Leader"
 ---
 
 ## Bài toán: làm sao đánh giá tín nhiệm khách hàng một cách khách quan hơn

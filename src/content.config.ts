@@ -79,7 +79,7 @@ const pages = defineCollection({
         period: z.string(),
         title: z.string(),
         organization: z.string(),
-        description: z.string(),
+        description: z.union([z.string(), z.array(z.string()).min(1)]),
         tags: z.array(z.string()).default([]),
       })),
     }),
@@ -89,6 +89,7 @@ const pages = defineCollection({
       body: z.string(),
       email_label: z.string(),
       linkedin_label: z.string(),
+      github_label: z.string(),
     }),
     resume: z.object({
       eyebrow: z.string(),

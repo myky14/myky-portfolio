@@ -6,7 +6,7 @@ order: 2
 title: "Building a Data Model in Power BI"
 subtitle: "Transforming sales data from a flat file into a proper BI star schema"
 tags: ["Power BI", "DAX", "Data Modeling", "Power Query", "Star Schema"]
-course: "Business Intelligence — Semester 1, 2025–2026"
+course: "Business Intelligence — December, 2025"
 score: "8.0/10"
 team_size: 5
 ---

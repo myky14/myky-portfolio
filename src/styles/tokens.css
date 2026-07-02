@@ -35,7 +35,16 @@
   --space-xl: var(--space-10);
 
   /* Typography scale: 12, 14, 16, 20, 24, 32, 48, 64 */
-  --font-sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-current: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-inter: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-league-spartan: "League Spartan", Inter, ui-sans-serif, system-ui, sans-serif;
+  --font-manrope: Manrope, Inter, ui-sans-serif, system-ui, sans-serif;
+  --font-plus-jakarta: "Plus Jakarta Sans", Inter, ui-sans-serif, system-ui, sans-serif;
+  --font-general-sans: "General Sans", Inter, ui-sans-serif, system-ui, sans-serif;
+  --font-body: var(--font-current);
+  --font-heading: var(--font-current);
+  --font-sans: var(--font-body);
+  --font-display: var(--font-heading);
   --font-size-1: 0.75rem;
   --font-size-2: 0.875rem;
   --font-size-3: 1rem;
@@ -93,3 +102,9 @@
   --border-width: 1px;
   --focus-width: 2px;
 }
+
+:root.type-option-0 { --font-body: var(--font-current); --font-heading: var(--font-current); }
+:root.type-option-1 { --font-body: var(--font-inter); --font-heading: var(--font-league-spartan); }
+:root.type-option-2 { --font-body: var(--font-manrope); --font-heading: var(--font-manrope); }
+:root.type-option-3 { --font-body: var(--font-plus-jakarta); --font-heading: var(--font-plus-jakarta); }
+:root.type-option-4 { --font-body: var(--font-inter); --font-heading: var(--font-general-sans); }

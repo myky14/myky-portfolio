@@ -6,7 +6,7 @@ order: 4
 title: "BestPrice Flight Booking System Analysis"
 subtitle: "Business process analysis and redesign for an online flight booking platform"
 tags: ["Business Analysis", "BPMN", "RASCI", "Fishbone Diagram", "Requirements Engineering", "UML"]
-course: "Business Process Analysis — Semester 2, 2024–2025"
+course: "Business Process Analysis — June, 2025"
 score: "8.5/10"
 team_size: 5
 ---

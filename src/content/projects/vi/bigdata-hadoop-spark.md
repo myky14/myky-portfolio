@@ -6,7 +6,7 @@ order: 5
 title: "Big Data Pipeline trên Hadoop & Apache Spark"
 subtitle: "Xây dựng quy trình xử lý dữ liệu lớn và Machine Learning từ đầu đến cuối"
 tags: ["Hadoop", "Apache Spark", "PySpark", "Spark SQL", "Machine Learning", "Big Data"]
-course: "Dữ liệu lớn và Ứng dụng — HK2 2025–2026"
+course: "Dữ liệu lớn và Ứng dụng — 6/2026"
 score: "10/10"
 team_size: 3
 role_highlight: "Team Leader"

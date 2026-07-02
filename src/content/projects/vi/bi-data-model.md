@@ -6,7 +6,7 @@ order: 2
 title: "Building a Data Model trên Power BI"
 subtitle: "Chuyển đổi dữ liệu bán hàng từ Flat File sang Star Schema chuẩn BI"
 tags: ["Power BI", "DAX", "Data Modeling", "Power Query", "Star Schema"]
-course: "Hệ hỗ trợ quản trị thông minh (Business Intelligence) — HK1 2025–2026"
+course: "Hệ hỗ trợ quản trị thông minh (Business Intelligence) — 9/2025"
 score: "8.0/10"
 team_size: 5
 ---

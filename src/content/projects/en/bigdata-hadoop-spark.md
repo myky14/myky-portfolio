@@ -6,7 +6,7 @@ order: 5
 title: "Big Data Pipeline on Hadoop & Apache Spark"
 subtitle: "Building an end-to-end big data and machine learning workflow"
 tags: ["Hadoop", "Apache Spark", "PySpark", "Spark SQL", "Machine Learning", "Big Data"]
-course: "Big Data and Applications — Semester 2, 2025–2026"
+course: "Big Data and Applications — June, 2026"
 score: "10/10"
 team_size: 3
 role_highlight: "Team Leader"

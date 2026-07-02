@@ -33,9 +33,10 @@ const alternateUrls = getAlternateUrls(Astro.url.pathname, locale, alternatePath
 const ogImage = resolveSeoImage({ image }, Astro.site);
 const keywordsContent = keywords?.filter(Boolean).join(', ');
 const jsonLd = structuredData ? JSON.stringify(structuredData).replace(/</g, '\\u003c') : '';
+const typographyOption = 1;
 ---
 <!doctype html>
-<html lang={locale}>
+<html lang={locale} class={`type-option-${typographyOption}`}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width" />
@@ -46,6 +47,11 @@ const jsonLd = structuredData ? JSON.stringify(structuredData).replace(/</g, '\\
     {keywordsContent && <meta name="keywords" content={keywordsContent} />}
     <meta name="theme-color" content="#080b0c" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://api.fontshare.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=League+Spartan:wght@100..900&family=Manrope:wght@200..800&family=Plus+Jakarta+Sans:wght@200..800&display=swap" rel="stylesheet" />
+    <link href="https://api.fontshare.com/v2/css?f[]=general-sans@200,300,400,500,600,700&display=swap" rel="stylesheet" />
     <link rel="canonical" href={canonicalURL} />
     <link rel="alternate" hreflang="en" href={alternateUrls.en} />
     <link rel="alternate" hreflang="vi" href={alternateUrls.vi} />

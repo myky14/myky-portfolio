@@ -3,15 +3,15 @@ page_id: home
 language: vi
 seo:
   title: "Ky Nguyen — Portfolio ứng tuyển Data Analyst"
-  description: "Ky Nguyen là ứng viên Data Analyst mới tốt nghiệp, xây dựng các dự án thực tế về báo cáo, tự động hóa và hỗ trợ ra quyết định."
+  description: "Sinh viên năm cuối đang xây dựng các dự án thực tế về kế toán sản xuất, tự động hóa dữ liệu và báo cáo. Sẵn sàng cho internship và graduate program."
 hero:
   eyebrow: "Portfolio / 2026"
   greeting: "Xin chào, tôi là"
   name: "Ky Nguyen"
-  role: "Ứng viên Data Analyst mới tốt nghiệp"
+  role: "Data Analyst"
   location: "Việt Nam"
   availability: "Sẵn sàng cho internship"
-  tagline: "Xây dựng các dự án phân tích và tự động hóa, biến dữ liệu thô cùng những quy trình lặp lại thành thông tin rõ ràng hơn cho việc ra quyết định."
+  tagline: "Sinh viên năm cuối, dành thời gian rảnh để tự động hóa quy trình kế toán và tự hỏi tại sao dữ liệu lại trông như vậy."
   cta_primary: "Xem dự án nổi bật"
   cta_secondary: "Cuộn để khám phá"
   meta:
@@ -22,31 +22,35 @@ about:
   eyebrow: "Chi tiết / Giới thiệu"
   title: "Tò mò, có cấu trúc, và luôn học thêm."
   body:
-    - "Tôi là ứng viên Data Analyst mới tốt nghiệp tại Việt Nam, đang xây dựng portfolio xoay quanh các câu hỏi kinh doanh thực tế, dữ liệu chưa hoàn hảo và những workflow có thể lặp lại."
-    - "Các dự án hiện tại tập trung vào làm sạch dữ liệu, xây dựng báo cáo, tự động hóa quy trình thủ công và trình bày insight theo cách dễ hiểu cho người không chuyên kỹ thuật."
+    - "Sinh viên năm cuối ngành Hệ thống thông tin, dự kiến tốt nghiệp tháng 3/2027, ở Việt Nam. Các dự án xây dựng xoay quanh dữ liệu kế toán và tài chính thực tế — loại dữ liệu xuất ra từ production ledger, cost breakdown và tax credit workbook."
+    - "Song song với việc học, đang làm trợ lý kế toán cho các dự án phim tại Canada. Từ đó hiểu rõ hơn dữ liệu tài chính thực tế. Đó cũng là nơi hầu hết ý tưởng tự động hóa bắt đầu."
   highlights:
     - label: "Công cụ"
-      value: "SQL, Python, Power BI, Excel, Tableau, Pandas"
+      value: "SQL, Python, Power BI, Excel, Pandas, Streamlit"
 experience:
   eyebrow: "Kinh nghiệm"
-  title: "Học qua các dự án thực tế."
+  title: "Học qua công việc thực tế."
   items:
-    - period: "2025 — Hiện tại"
-      title: "Các dự án phân tích dữ liệu cá nhân"
-      organization: "Tự thực hiện"
-      description: "Thực hiện các dự án phân tích dữ liệu từ đầu đến cuối nhằm rèn luyện SQL, Python, Power BI và tư duy kể chuyện bằng dữ liệu thông qua các bài toán thực tế."
-      tags: ["SQL", "Python", "Power BI", "Automation"]
-    - period: "2024 — 2025"
+    - period: "Tháng 6/2025 — Hiện tại"
       title: "Trợ lý kế toán"
-      organization: "Công việc kế toán thực tế"
-      description: "Hỗ trợ bookkeeping và review ledger, từ đó hiểu rõ hơn các workflow tài chính lặp lại và hình thành ý tưởng tự động hóa thực tế."
-      tags: ["Accounting", "Excel", "Ledger Review"]
+      organization: "Production Accounting cho ngành phim Canada (Remote)"
+      description:
+        - "Hỗ trợ trực tiếp cho một Accounting Consultant trong mảng production accounting và chuẩn bị hồ sơ film tax credits Canada cho hai công ty — một công ty sản xuất phim và một công ty kiểm toán."
+        - "Công việc hằng ngày gồm duy trì general ledger, thực hiện các loại reconciliation (ngân hàng, thẻ tín dụng, vendor, payroll, GST/PST), chuẩn bị cost breakdown, phân loại chi phí sản xuất theo tiêu chí tax credit và hỗ trợ tài liệu audit."
+        - "Ngoài ra tự xây dựng thêm các công cụ tự động hóa bằng Python để giảm thao tác thủ công và cải thiện chất lượng dữ liệu."
+      tags: ["Production Accounting", "Film Tax Credits", "Reconciliation", "Excel", "Python"]
+    - period: "2025 — Hiện tại"
+      title: "Dự án dữ liệu & tự động hóa cá nhân"
+      organization: "Tự thực hiện"
+      description: "Xây dựng các dự án ngoài chương trình học — gồm ledger automation pipeline, AI agent hỗ trợ review tax credit, và công cụ tự động hóa theo dõi biên lai. Tập trung vào việc giải quyết bài toán kế toán thực tế bằng Python, Streamlit và AI."
+      tags: ["Python", "Streamlit", "SQL", "Power BI", "AI"]
 contact:
   eyebrow: "Liên hệ"
-  title: "Sẵn sàng cho cơ hội internship và graduate program trong lĩnh vực dữ liệu."
-  body: "Tôi quan tâm đến những môi trường có bài toán kinh doanh thật, nơi tôi có thể học thêm, cải thiện workflow báo cáo và tiếp tục rèn luyện tư duy phân tích thực tế."
+  title: "Đang tìm cơ hội internship và graduate program trong lĩnh vực dữ liệu."
+  body: "Quan tâm đến những môi trường có bài toán kinh doanh thật — reporting, analytics, automation, hoặc bất kỳ thứ gì ở giữa. Dự kiến tốt nghiệp tháng 3/2027, có thể bắt đầu bất cứ lúc nào."
   email_label: "Email"
   linkedin_label: "LinkedIn"
+  github_label: "GitHub"
 resume:
   eyebrow: "Hồ sơ"
   title: "Phiên bản cô đọng."

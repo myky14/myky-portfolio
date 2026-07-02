@@ -6,7 +6,7 @@ order: 4
 title: "BestPrice Flight Booking System Analysis"
 subtitle: "Phân tích nghiệp vụ và tái thiết kế quy trình đặt vé máy bay trực tuyến"
 tags: ["Business Analysis", "BPMN", "RASCI", "Fishbone Diagram", "Requirements Engineering", "UML"]
-course: "Phân tích nghiệp vụ kinh doanh — HK2 2024–2025"
+course: "Phân tích nghiệp vụ kinh doanh — 6/2025"
 score: "8.5/10"
 team_size: 5
 ---

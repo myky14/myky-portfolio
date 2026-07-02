@@ -3,15 +3,15 @@ page_id: home
 language: en
 seo:
   title: "Ky Nguyen — Data Analyst Graduate Portfolio"
-  description: "Ky Nguyen is a data analyst graduate candidate building practical projects in reporting, automation, and decision support."
+  description: "Final-year student building practical projects in production accounting, data automation, and reporting. Available for internships and graduate programs."
 hero:
   eyebrow: "Portfolio / 2026"
   greeting: "Hello, I’m"
   name: "Ky Nguyen"
-  role: "Data Analyst Graduate Candidate"
+  role: "Data Analyst"
   location: "Vietnam"
   availability: "Available for internships"
-  tagline: "Building analytical projects that turn raw data and repetitive workflows into clearer decisions."
+  tagline: "Final-year student who spends free time automating accounting workflows and asking why the data looks like that."
   cta_primary: "View selected work"
   cta_secondary: "Scroll to explore"
   meta:
@@ -22,31 +22,35 @@ about:
   eyebrow: "Details / About"
   title: "Curious, structured, and still learning."
   body:
-    - "I’m a data analyst graduate candidate based in Vietnam, building a portfolio around practical business questions, messy datasets, and repeatable workflows."
-    - "My current work focuses on cleaning data, building reports, automating manual processes, and explaining findings clearly enough for non-technical stakeholders to act on."
+    - "Final-year Information Systems student graduating March 2027, based in Vietnam. I build projects around real accounting and finance data — the kind that comes out of production ledgers, cost breakdowns, and tax credit workbooks."
+    - "Alongside my coursework, I've been working as an accounting assistant on Canadian film projects, which gave me a close look at real-world financial data. That's where most of my automation ideas come from."
   highlights:
     - label: "Toolkit"
-      value: "SQL, Python, Power BI, Excel, Tableau, Pandas"
+      value: "SQL, Python, Power BI, Excel, Pandas, Streamlit"
 experience:
   eyebrow: "Experience"
   title: "Learning through practical work."
   items:
+    - period: "Jun 2025 — Present"
+      title: "Accounting Assistant"
+      organization: "Canadian Film & TV Production Accounting (Remote)"
+      description:
+        - "Working directly with an Accounting Consultant on production accounting and Canadian film tax credit preparation for two companies — a film production company and an audit firm."
+        - "Day-to-day work involves maintaining general ledgers, performing reconciliations (bank, credit card, vendor, payroll, GST/PST), preparing cost breakdowns, classifying production expenses for tax credit eligibility, and supporting audit documentation."
+        - "Also independently built automation tools in Python to reduce manual workbook processing and improve data quality."
+      tags: ["Production Accounting", "Film Tax Credits", "Reconciliation", "Excel", "Python"]
     - period: "2025 — Present"
-      title: "Personal Data Analytics Projects"
+      title: "Personal Data & Automation Projects"
       organization: "Independent"
-      description: "Building end-to-end analytics projects focused on reporting, automation, and decision support while strengthening practical skills in SQL, Python, Power BI, and data storytelling."
-      tags: ["SQL", "Python", "Power BI", "Automation"]
-    - period: "2024 — 2025"
-      title: "Assistant Accountant"
-      organization: "Hands-on accounting work"
-      description: "Supported bookkeeping and ledger review tasks, which helped me understand repetitive finance workflows and inspired practical automation ideas."
-      tags: ["Accounting", "Excel", "Ledger Review"]
+      description: "Building end-to-end projects outside of coursework — including a ledger automation pipeline, an AI agent for tax credit review, and a receipt follow-up automation tool. Focused on solving real accounting problems with Python, Streamlit, and applied AI."
+      tags: ["Python", "Streamlit", "SQL", "Power BI", "AI"]
 contact:
   eyebrow: "Contact"
-  title: "Open to data internship and graduate opportunities."
-  body: "I’m especially interested in roles where I can learn from real business problems, improve reporting workflows, and keep building practical analytical judgment."
+  title: "Looking for internship and graduate program opportunities in data."
+  body: "Interested in roles where the data actually connects to a real business problem — reporting, analytics, automation, or anything in between. Graduating March 2027, available to start anytime."
   email_label: "Email"
   linkedin_label: "LinkedIn"
+  github_label: "GitHub"
 resume:
   eyebrow: "Resume"
   title: "The concise version."

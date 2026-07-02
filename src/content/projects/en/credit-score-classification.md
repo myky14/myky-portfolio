@@ -6,9 +6,10 @@ order: 3
 title: "Predicting Customer Credit Scores"
 subtitle: "Comparing classification models in Orange Data Mining"
 tags: ["Machine Learning", "Classification", "Orange Data Mining", "Data Preprocessing", "Model Evaluation"]
-course: "Data Science — Semester 2, 2024–2025"
+course: "Data Science — March, 2025"
 score: "8.5/10"
 team_size: 3
+role_highlight: "Team Leader"
 ---
 
 ## The problem: making creditworthiness assessment more objective
