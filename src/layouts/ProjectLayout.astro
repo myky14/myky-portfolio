@@ -130,6 +130,17 @@ const metaItems = [
   .prose :global(ul), .prose :global(ol) { margin: 0 0 var(--space-md); padding-left: var(--space-5); }
   .prose :global(li) { margin-bottom: var(--space-2); padding-left: var(--space-1); }
   .prose :global(blockquote) { margin: var(--space-lg) 0; padding-left: var(--space-md); border-left: var(--focus-width) solid var(--color-accent); color: var(--color-text); }
+  .project-body .prose :global(.project-code-accordion__item) { margin: var(--space-sm) 0; overflow: hidden; border: var(--border-width) solid var(--color-line); background: color-mix(in srgb, var(--surface-1) 36%, transparent); }
+  .project-body .prose :global(.project-code-accordion__summary) { display: flex; align-items: center; justify-content: space-between; gap: var(--space-sm); padding: var(--space-sm) var(--space-md); color: var(--color-text); cursor: pointer; font-size: var(--font-size-2); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; transition: color var(--duration-1) var(--ease-standard), background var(--duration-1) var(--ease-standard); }
+  .project-body .prose :global(.project-code-accordion__summary:hover), .project-body .prose :global(.project-code-accordion__summary:focus-visible) { background: var(--surface-1); color: var(--color-accent); outline: none; }
+  .project-body .prose :global(.project-code-accordion__summary::marker) { color: var(--color-accent); }
+  .project-body .prose :global(.project-code-accordion__item pre) { margin: 0; border-inline: 0; border-bottom: 0; }
+  .project-body .prose :global(pre) { max-width: 100%; max-height: clamp(420px, 55vh, 500px); margin: var(--space-md) 0 var(--space-lg); padding: .95rem; overflow-x: auto; overflow-y: auto; border: var(--border-width) solid var(--color-line); background: #050707; color: var(--color-text); font-family: var(--font-mono); font-size: .74rem; font-weight: 400; line-height: 1.4; tab-size: 4; scrollbar-color: var(--color-muted) #050707; scrollbar-width: thin; }
+  .project-body .prose :global(pre::-webkit-scrollbar) { height: var(--space-2); }
+  .project-body .prose :global(pre::-webkit-scrollbar-track) { background: #050707; }
+  .project-body .prose :global(pre::-webkit-scrollbar-thumb) { border-radius: var(--radius-round); background: var(--color-muted); }
+  .project-body .prose :global(code) { font-family: var(--font-mono); }
+  .project-body .prose :global(pre code) { white-space: pre; }
   .prose :global(img) { width: 100%; margin-block: var(--space-lg); }
   .prose :global(a) { color: var(--color-accent); text-decoration: underline; text-underline-offset: var(--space-1); }
   .supplementary-case { margin-top: var(--space-xl); border: var(--border-width) solid var(--color-line); background: color-mix(in srgb, var(--surface-1) 36%, transparent); }

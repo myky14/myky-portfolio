@@ -5,6 +5,32 @@ import vendorReview from '../assets/projects/ledger-automation/vendor-review.png
 import employeeReview from '../assets/projects/ledger-automation/employee-review.png';
 import finalOutput from '../assets/projects/ledger-automation/final-output.png';
 import bocAllocationReviewThumbnail from '../assets/projects/boc-allocation-review-agent/boc-allocation-review-agent-thumbnail.png';
+import biDataModelThumbnail from '../assets/projects/bi-data-model/bi-data-model-thumbnail.png';
+import biDataModelRelationships from '../assets/projects/bi-data-model/bi-data-model-relationships.png';
+import biDataModelSortBefore from '../assets/projects/bi-data-model/bi-data-model-sort-before.png';
+import biDataModelSortAfter from '../assets/projects/bi-data-model/bi-data-model-sort-after.png';
+import creditRiskClassificationThumbnail from '../assets/projects/credit-risk-classification/credit-risk-classification-thumbnail.png';
+import creditRiskClassificationCrossValidation from '../assets/projects/credit-risk-classification/credit-risk-classification-cross-validation.png';
+import creditRiskClassificationRocCurve from '../assets/projects/credit-risk-classification/credit-risk-classification-roc-curve.png';
+import creditRiskClassificationPredictions from '../assets/projects/credit-risk-classification/credit-risk-classification-predictions.png';
+import bestpriceFlightBookingThumbnail from '../assets/projects/bestprice-flight-booking/bestprice-flight-booking-thumbnail.png';
+import bestpriceFlightBookingAsIs from '../assets/projects/bestprice-flight-booking/bestprice-flight-booking-as-is.png';
+import bestpriceFlightBookingFishbonePopit from '../assets/projects/bestprice-flight-booking/bestprice-flight-booking-fishbone-popit.png';
+import bestpriceFlightBookingStakeholderGrid from '../assets/projects/bestprice-flight-booking/bestprice-flight-booking-stakeholder-grid.png';
+import bestpriceFlightBookingErd from '../assets/projects/bestprice-flight-booking/bestprice-flight-booking-erd.png';
+import dataWarehouseBeautyThumbnail from '../assets/projects/data-warehouse-beauty/data-warehouse-beauty-thumbnail.png';
+import dataWarehouseBeautyQuery1 from '../assets/projects/data-warehouse-beauty/data-warehouse-beauty-query-1.png';
+import dataWarehouseBeautyQuery2 from '../assets/projects/data-warehouse-beauty/data-warehouse-beauty-query-2.png';
+import dataWarehouseBeautyQuery3 from '../assets/projects/data-warehouse-beauty/data-warehouse-beauty-query-3.png';
+import bigDataPipelineThumbnail from '../assets/projects/bigdata-hadoop-spark/big-data-pipeline-thumbnail.png';
+import bigDataPipelineFeatureSelection from '../assets/projects/bigdata-hadoop-spark/big-data-pipeline-feature-selection.png';
+import bigDataPipelineCorrelationMatrix from '../assets/projects/bigdata-hadoop-spark/big-data-pipeline-correlation-matrix.png';
+import bigDataPipelineClassificationResults from '../assets/projects/bigdata-hadoop-spark/big-data-pipeline-classification-results.png';
+import bigDataPipelineRegressionResults from '../assets/projects/bigdata-hadoop-spark/big-data-pipeline-regression-results.png';
+import bigDataPipelineFeatureImportance from '../assets/projects/bigdata-hadoop-spark/big-data-pipeline-feature-importance.png';
+import bigDataPipelineStreamingDemo from '../assets/projects/bigdata-hadoop-spark/big-data-pipeline-streaming-demo.png';
+import siyaSportsBookingHomePage from '../assets/projects/siya-sports-booking-platform/home-page.png';
+import siyaSportsBookingOwnerDashboard from '../assets/projects/siya-sports-booking-platform/owner-dashboard-prototype.png';
 import type { Locale } from '../i18n/config';
 
 export type LocalizedText = Record<Locale, string>;
@@ -22,6 +48,390 @@ export type ProjectMedia = {
 };
 
 const projectMediaRegistry: Record<string, ProjectMedia> = {
+  'siya-sports-booking': {
+    hero: {
+      src: siyaSportsBookingHomePage,
+      title: { en: 'Customer Homepage', vi: 'Trang chủ khách hàng' },
+      caption: {
+        en: 'Homepage prototype allowing users to discover sports venues, browse available courts, and begin the booking process.',
+        vi: 'Prototype trang chủ cho phép người dùng khám phá địa điểm thể thao, xem sân còn trống và bắt đầu quy trình đặt sân.',
+      },
+      alt: {
+        en: 'Homepage prototype of the SIYA Sports Booking Platform showing venue discovery and booking interface',
+        vi: 'Prototype trang chủ của SIYA Sports Booking Platform hiển thị giao diện khám phá địa điểm và đặt sân',
+      },
+    },
+    gallery: [
+      {
+        src: siyaSportsBookingHomePage,
+        title: { en: 'Customer Homepage', vi: 'Trang chủ khách hàng' },
+        caption: {
+          en: 'Homepage prototype allowing users to discover sports venues, browse available courts, and begin the booking process.',
+          vi: 'Prototype trang chủ cho phép người dùng khám phá địa điểm thể thao, xem sân còn trống và bắt đầu quy trình đặt sân.',
+        },
+        alt: {
+          en: 'Homepage prototype of the SIYA Sports Booking Platform showing venue discovery and booking interface',
+          vi: 'Prototype trang chủ của SIYA Sports Booking Platform hiển thị giao diện khám phá địa điểm và đặt sân',
+        },
+      },
+      {
+        src: siyaSportsBookingOwnerDashboard,
+        title: { en: 'Owner Dashboard Prototype', vi: 'Prototype dashboard chủ sân' },
+        caption: {
+          en: 'Administrative dashboard prototype designed for venue owners to manage bookings, schedules and operational information.',
+          vi: 'Prototype dashboard quản trị được thiết kế để chủ sân quản lý đặt sân, lịch hoạt động và thông tin vận hành.',
+        },
+        alt: {
+          en: 'Venue owner dashboard prototype for managing sports court bookings and operations',
+          vi: 'Prototype dashboard dành cho chủ sân để quản lý đặt sân thể thao và vận hành',
+        },
+      },
+    ],
+  },
+  'bigdata-hadoop-spark': {
+    hero: {
+      src: bigDataPipelineThumbnail,
+      title: { en: 'Data Ingestion with HDFS & Spark', vi: 'Nạp dữ liệu với HDFS & Spark' },
+      caption: {
+        en: 'Reading the Prosper Loan dataset from Hadoop HDFS using Apache Spark.',
+        vi: 'Đọc bộ dữ liệu Prosper Loan từ Hadoop HDFS bằng Apache Spark.',
+      },
+      alt: {
+        en: 'Apache Spark reading the Prosper Loan dataset from Hadoop HDFS',
+        vi: 'Apache Spark đọc bộ dữ liệu Prosper Loan từ Hadoop HDFS',
+      },
+    },
+    gallery: [
+      {
+        src: bigDataPipelineThumbnail,
+        title: { en: 'Data Ingestion with HDFS & Spark', vi: 'Nạp dữ liệu với HDFS & Spark' },
+        caption: {
+          en: 'Reading the Prosper Loan dataset from Hadoop HDFS using Apache Spark.',
+          vi: 'Đọc bộ dữ liệu Prosper Loan từ Hadoop HDFS bằng Apache Spark.',
+        },
+        alt: {
+          en: 'Apache Spark reading the Prosper Loan dataset from Hadoop HDFS',
+          vi: 'Apache Spark đọc bộ dữ liệu Prosper Loan từ Hadoop HDFS',
+        },
+      },
+      {
+        src: bigDataPipelineFeatureSelection,
+        title: { en: 'Feature Selection', vi: 'Feature Selection' },
+        caption: {
+          en: 'Reducing the dataset from 81 attributes to 23 business-relevant features.',
+          vi: 'Rút gọn bộ dữ liệu từ 81 thuộc tính xuống 23 đặc trưng có ý nghĩa nghiệp vụ.',
+        },
+        alt: {
+          en: 'Feature selection output reducing Prosper Loan attributes to business relevant features',
+          vi: 'Kết quả feature selection rút gọn các thuộc tính Prosper Loan thành những đặc trưng có ý nghĩa nghiệp vụ',
+        },
+      },
+      {
+        src: bigDataPipelineCorrelationMatrix,
+        title: { en: 'EDA Correlation Matrix', vi: 'Ma trận tương quan EDA' },
+        caption: {
+          en: 'Exploratory analysis of correlations between key numerical variables.',
+          vi: 'Phân tích khám phá tương quan giữa các biến số quan trọng.',
+        },
+        alt: {
+          en: 'Correlation matrix showing relationships between key numerical variables in the Prosper Loan analysis',
+          vi: 'Ma trận tương quan thể hiện quan hệ giữa các biến số quan trọng trong phân tích Prosper Loan',
+        },
+      },
+      {
+        src: bigDataPipelineClassificationResults,
+        title: { en: 'Classification Results', vi: 'Kết quả classification' },
+        caption: {
+          en: 'Comparing classification models for Good Loan and Bad Loan prediction.',
+          vi: 'So sánh các mô hình classification để dự đoán Good Loan và Bad Loan.',
+        },
+        alt: {
+          en: 'Classification model results comparing Good Loan and Bad Loan prediction performance',
+          vi: 'Kết quả mô hình classification so sánh hiệu suất dự đoán Good Loan và Bad Loan',
+        },
+      },
+      {
+        src: bigDataPipelineRegressionResults,
+        title: { en: 'Regression Results', vi: 'Kết quả regression' },
+        caption: {
+          en: 'Comparing regression models for BorrowerAPR prediction.',
+          vi: 'So sánh các mô hình regression để dự đoán BorrowerAPR.',
+        },
+        alt: {
+          en: 'Regression model results comparing BorrowerAPR prediction performance',
+          vi: 'Kết quả mô hình regression so sánh hiệu suất dự đoán BorrowerAPR',
+        },
+      },
+      {
+        src: bigDataPipelineFeatureImportance,
+        title: { en: 'Feature Importance', vi: 'Feature Importance' },
+        caption: {
+          en: 'Identifying the strongest factors influencing BorrowerAPR.',
+          vi: 'Xác định các yếu tố có ảnh hưởng mạnh nhất đến BorrowerAPR.',
+        },
+        alt: {
+          en: 'Feature importance chart identifying factors that influence BorrowerAPR',
+          vi: 'Biểu đồ feature importance xác định các yếu tố ảnh hưởng đến BorrowerAPR',
+        },
+      },
+      {
+        src: bigDataPipelineStreamingDemo,
+        title: { en: 'Streaming Demo', vi: 'Streaming demo' },
+        caption: {
+          en: 'Kafka producer demo sending simulated loan records into the streaming pipeline.',
+          vi: 'Demo Kafka producer gửi dữ liệu khoản vay mô phỏng vào streaming pipeline.',
+        },
+        alt: {
+          en: 'Kafka producer demo sending simulated loan records into a streaming pipeline',
+          vi: 'Demo Kafka producer gửi các bản ghi khoản vay mô phỏng vào streaming pipeline',
+        },
+      },
+    ],
+  },
+  'data-warehouse-beauty': {
+    hero: {
+      src: dataWarehouseBeautyThumbnail,
+      title: { en: 'Schema Design', vi: 'Thiết kế schema' },
+      caption: {
+        en: 'Cosmetics warehouse database schema designed to support sales, service and marketing analysis.',
+        vi: 'Schema cơ sở dữ liệu kho mỹ phẩm được thiết kế để hỗ trợ phân tích sales, service và marketing.',
+      },
+      alt: {
+        en: 'Cosmetics warehouse database schema showing the data warehouse model for sales, service and marketing analysis',
+        vi: 'Schema cơ sở dữ liệu kho mỹ phẩm thể hiện mô hình data warehouse cho phân tích sales, service và marketing',
+      },
+    },
+    gallery: [
+      {
+        src: dataWarehouseBeautyThumbnail,
+        title: { en: 'Schema Design', vi: 'Thiết kế schema' },
+        caption: {
+          en: 'Cosmetics warehouse database schema designed to support sales, service and marketing analysis.',
+          vi: 'Schema cơ sở dữ liệu kho mỹ phẩm được thiết kế để hỗ trợ phân tích sales, service và marketing.',
+        },
+        alt: {
+          en: 'Cosmetics warehouse database schema showing the data warehouse model for sales, service and marketing analysis',
+          vi: 'Schema cơ sở dữ liệu kho mỹ phẩm thể hiện mô hình data warehouse cho phân tích sales, service và marketing',
+        },
+      },
+      {
+        src: dataWarehouseBeautyQuery1,
+        title: { en: 'MDX Query 1 Result', vi: 'Kết quả MDX Query 1' },
+        caption: {
+          en: 'Query result analyzing branch revenue, top products, quantity, discount percentage and product contribution by quarter.',
+          vi: 'Kết quả query phân tích doanh thu chi nhánh, sản phẩm nổi bật, số lượng, phần trăm giảm giá và đóng góp sản phẩm theo quý.',
+        },
+        alt: {
+          en: 'MDX query result table for branch revenue, top products, quantity, discount percentage and product contribution by quarter',
+          vi: 'Bảng kết quả MDX query về doanh thu chi nhánh, sản phẩm nổi bật, số lượng, phần trăm giảm giá và đóng góp sản phẩm theo quý',
+        },
+      },
+      {
+        src: dataWarehouseBeautyQuery2,
+        title: { en: 'MDX Query 2 Result', vi: 'Kết quả MDX Query 2' },
+        caption: {
+          en: 'Query result analyzing service cost, customer usage and service contribution across branches.',
+          vi: 'Kết quả query phân tích chi phí dịch vụ, mức sử dụng của khách hàng và đóng góp dịch vụ giữa các chi nhánh.',
+        },
+        alt: {
+          en: 'MDX query result table for service cost, customer usage and service contribution across branches',
+          vi: 'Bảng kết quả MDX query về chi phí dịch vụ, mức sử dụng của khách hàng và đóng góp dịch vụ giữa các chi nhánh',
+        },
+      },
+      {
+        src: dataWarehouseBeautyQuery3,
+        title: { en: 'MDX Query 3 Result', vi: 'Kết quả MDX Query 3' },
+        caption: {
+          en: 'Query result analyzing promotion revenue, units sold, promotion ROI and revenue per unit sold.',
+          vi: 'Kết quả query phân tích doanh thu khuyến mãi, số lượng bán ra, ROI khuyến mãi và doanh thu trên mỗi đơn vị bán.',
+        },
+        alt: {
+          en: 'MDX query result table for promotion revenue, units sold, promotion ROI and revenue per unit sold',
+          vi: 'Bảng kết quả MDX query về doanh thu khuyến mãi, số lượng bán ra, ROI khuyến mãi và doanh thu trên mỗi đơn vị bán',
+        },
+      },
+    ],
+  },
+  'bestprice-flight-booking': {
+    hero: {
+      src: bestpriceFlightBookingThumbnail,
+      title: { en: 'To-Be Process', vi: 'Quy trình To-Be' },
+      caption: {
+        en: 'Redesigned To-Be process for online flight booking.',
+        vi: 'Quy trình To-Be được thiết kế lại cho đặt vé máy bay trực tuyến.',
+      },
+      alt: {
+        en: 'Redesigned To-Be process diagram for the BestPrice online flight booking workflow',
+        vi: 'Sơ đồ quy trình To-Be được thiết kế lại cho workflow đặt vé máy bay trực tuyến BestPrice',
+      },
+    },
+    gallery: [
+      {
+        src: bestpriceFlightBookingAsIs,
+        title: { en: 'As-Is Process', vi: 'Quy trình As-Is' },
+        caption: {
+          en: 'Current flight booking process before redesign.',
+          vi: 'Quy trình đặt vé máy bay hiện tại trước khi thiết kế lại.',
+        },
+        alt: {
+          en: 'As-Is flight booking process diagram showing the current workflow before redesign',
+          vi: 'Sơ đồ quy trình As-Is thể hiện workflow đặt vé máy bay hiện tại trước khi thiết kế lại',
+        },
+      },
+      {
+        src: bestpriceFlightBookingStakeholderGrid,
+        title: { en: 'Stakeholder Analysis', vi: 'Phân tích stakeholder' },
+        caption: {
+          en: 'Stakeholder Power/Interest Grid used to identify key groups affected by the system.',
+          vi: 'Ma trận Power/Interest Grid dùng để xác định các nhóm stakeholder chính bị ảnh hưởng bởi hệ thống.',
+        },
+        alt: {
+          en: 'Stakeholder Power Interest Grid for the BestPrice flight booking system analysis',
+          vi: 'Ma trận Power Interest Grid cho phân tích hệ thống đặt vé máy bay BestPrice',
+        },
+      },
+      {
+        src: bestpriceFlightBookingFishbonePopit,
+        title: { en: 'Root Cause Analysis', vi: 'Phân tích nguyên nhân gốc' },
+        caption: {
+          en: 'Fishbone POPIT analysis used to identify process, people, organization, information and technology issues.',
+          vi: 'Phân tích Fishbone POPIT dùng để xác định vấn đề về process, people, organization, information và technology.',
+        },
+        alt: {
+          en: 'Fishbone POPIT root cause analysis diagram for process, people, organization, information and technology issues',
+          vi: 'Sơ đồ Fishbone POPIT phân tích nguyên nhân gốc theo process, people, organization, information và technology',
+        },
+      },
+      {
+        src: bestpriceFlightBookingThumbnail,
+        title: { en: 'To-Be Process', vi: 'Quy trình To-Be' },
+        caption: {
+          en: 'Redesigned To-Be process for online flight booking.',
+          vi: 'Quy trình To-Be được thiết kế lại cho đặt vé máy bay trực tuyến.',
+        },
+        alt: {
+          en: 'Redesigned To-Be process diagram for the BestPrice online flight booking workflow',
+          vi: 'Sơ đồ quy trình To-Be được thiết kế lại cho workflow đặt vé máy bay trực tuyến BestPrice',
+        },
+      },
+      {
+        src: bestpriceFlightBookingErd,
+        title: { en: 'Data Design', vi: 'Thiết kế dữ liệu' },
+        caption: {
+          en: 'Entity Relationship Diagram supporting the proposed booking system.',
+          vi: 'Entity Relationship Diagram hỗ trợ hệ thống đặt vé được đề xuất.',
+        },
+        alt: {
+          en: 'Entity Relationship Diagram for the proposed BestPrice flight booking system',
+          vi: 'Sơ đồ Entity Relationship Diagram cho hệ thống đặt vé máy bay BestPrice được đề xuất',
+        },
+      },
+    ],
+  },
+  'credit-score-classification': {
+    hero: {
+      src: creditRiskClassificationThumbnail,
+      title: { en: 'Workflow', vi: 'Workflow' },
+      caption: {
+        en: 'Complete Orange Data Mining workflow from preprocessing to prediction.',
+        vi: 'Workflow Orange Data Mining hoàn chỉnh từ tiền xử lý đến dự đoán.',
+      },
+      alt: {
+        en: 'Orange Data Mining workflow for credit score classification from preprocessing to prediction',
+        vi: 'Workflow Orange Data Mining cho phân loại điểm tín dụng từ tiền xử lý đến dự đoán',
+      },
+    },
+    gallery: [
+      {
+        src: creditRiskClassificationCrossValidation,
+        title: { en: 'Model Evaluation', vi: 'Đánh giá mô hình' },
+        caption: {
+          en: 'Comparing multiple classification models using Cross Validation with evaluation metrics such as AUC, Accuracy, F1 Score, Precision and Recall.',
+          vi: 'So sánh nhiều mô hình phân loại bằng Cross Validation với các chỉ số như AUC, Accuracy, F1 Score, Precision và Recall.',
+        },
+        alt: {
+          en: 'Orange Data Mining cross validation results comparing classification models with AUC, accuracy, F1, precision and recall',
+          vi: 'Kết quả Cross Validation trong Orange Data Mining so sánh các mô hình phân loại bằng AUC, accuracy, F1, precision và recall',
+        },
+      },
+      {
+        src: creditRiskClassificationRocCurve,
+        title: { en: 'ROC Analysis', vi: 'Phân tích ROC' },
+        caption: {
+          en: 'ROC Curve comparison used to evaluate classification performance across different credit score classes.',
+          vi: 'So sánh ROC Curve để đánh giá hiệu suất phân loại giữa các nhóm điểm tín dụng.',
+        },
+        alt: {
+          en: 'ROC curve comparison for credit score classification models across different classes',
+          vi: 'So sánh ROC curve cho các mô hình phân loại điểm tín dụng theo từng nhóm lớp',
+        },
+      },
+      {
+        src: creditRiskClassificationPredictions,
+        title: { en: 'Prediction Output', vi: 'Kết quả dự đoán' },
+        caption: {
+          en: 'Final prediction results exported for business interpretation and downstream analysis.',
+          vi: 'Kết quả dự đoán cuối cùng được xuất ra để diễn giải nghiệp vụ và phân tích tiếp theo.',
+        },
+        alt: {
+          en: 'Orange Data Mining prediction output table for credit score classification results',
+          vi: 'Bảng kết quả dự đoán trong Orange Data Mining cho bài toán phân loại điểm tín dụng',
+        },
+      },
+    ],
+  },
+  'bi-data-model': {
+    hero: {
+      src: biDataModelThumbnail,
+      title: { en: 'Data model overview', vi: 'Tổng quan mô hình dữ liệu' },
+      caption: {
+        en: 'The dimensional model introduces the fact table and supporting dimensions used for Power BI analysis.',
+        vi: 'Mô hình dữ liệu dạng dimensional giới thiệu fact table và các dimension phục vụ phân tích trên Power BI.',
+      },
+      alt: {
+        en: 'Power BI dimensional data model with fact and dimension tables',
+        vi: 'Mô hình dữ liệu dimensional trên Power BI với fact table và các dimension table',
+      },
+    },
+    gallery: [
+      {
+        src: biDataModelRelationships,
+        title: { en: 'Relationships', vi: 'Relationships' },
+        caption: {
+          en: 'Building relationships between fact and dimension tables.',
+          vi: 'Thiết lập quan hệ giữa fact table và các dimension table.',
+        },
+        alt: {
+          en: 'Power BI model view showing relationships between fact and dimension tables',
+          vi: 'Model view trong Power BI hiển thị quan hệ giữa fact table và các dimension table',
+        },
+      },
+      {
+        src: biDataModelSortBefore,
+        title: { en: 'Before sorting', vi: 'Trước khi sắp xếp' },
+        caption: {
+          en: 'Month names sorted alphabetically before applying Sort by Column.',
+          vi: 'Tên tháng bị sắp xếp theo alphabet trước khi áp dụng Sort by Column.',
+        },
+        alt: {
+          en: 'Power BI chart with month names sorted alphabetically before date table modeling',
+          vi: 'Biểu đồ Power BI có tên tháng bị sắp xếp theo alphabet trước khi mô hình hóa Date table',
+        },
+      },
+      {
+        src: biDataModelSortAfter,
+        title: { en: 'After sorting', vi: 'Sau khi sắp xếp' },
+        caption: {
+          en: 'Correct chronological ordering after modeling the Date table.',
+          vi: 'Thứ tự thời gian hiển thị đúng sau khi mô hình hóa Date table.',
+        },
+        alt: {
+          en: 'Power BI chart with months ordered chronologically after applying Sort by Column',
+          vi: 'Biểu đồ Power BI có tháng được sắp xếp đúng thứ tự thời gian sau khi áp dụng Sort by Column',
+        },
+      },
+    ],
+  },
   'boc-allocation-review-agent': {
     hero: {
       src: bocAllocationReviewThumbnail,
