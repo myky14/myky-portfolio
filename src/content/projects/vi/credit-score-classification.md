@@ -2,7 +2,7 @@
 project_id: credit-score-classification
 language: vi
 tier: pillar
-order: 3
+order: 4
 title: "Dự đoán xếp hạng tín dụng khách hàng"
 subtitle: "So sánh các mô hình phân loại Machine Learning trên Orange Data Mining"
 tags: ["Machine Learning", "Classification", "Orange Data Mining", "Data Preprocessing", "Model Evaluation"]

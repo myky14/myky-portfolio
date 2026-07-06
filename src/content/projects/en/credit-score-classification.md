@@ -2,7 +2,7 @@
 project_id: credit-score-classification
 language: en
 tier: pillar
-order: 3
+order: 4
 title: "Predicting Customer Credit Scores"
 subtitle: "Comparing classification models in Orange Data Mining"
 tags: ["Machine Learning", "Classification", "Orange Data Mining", "Data Preprocessing", "Model Evaluation"]

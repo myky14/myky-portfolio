@@ -43,7 +43,7 @@ Required fields:
 
 Optional fields include `github`, `demo`, `course`, `score`, `team_size`, `status`, `role_highlight`, and `seo`.
 
-Validation requires unique project/language pairs, both language versions, matching `tier` and `order` across translations, and unique order values within each tier. `ledger-automation` remains the only featured project. There is no fixed project-count limit.
+Validation requires unique project/language pairs, both language versions, matching `tier` and `order` across translations, and unique order values within each tier. `boc-allocation-review-agent` remains the only featured project. There is no fixed project-count limit.
 
 ## Add a project
 

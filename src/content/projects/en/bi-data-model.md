@@ -2,7 +2,7 @@
 project_id: bi-data-model
 language: en
 tier: pillar
-order: 2
+order: 3
 title: "Building a Data Model in Power BI"
 subtitle: "Transforming sales data from a flat file into a proper BI star schema"
 tags: ["Power BI", "DAX", "Data Modeling", "Power Query", "Star Schema"]

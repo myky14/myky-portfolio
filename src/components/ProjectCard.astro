@@ -1,9 +1,11 @@
 ---
 import type { CollectionEntry } from 'astro:content';
+import { Image } from 'astro:assets';
 import ProjectVisual from './ProjectVisual.astro';
 import Reveal from './Reveal.astro';
 import { getLocalizedPath, getTranslations, type Locale } from '../i18n/config';
 import { getProjectVisualType } from '../lib/projects';
+import { getProjectMedia } from '../lib/projectMedia';
 
 interface Props { project: CollectionEntry<'projects'>; locale: Locale; compact?: boolean; }
 const { project, locale, compact = false } = Astro.props;
@@ -17,6 +19,7 @@ const metaLabel = translations.project.label;
 const visualLabel = translations.abstractVisual.replace('{title}', data.title);
 const demoLabel = translations.externalLink.replace('{label}', t.demoLabel.replace('{title}', data.title));
 const visibleTags = compact ? data.tags.slice(0, 4) : data.tags;
+const media = getProjectMedia(data.project_id);
 ---
 <article class:list={['project', `project--${visualType}`, { 'project--featured': data.tier === 'featured', 'project--compact': compact }]} aria-labelledby={`project-${data.project_id}`}>
   <Reveal class="project__copy">
@@ -37,7 +40,13 @@ const visibleTags = compact ? data.tags.slice(0, 4) : data.tags;
   </Reveal>
   {!compact && <Reveal delay={120}>
     <a class="project__visual-link" href={href} aria-label={t.viewLabel.replace('{title}', data.title)} data-motion-image>
-      <ProjectVisual type={visualType} label={visualLabel} />
+      {media?.hero ? (
+        <figure class="project__image-frame">
+          <Image src={media.hero.src} alt={media.hero.alt[locale]} widths={[640, 960, 1280]} sizes="(max-width: 980px) 100vw, 58vw" loading="lazy" />
+        </figure>
+      ) : (
+        <ProjectVisual type={visualType} label={visualLabel} />
+      )}
     </a>
   </Reveal>}
 </article>
@@ -70,6 +79,8 @@ const visibleTags = compact ? data.tags.slice(0, 4) : data.tags;
   .project__demo { color: var(--color-muted); font-size: var(--font-size-1); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; border-bottom: var(--border-width) solid var(--color-line); transition: color var(--duration-1) var(--ease-standard), border-color var(--duration-1) var(--ease-standard); }
   .project__demo:hover { color: var(--project-accent); border-color: var(--project-accent); }
   .project__visual-link { display: block; transition: transform var(--duration-3) var(--ease-enter); }
+  .project__image-frame { margin: 0; border: var(--border-width) solid var(--color-line); background: #050707; box-shadow: var(--shadow-2); }
+  .project__image-frame img { display: block; width: 100%; height: auto; object-fit: contain; }
   @media (hover: hover) {
     .project:hover .project__visual-link { transform: scale(var(--motion-scale)); }
     .project:hover .project__cta i { transform: translate(.15rem, -.15rem); }

@@ -4,6 +4,7 @@ import workflow from '../assets/projects/ledger-automation/workflow.png';
 import vendorReview from '../assets/projects/ledger-automation/vendor-review.png';
 import employeeReview from '../assets/projects/ledger-automation/employee-review.png';
 import finalOutput from '../assets/projects/ledger-automation/final-output.png';
+import bocAllocationReviewThumbnail from '../assets/projects/boc-allocation-review-agent/boc-allocation-review-agent-thumbnail.png';
 import type { Locale } from '../i18n/config';
 
 export type LocalizedText = Record<Locale, string>;
@@ -21,6 +22,16 @@ export type ProjectMedia = {
 };
 
 const projectMediaRegistry: Record<string, ProjectMedia> = {
+  'boc-allocation-review-agent': {
+    hero: {
+      src: bocAllocationReviewThumbnail,
+      title: { en: 'Streamlit dashboard', vi: 'Dashboard Streamlit' },
+      alt: {
+        en: 'BOC Allocation Review Agent Streamlit dashboard',
+        vi: 'Giao diện dashboard của BOC Allocation Review Agent',
+      },
+    },
+  },
   'ledger-automation': {
     hero: {
       src: streamlitHome,

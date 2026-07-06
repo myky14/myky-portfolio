@@ -2,7 +2,7 @@
 project_id: bestprice-flight-booking
 language: vi
 tier: pillar
-order: 4
+order: 5
 title: "BestPrice Flight Booking System Analysis"
 subtitle: "Phân tích nghiệp vụ và tái thiết kế quy trình đặt vé máy bay trực tuyến"
 tags: ["Business Analysis", "BPMN", "RASCI", "Fishbone Diagram", "Requirements Engineering", "UML"]

@@ -2,7 +2,7 @@
 project_id: bi-data-model
 language: vi
 tier: pillar
-order: 2
+order: 3
 title: "Building a Data Model trên Power BI"
 subtitle: "Chuyển đổi dữ liệu bán hàng từ Flat File sang Star Schema chuẩn BI"
 tags: ["Power BI", "DAX", "Data Modeling", "Power Query", "Star Schema"]

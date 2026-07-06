@@ -4,7 +4,7 @@ import { getLocalizedPath, type Locale } from '../i18n/config';
 export type ProjectEntry = CollectionEntry<'projects'>;
 export type ProjectVisualType = 'retail' | 'operations' | 'retention';
 
-const featuredProjectId = 'ledger-automation';
+const featuredProjectId = 'boc-allocation-review-agent';
 
 function validateProjectTranslations(projects: ProjectEntry[]): void {
   const seen = new Map<string, string>();

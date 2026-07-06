@@ -1,8 +1,8 @@
 ---
 project_id: ledger-automation
 language: en
-tier: featured
-order: 1
+tier: pillar
+order: 2
 title: "Ledger Automation Pipeline"
 subtitle: "Automating accounting ledger processing with Python"
 tags: ["Python", "Pandas", "OpenPyXL", "RapidFuzz", "Streamlit", "Automation"]

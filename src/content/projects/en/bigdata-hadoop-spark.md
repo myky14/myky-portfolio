@@ -2,7 +2,7 @@
 project_id: bigdata-hadoop-spark
 language: en
 tier: pillar
-order: 5
+order: 6
 title: "Big Data Pipeline on Hadoop & Apache Spark"
 subtitle: "Building an end-to-end big data and machine learning workflow"
 tags: ["Hadoop", "Apache Spark", "PySpark", "Spark SQL", "Machine Learning", "Big Data"]

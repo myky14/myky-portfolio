@@ -2,7 +2,7 @@
 project_id: bigdata-hadoop-spark
 language: vi
 tier: pillar
-order: 5
+order: 6
 title: "Big Data Pipeline trên Hadoop & Apache Spark"
 subtitle: "Xây dựng quy trình xử lý dữ liệu lớn và Machine Learning từ đầu đến cuối"
 tags: ["Hadoop", "Apache Spark", "PySpark", "Spark SQL", "Machine Learning", "Big Data"]

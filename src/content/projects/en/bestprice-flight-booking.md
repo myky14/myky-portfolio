@@ -2,7 +2,7 @@
 project_id: bestprice-flight-booking
 language: en
 tier: pillar
-order: 4
+order: 5
 title: "BestPrice Flight Booking System Analysis"
 subtitle: "Business process analysis and redesign for an online flight booking platform"
 tags: ["Business Analysis", "BPMN", "RASCI", "Fishbone Diagram", "Requirements Engineering", "UML"]

@@ -1,8 +1,8 @@
 ---
 project_id: ledger-automation
 language: vi
-tier: featured
-order: 1
+tier: pillar
+order: 2
 title: "Ledger Automation Pipeline"
 subtitle: "Tự động hóa quy trình xử lý ledger kế toán bằng Python"
 tags: ["Python", "Pandas", "OpenPyXL", "RapidFuzz", "Streamlit", "Automation"]
