@@ -22,6 +22,11 @@ import dataWarehouseBeautyThumbnail from '../assets/projects/data-warehouse-beau
 import dataWarehouseBeautyQuery1 from '../assets/projects/data-warehouse-beauty/data-warehouse-beauty-query-1.png';
 import dataWarehouseBeautyQuery2 from '../assets/projects/data-warehouse-beauty/data-warehouse-beauty-query-2.png';
 import dataWarehouseBeautyQuery3 from '../assets/projects/data-warehouse-beauty/data-warehouse-beauty-query-3.png';
+import cosmeticsWarehouseDatabaseErd from '../assets/projects/cosmetics-warehouse-database/cosmetics-warehouse-database-erd.jpg';
+import cosmeticsWarehouseDatabaseRelationalSchema from '../assets/projects/cosmetics-warehouse-database/cosmetics-warehouse-database-relational-schema.png';
+import cosmeticsWarehouseDatabaseCreateTable from '../assets/projects/cosmetics-warehouse-database/cosmetics-warehouse-database-sql-server-create-table.png';
+import cosmeticsWarehouseDatabaseCreateTriggers from '../assets/projects/cosmetics-warehouse-database/cosmetics-warehouse-database-sql-server-create-triggers.png';
+import cosmeticsWarehouseDatabaseQueries from '../assets/projects/cosmetics-warehouse-database/cosmetics-warehouse-database-sql-server-queries.png';
 import bigDataPipelineThumbnail from '../assets/projects/bigdata-hadoop-spark/big-data-pipeline-thumbnail.png';
 import bigDataPipelineFeatureSelection from '../assets/projects/bigdata-hadoop-spark/big-data-pipeline-feature-selection.png';
 import bigDataPipelineCorrelationMatrix from '../assets/projects/bigdata-hadoop-spark/big-data-pipeline-correlation-matrix.png';
@@ -48,6 +53,82 @@ export type ProjectMedia = {
 };
 
 const projectMediaRegistry: Record<string, ProjectMedia> = {
+  'cosmetics-warehouse-db': {
+    hero: {
+      src: cosmeticsWarehouseDatabaseErd,
+      title: { en: 'Entity Relationship Diagram', vi: 'Sơ đồ quan hệ thực thể' },
+      caption: {
+        en: 'ERD modeling the core entities and relationships of the cosmetics warehouse management system.',
+        vi: 'ERD mô hình hóa các thực thể cốt lõi và mối quan hệ trong hệ thống quản lý kho mỹ phẩm.',
+      },
+      alt: {
+        en: 'Entity relationship diagram for the cosmetics warehouse management database',
+        vi: 'Sơ đồ quan hệ thực thể của cơ sở dữ liệu quản lý kho mỹ phẩm',
+      },
+    },
+    gallery: [
+      {
+        src: cosmeticsWarehouseDatabaseErd,
+        title: { en: 'Entity Relationship Diagram', vi: 'Sơ đồ quan hệ thực thể' },
+        caption: {
+          en: 'ERD modeling the core entities and relationships of the cosmetics warehouse management system.',
+          vi: 'ERD mô hình hóa các thực thể cốt lõi và mối quan hệ trong hệ thống quản lý kho mỹ phẩm.',
+        },
+        alt: {
+          en: 'Entity relationship diagram for the cosmetics warehouse management database',
+          vi: 'Sơ đồ quan hệ thực thể của cơ sở dữ liệu quản lý kho mỹ phẩm',
+        },
+      },
+      {
+        src: cosmeticsWarehouseDatabaseRelationalSchema,
+        title: { en: 'Relational Schema', vi: 'Lược đồ quan hệ' },
+        caption: {
+          en: 'Relational schema converted from the ERD into SQL Server-ready tables.',
+          vi: 'Lược đồ quan hệ được chuyển đổi từ ERD thành các bảng sẵn sàng triển khai trên SQL Server.',
+        },
+        alt: {
+          en: 'Relational schema showing SQL Server tables derived from the cosmetics warehouse ERD',
+          vi: 'Lược đồ quan hệ thể hiện các bảng SQL Server được chuyển đổi từ ERD kho mỹ phẩm',
+        },
+      },
+      {
+        src: cosmeticsWarehouseDatabaseCreateTable,
+        title: { en: 'SQL Server Table Creation', vi: 'Tạo bảng trên SQL Server' },
+        caption: {
+          en: 'SQL Server implementation of table creation scripts and relational structures.',
+          vi: 'Triển khai các script tạo bảng và cấu trúc quan hệ trên SQL Server.',
+        },
+        alt: {
+          en: 'SQL Server table creation scripts implementing the cosmetics warehouse relational structure',
+          vi: 'Các script tạo bảng SQL Server triển khai cấu trúc quan hệ của kho mỹ phẩm',
+        },
+      },
+      {
+        src: cosmeticsWarehouseDatabaseCreateTriggers,
+        title: { en: 'SQL Server Triggers', vi: 'Trigger trên SQL Server' },
+        caption: {
+          en: 'Trigger implementation used to enforce business rules and maintain data consistency.',
+          vi: 'Triển khai trigger để thực thi các quy tắc nghiệp vụ và duy trì tính nhất quán của dữ liệu.',
+        },
+        alt: {
+          en: 'SQL Server trigger implementation for enforcing warehouse business rules and data consistency',
+          vi: 'Triển khai trigger SQL Server để thực thi quy tắc nghiệp vụ kho và duy trì tính nhất quán dữ liệu',
+        },
+      },
+      {
+        src: cosmeticsWarehouseDatabaseQueries,
+        title: { en: 'SQL Queries', vi: 'Truy vấn SQL' },
+        caption: {
+          en: 'SQL queries used to retrieve and analyze warehouse import, export, product and inventory data.',
+          vi: 'Các truy vấn SQL dùng để truy xuất và phân tích dữ liệu nhập kho, xuất kho, sản phẩm và tồn kho.',
+        },
+        alt: {
+          en: 'SQL queries retrieving and analyzing cosmetics warehouse imports, exports, products and inventory',
+          vi: 'Các truy vấn SQL truy xuất và phân tích dữ liệu nhập, xuất, sản phẩm và tồn kho mỹ phẩm',
+        },
+      },
+    ],
+  },
   'siya-sports-booking': {
     hero: {
       src: siyaSportsBookingHomePage,
