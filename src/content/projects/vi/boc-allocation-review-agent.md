@@ -1,7 +1,7 @@
 ---
 project_id: boc-allocation-review-agent
 language: vi
-tier: featured
+tier: pillar
 order: 1
 title: "BOC Allocation Review Agent"
 subtitle: "Trợ lý rà soát dữ liệu kế toán chạy offline-first, kết hợp luật kiểm tra xác định, quy trình human review, local RAG và runtime lấy cảm hứng từ ADK."

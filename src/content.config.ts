@@ -18,7 +18,7 @@ const projects = defineCollection({
     project_id: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
     language: z.enum(['en', 'vi']),
     tier: z.enum(['featured', 'pillar', 'more']),
-    order: z.number().int().positive(),
+    order: z.number().int().min(0),
     title: z.string(),
     subtitle: z.string(),
     seo: seoSchema,

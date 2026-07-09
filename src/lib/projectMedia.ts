@@ -4,6 +4,15 @@ import workflow from '../assets/projects/ledger-automation/workflow.png';
 import vendorReview from '../assets/projects/ledger-automation/vendor-review.png';
 import employeeReview from '../assets/projects/ledger-automation/employee-review.png';
 import finalOutput from '../assets/projects/ledger-automation/final-output.png';
+import logisticsPowerQueryEtl from '../assets/projects/logistics-service-performance-analytics/powerquery-etl.png';
+import logisticsAccessRelationshipDiagram from '../assets/projects/logistics-service-performance-analytics/access-relationship-diagram.png';
+import logisticsAccessSqlQuery from '../assets/projects/logistics-service-performance-analytics/access-sql-query.png';
+import logisticsPbiDataModel from '../assets/projects/logistics-service-performance-analytics/pbi-data-model.png';
+import logisticsPbiMeasures from '../assets/projects/logistics-service-performance-analytics/pbi-measures.png';
+import logisticsPbiPage1 from '../assets/projects/logistics-service-performance-analytics/pbi-page1.png';
+import logisticsPbiPage2 from '../assets/projects/logistics-service-performance-analytics/pbi-page2.png';
+import logisticsPbiPage3 from '../assets/projects/logistics-service-performance-analytics/pbi-page3.png';
+import logisticsPbiPage4 from '../assets/projects/logistics-service-performance-analytics/pbi-page4.png';
 import bocAllocationReviewThumbnail from '../assets/projects/boc-allocation-review-agent/boc-allocation-review-agent-thumbnail.png';
 import biDataModelThumbnail from '../assets/projects/bi-data-model/bi-data-model-thumbnail.png';
 import biDataModelRelationships from '../assets/projects/bi-data-model/bi-data-model-relationships.png';
@@ -53,6 +62,160 @@ export type ProjectMedia = {
 };
 
 const projectMediaRegistry: Record<string, ProjectMedia> = {
+  'logistics-service-performance-analytics': {
+    hero: {
+      src: logisticsPbiPage1,
+      title: {
+        en: 'Dashboard page 1 — Executive Overview',
+        vi: 'Trang dashboard 1 — Executive Overview',
+      },
+      caption: {
+        en: 'Executive Power BI overview summarizing service performance, delay, customer experience and data quality KPIs.',
+        vi: 'Trang tổng quan Power BI tóm tắt các KPI về hiệu suất dịch vụ, delay, trải nghiệm khách hàng và chất lượng dữ liệu.',
+      },
+      alt: {
+        en: 'Power BI Executive Overview dashboard for logistics service performance analytics',
+        vi: 'Dashboard Power BI Executive Overview cho phân tích hiệu suất dịch vụ logistics',
+      },
+    },
+    gallery: [
+      {
+        src: logisticsPowerQueryEtl,
+        title: {
+          en: 'Power Query ETL workflow',
+          vi: 'Quy trình ETL trên Power Query',
+        },
+        caption: {
+          en: 'Power Query transformation workflow used to prepare shipment data for the analytical model.',
+          vi: 'Workflow transformation trên Power Query dùng để chuẩn bị dữ liệu shipment cho mô hình phân tích.',
+        },
+        alt: {
+          en: 'Power Query ETL workflow for preparing logistics shipment data',
+          vi: 'Quy trình ETL trên Power Query để chuẩn bị dữ liệu shipment logistics',
+        },
+      },
+      {
+        src: logisticsAccessRelationshipDiagram,
+        title: {
+          en: 'Access relationship diagram',
+          vi: 'Sơ đồ quan hệ trong Access',
+        },
+        caption: {
+          en: 'Microsoft Access relationship view connecting shipment, SLA, checkpoint, incident and CSI analysis tables.',
+          vi: 'Relationship view trong Microsoft Access kết nối các bảng phân tích shipment, SLA, checkpoint, incident và CSI.',
+        },
+        alt: {
+          en: 'Microsoft Access relationship diagram for logistics analytical tables',
+          vi: 'Sơ đồ quan hệ Microsoft Access cho các bảng phân tích logistics',
+        },
+      },
+      {
+        src: logisticsAccessSqlQuery,
+        title: {
+          en: 'Access SQL investigation query',
+          vi: 'Truy vấn điều tra bằng Access SQL',
+        },
+        caption: {
+          en: 'Access SQL query used to inspect service-quality patterns before building the Power BI report.',
+          vi: 'Truy vấn Access SQL dùng để kiểm tra các pattern chất lượng dịch vụ trước khi xây báo cáo Power BI.',
+        },
+        alt: {
+          en: 'Access SQL investigation query for logistics service quality analysis',
+          vi: 'Truy vấn điều tra Access SQL cho phân tích chất lượng dịch vụ logistics',
+        },
+      },
+      {
+        src: logisticsPbiDataModel,
+        title: {
+          en: 'Power BI data model',
+          vi: 'Mô hình dữ liệu Power BI',
+        },
+        caption: {
+          en: 'Power BI model view organizing the analytical tables used for shipment performance reporting.',
+          vi: 'Model view trong Power BI tổ chức các bảng phân tích dùng cho báo cáo hiệu suất shipment.',
+        },
+        alt: {
+          en: 'Power BI data model for logistics shipment performance analytics',
+          vi: 'Mô hình dữ liệu Power BI cho phân tích hiệu suất shipment logistics',
+        },
+      },
+      {
+        src: logisticsPbiMeasures,
+        title: {
+          en: 'DAX measures',
+          vi: 'Các DAX measures',
+        },
+        caption: {
+          en: 'DAX measures supporting KPIs such as On-Time Rate, Delay Rate, CSI Score, Cost Capture Rate and POD Timeliness.',
+          vi: 'Các DAX measures phục vụ KPI như On-Time Rate, Delay Rate, CSI Score, Cost Capture Rate và POD Timeliness.',
+        },
+        alt: {
+          en: 'DAX measures for logistics performance and customer experience KPIs',
+          vi: 'Các DAX measures cho KPI hiệu suất logistics và trải nghiệm khách hàng',
+        },
+      },
+      {
+        src: logisticsPbiPage1,
+        title: {
+          en: 'Dashboard page 1 — Executive Overview',
+          vi: 'Trang dashboard 1 — Executive Overview',
+        },
+        caption: {
+          en: 'Executive overview page summarizing service performance, delay, customer experience and data quality KPIs.',
+          vi: 'Trang executive overview tóm tắt các KPI về hiệu suất dịch vụ, delay, trải nghiệm khách hàng và chất lượng dữ liệu.',
+        },
+        alt: {
+          en: 'Power BI dashboard page 1 Executive Overview for logistics analytics',
+          vi: 'Trang dashboard Power BI 1 Executive Overview cho phân tích logistics',
+        },
+      },
+      {
+        src: logisticsPbiPage2,
+        title: {
+          en: 'Dashboard page 2 — Operational Bottlenecks',
+          vi: 'Trang dashboard 2 — Operational Bottlenecks',
+        },
+        caption: {
+          en: 'Operational bottlenecks page used to review where shipment delays and service issues concentrate.',
+          vi: 'Trang operational bottlenecks dùng để review nơi delay và vấn đề dịch vụ có xu hướng tập trung.',
+        },
+        alt: {
+          en: 'Power BI dashboard page 2 Operational Bottlenecks for logistics analytics',
+          vi: 'Trang dashboard Power BI 2 Operational Bottlenecks cho phân tích logistics',
+        },
+      },
+      {
+        src: logisticsPbiPage3,
+        title: {
+          en: 'Dashboard page 3 — Root Cause Analysis & Customer Impact',
+          vi: 'Trang dashboard 3 — Root Cause Analysis & Customer Impact',
+        },
+        caption: {
+          en: 'Root cause and customer impact page comparing operational signals with customer experience indicators.',
+          vi: 'Trang root cause và customer impact so sánh tín hiệu vận hành với chỉ báo trải nghiệm khách hàng.',
+        },
+        alt: {
+          en: 'Power BI dashboard page 3 Root Cause Analysis and Customer Impact for logistics analytics',
+          vi: 'Trang dashboard Power BI 3 Root Cause Analysis và Customer Impact cho phân tích logistics',
+        },
+      },
+      {
+        src: logisticsPbiPage4,
+        title: {
+          en: 'Dashboard page 4 — Operational Priorities & Data Quality',
+          vi: 'Trang dashboard 4 — Operational Priorities & Data Quality',
+        },
+        caption: {
+          en: 'Operational priorities and data quality page summarizing recommendation areas and analysis caveats.',
+          vi: 'Trang operational priorities và data quality tóm tắt các nhóm khuyến nghị và caveat của phân tích.',
+        },
+        alt: {
+          en: 'Power BI dashboard page 4 Operational Priorities and Data Quality for logistics analytics',
+          vi: 'Trang dashboard Power BI 4 Operational Priorities và Data Quality cho phân tích logistics',
+        },
+      },
+    ],
+  },
   'cosmetics-warehouse-db': {
     hero: {
       src: cosmeticsWarehouseDatabaseErd,

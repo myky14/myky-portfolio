@@ -1,7 +1,7 @@
 ---
 project_id: boc-allocation-review-agent
 language: en
-tier: featured
+tier: pillar
 order: 1
 title: "BOC Allocation Review Agent"
 subtitle: "Offline-first accounting review assistant combining deterministic rules, human review workflows, local RAG, and an ADK-inspired runtime."

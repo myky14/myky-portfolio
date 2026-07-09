@@ -4,7 +4,7 @@ import { getLocalizedPath, type Locale } from '../i18n/config';
 export type ProjectEntry = CollectionEntry<'projects'>;
 export type ProjectVisualType = 'retail' | 'operations' | 'retention';
 
-const featuredProjectId = 'boc-allocation-review-agent';
+const featuredProjectId = 'logistics-service-performance-analytics';
 
 function validateProjectTranslations(projects: ProjectEntry[]): void {
   const seen = new Map<string, string>();
@@ -108,5 +108,6 @@ export function getLocalizedProjectPath(locale: Locale, projectId: string): stri
 
 export function getProjectVisualType(project: ProjectEntry): ProjectVisualType {
   const visuals: ProjectVisualType[] = ['retail', 'operations', 'retention'];
-  return visuals[(project.data.order - 1) % visuals.length];
+  const visualIndex = ((project.data.order - 1) % visuals.length + visuals.length) % visuals.length;
+  return visuals[visualIndex];
 }
