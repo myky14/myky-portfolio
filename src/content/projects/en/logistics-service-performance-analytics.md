@@ -6,7 +6,7 @@ order: 0
 title: "Logistics Service Performance Analytics"
 subtitle: "Investigating shipment delays, service quality, and customer impact across 10,324 logistics records"
 tags: ["Power BI", "Power Query", "Excel", "Access SQL", "Data Modeling", "Business Analytics", "Logistics", "Operations", "Customer Experience", "Documentation"]
-github: "https://myky14/logistics-service-performance-analytics"
+github: "https://github.com/myky14/logistics-service-performance-analytics"
 course: "Personal Portfolio Project"
 status: "Completed"
 seo:
@@ -29,7 +29,7 @@ The goal was not to make a dashboard that simply displays logistics KPIs. The go
 
 ## Role: solo analyst, from raw data preparation to business recommendations
 
-This was a personal portfolio case study completed end to end as a solo analyst. I handled the project as a Data Analyst, Service Quality Analyst, and Business Analytics practitioner:
+This was a personal portfolio case study completed end to end as a solo analyst, covering the work of a Data Analyst, Service Quality Analyst, and Business Analytics practitioner:
 
 - Prepared the dataset using Excel and Power Query
 - Reframed the raw shipment data into five analytical tables: shipments, SLA targets, checkpoints, incidents, and CSI scores
@@ -43,27 +43,20 @@ This was a personal portfolio case study completed end to end as a solo analyst.
 
 ## The process: investigation before visualization
 
-The most important design decision was to investigate before visualizing. A logistics dashboard can look convincing even when the underlying data relationships are weak, so I treated Power BI as the final communication layer, not the starting point.
+The most important design decision was to investigate before visualizing. A logistics dashboard can look convincing even when the underlying data relationships are weak, so Power BI was treated as the final communication layer, not the starting point.
 
 The first stage was data preparation. The portfolio dataset was simulated and reframed from a public supply chain dataset, then structured into a logistics service-quality scenario with 10,324 shipment records. Power Query was used to shape the data into analysis-ready tables, while the enrichment logic created separate analytical views for SLA targets, checkpoints, incidents, and CSI scores. This separation mattered because delay performance, operational events, cost visibility, and customer signals should not all be treated as one flat table if the goal is to diagnose service quality.
 
-The second stage was data quality assessment. Before writing dashboard measures, I looked for the kinds of issues that would affect interpretation: missing or incomplete operational fields, cost capture gaps, proof-of-delivery timing, and fields that were useful for analysis but should be treated as proxies rather than direct operational truth. `Origin_Facility`, for example, was kept as a proxy field rather than described as a real facility network.
+The second stage was data quality assessment: checking for the kinds of issues that would affect interpretation — missing or incomplete operational fields, cost capture gaps, proof-of-delivery timing, and fields that were useful for analysis but should be treated as proxies rather than direct operational truth. `Origin_Facility`, for example, was kept as a proxy field rather than described as a real facility network.
 
-The third stage was SQL investigation in Microsoft Access. I used nine Access SQL queries to inspect the prepared tables before moving into Power BI. This step helped check whether the data supported the intended analysis: where delays concentrated, which shipment attributes appeared alongside poor service performance, whether cost visibility was complete enough to support financial interpretation, and how incident or checkpoint signals could be connected to customer-facing outcomes.
+The third stage was SQL investigation in Microsoft Access. Nine Access SQL queries were used to inspect the prepared tables before moving into Power BI — checking where delays concentrated, which shipment attributes appeared alongside poor service performance, whether cost visibility was complete enough to support financial interpretation, and how incident or checkpoint signals could be connected to customer-facing outcomes.
 
-Only after that did I move into Power BI. The data model was designed around five analytical tables rather than a single spreadsheet export. DAX measures were then built for the core KPIs: On-Time Rate, Delay Rate, CSI Score, Cost Capture Rate, and POD Timeliness. The report pages were structured to move from summary to diagnosis: first showing service performance, then bottlenecks, then possible root causes and customer impact, and finally operational priorities with data quality caveats.
+Only after that came Power BI. The data model was built around the five analytical tables rather than a single spreadsheet export, and DAX measures were defined for the core KPIs: On-Time Rate, Delay Rate, CSI Score, Cost Capture Rate, and POD Timeliness. The report pages were structured to move from summary to diagnosis:
 
-## What the dashboard explains
-
-The dashboard was organized into four pages, each answering a different kind of operations question.
-
-**Executive Overview** gives a high-level view of service performance through KPIs such as On-Time Rate, Delay Rate, CSI Score, Cost Capture Rate, and POD Timeliness. This page is designed for quickly understanding whether service quality is stable or whether specific performance areas need attention.
-
-**Operational Bottlenecks** focuses on where delays and service issues appear to concentrate. Instead of treating delay as one generic outcome, this page helps inspect operational segments where performance patterns may require deeper review, such as gateway-related activity or shipment groups with weaker timeliness.
-
-**Root Cause Analysis & Customer Impact** connects operational signals to customer-facing indicators. It does not claim proven causality, but it helps compare delay, incident, checkpoint, and CSI patterns so a reviewer can see where poor operational performance may align with weaker customer experience signals.
-
-**Operational Priorities & Data Quality** turns the analysis into decision support. This page summarizes recommendation areas while keeping data quality visible, especially around cost capture, POD timeliness, and fields that should be validated with real operational data before action.
+- **Executive Overview** gives a high-level view of service performance through the core KPIs — designed for quickly spotting whether service quality is stable or whether specific areas need attention.
+- **Operational Bottlenecks** focuses on where delays and service issues appear to concentrate, such as gateway-related activity or shipment groups with weaker timeliness.
+- **Root Cause Analysis & Customer Impact** connects operational signals to customer-facing indicators — without claiming proven causality — so a reviewer can see where poor operational performance may align with weaker customer experience signals.
+- **Operational Priorities & Data Quality** turns the analysis into decision support, summarizing recommendation areas while keeping data quality caveats visible, especially around cost capture and POD timeliness.
 
 ## Results on the portfolio dataset
 
@@ -78,17 +71,13 @@ On the completed portfolio version, the project produced:
 
 These outputs describe the portfolio dataset and analytical workflow. They should not be interpreted as verified performance metrics from a real logistics company or proof of operational improvement.
 
-## Analytics reflections: what made this more than a dashboard
+## Biggest takeaway: dashboarding is the last layer, not the first
 
-The strongest part of this project was the decision to treat dashboarding as only one layer of the analysis. The real analytical work happened before the visuals: deciding what each table represented, which fields were strong enough for interpretation, which fields needed caveats, and how to separate evidence from assumption.
+The strongest part of this project was the decision to treat dashboarding as only one layer of the analysis. The real work happened before the visuals: deciding what each table represented, which fields were strong enough for interpretation, which fields needed caveats, and how to separate evidence from assumption.
 
-**On SQL validation before Power BI.** Power BI is good at summarizing patterns, but SQL forced a slower and more deliberate inspection of the data. The nine Access SQL queries acted like a checkpoint between data preparation and visualization. They helped verify whether the dashboard questions were grounded in the dataset rather than being imposed on top of it.
+SQL was where that discipline actually got enforced. Power BI is good at summarizing patterns, but the nine Access SQL queries forced a slower, more deliberate inspection first — a checkpoint that verified the dashboard questions were grounded in the dataset rather than imposed on top of it. That same discipline carried into how the KPIs were modeled: On-time delivery, delay rate, POD timeliness, cost capture, incidents, and CSI score are not interchangeable metrics, and treating them as connected but distinct signals — rather than collapsing them into one score — made the report more useful than a single KPI page.
 
-**On modeling service quality as connected signals.** On-time delivery, delay rate, POD timeliness, cost capture, incidents, and CSI score are not interchangeable metrics. They describe different parts of the service experience. Modeling them as connected but distinct analytical signals made the report more useful than a single KPI page.
-
-**On recommendation writing.** The recommendations were intentionally framed as analytical directions, not final operational decisions. Gateway operations, data entry, POD timeliness, cost visibility, and KPI governance are areas that the evidence suggests should be reviewed. They would still need validation with real logistics teams, process owners, and operational data before implementation.
-
-**On honest portfolio storytelling.** Because the dataset was simulated and enriched for a case study, the writing had to be careful. It would be easy to overstate customer satisfaction or business impact, but that would make the analysis less credible. The stronger version is more transparent: this project demonstrates an analytical workflow, not a production transformation.
+It also shaped how the writing was handled at the end. Because the dataset was simulated and enriched for a case study, it would have been easy to overstate customer satisfaction or business impact — and recommendations were intentionally framed as analytical directions to review, not final operational decisions. The stronger version of this project is the more transparent one: it demonstrates an analytical workflow, not a production transformation.
 
 ## Limitations
 
