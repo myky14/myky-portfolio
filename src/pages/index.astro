@@ -6,6 +6,7 @@ import Button from '../components/Button.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import Reveal from '../components/Reveal.astro';
 import HeroMotionShape from '../components/HeroMotionShape.astro';
+import Certifications from '../components/Certifications.astro';
 import { getTranslations, getLocalizedPath, type Locale } from '../i18n/config';
 import { getHomeContent } from '../lib/pages';
 import { getFeaturedProjects } from '../lib/projects';
@@ -73,6 +74,8 @@ const resumeAvailable = false;
       {home.experience.items.map((item, index) => <Reveal delay={index * 80} class="timeline__item"><p class="timeline__period">{item.period}</p><div class="timeline__role"><h3>{item.title}</h3><p>{item.organization}</p></div><div class="timeline__details">{Array.isArray(item.description) ? <ul class="timeline__description">{item.description.map((sentence) => <li>{sentence}</li>)}</ul> : <p class="timeline__description-text">{item.description}</p>}{item.tags.length > 0 && <ul class="timeline__tags">{item.tags.map((tag) => <li>{tag}</li>)}</ul>}</div></Reveal>)}
     </div>
   </Section>
+
+  <Certifications content={home.certifications} externalLabel={common.externalLink} />
 
   <Section id="contact" labelledby="contact-title" class="contact">
     <Reveal>

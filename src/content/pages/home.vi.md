@@ -11,7 +11,7 @@ hero:
   role: "Data Analyst"
   location: "Việt Nam"
   availability: "Sẵn sàng cho internship"
-  tagline: "Sinh viên năm cuối, dành thời gian rảnh để tự động hóa quy trình kế toán và tự hỏi tại sao dữ liệu lại trông như vậy."
+  tagline: "Sinh viên năm cuối yêu thích khám phá những bộ dữ liệu còn nhiều lộn xộn để tìm ra những khoảnh khắc ‘à ha!’ đầy thú vị, từ đó hỗ trợ các quyết định tốt hơn."
   cta_primary: "Xem dự án nổi bật"
   cta_secondary: "Cuộn để khám phá"
   meta:
@@ -44,6 +44,43 @@ experience:
       organization: "Tự thực hiện"
       description: "Xây dựng các dự án ngoài chương trình học — gồm ledger automation pipeline, AI agent hỗ trợ review tax credit, và công cụ tự động hóa theo dõi biên lai. Tập trung vào việc giải quyết bài toán kế toán thực tế bằng Python, Streamlit và AI."
       tags: ["Python", "Streamlit", "SQL", "Power BI", "AI"]
+certifications:
+  eyebrow: "Học tập"
+  title: "Học tập & Chứng chỉ"
+  description: "Các chứng chỉ tiêu biểu hỗ trợ công việc phân tích dữ liệu, báo cáo và ứng dụng AI."
+  labels:
+    issued: "Cấp tháng"
+    valid_through: "Có hiệu lực đến"
+    skills: "Kỹ năng"
+    view: "Xem chứng chỉ"
+    verify: "Xác minh chứng chỉ"
+  items:
+    - id: "coursera-intermediate-excel"
+      title: "Intermediate Excel: Data Modeling, Analysis và Dashboards"
+      issuer: "Knowledge Accelerators via Coursera"
+      issued: "Jul 2026"
+      skills: ["Excel", "Data Modeling", "Data Analysis", "Dashboards"]
+      credential: "coursera-intermediate-excel.pdf"
+      verify_url: "https://coursera.org/verify/D0NWL62ILCIJ"
+    - id: "sql-learning-path"
+      title: "Lộ trình học SQL"
+      issuer: "Xóm Data Academy"
+      issued: "Jul 2026"
+      skills: ["SQL", "Querying", "Joins", "Aggregation", "Data Analysis"]
+      levels:
+        - label: "Cơ bản"
+          credential: "xomdata-sql-beginner.pdf"
+        - label: "Trung cấp"
+          credential: "xomdata-sql-intermediate.pdf"
+        - label: "Nâng cao"
+          credential: "xomdata-sql-advanced.pdf"
+    - id: "gemini-certified-student"
+      title: "Gemini Certified Student — University"
+      issuer: "Google for Education"
+      issued: "Jun 2026"
+      valid_through: "Jun 2029"
+      skills: ["Google AI", "Generative AI", "AI Literacy"]
+      credential: "gemini-certified-student.pdf"
 contact:
   eyebrow: "Liên hệ"
   title: "Đang tìm cơ hội internship và graduate program trong lĩnh vực dữ liệu."

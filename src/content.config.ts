@@ -83,6 +83,32 @@ const pages = defineCollection({
         tags: z.array(z.string()).default([]),
       })),
     }),
+    certifications: z.object({
+      eyebrow: z.string(),
+      title: z.string(),
+      description: z.string(),
+      labels: z.object({
+        issued: z.string(),
+        valid_through: z.string(),
+        skills: z.string(),
+        view: z.string(),
+        verify: z.string(),
+      }),
+      items: z.array(z.object({
+        id: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
+        title: z.string(),
+        issuer: z.string(),
+        issued: z.string(),
+        valid_through: z.string().optional(),
+        skills: z.array(z.string()).min(1).max(5),
+        credential: z.string().optional(),
+        verify_url: z.string().url().optional(),
+        levels: z.array(z.object({
+          label: z.string(),
+          credential: z.string(),
+        })).optional(),
+      })).length(3),
+    }),
     contact: z.object({
       eyebrow: z.string(),
       title: z.string(),

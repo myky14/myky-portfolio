@@ -11,7 +11,7 @@ hero:
   role: "Data Analyst"
   location: "Vietnam"
   availability: "Available for internships"
-  tagline: "Final-year student who spends free time automating accounting workflows and asking why the data looks like that."
+  tagline: "Final-year student who loves exploring messy data in search of those satisfying ‘aha!’ moments that lead to better decisions."
   cta_primary: "View selected work"
   cta_secondary: "Scroll to explore"
   meta:
@@ -44,6 +44,43 @@ experience:
       organization: "Independent"
       description: "Building end-to-end projects outside of coursework — including a ledger automation pipeline, an AI agent for tax credit review, and a receipt follow-up automation tool. Focused on solving real accounting problems with Python, Streamlit, and applied AI."
       tags: ["Python", "Streamlit", "SQL", "Power BI", "AI"]
+certifications:
+  eyebrow: "Learning"
+  title: "Learning & Certifications"
+  description: "Selected credentials supporting my work in data analysis, reporting, and applied AI."
+  labels:
+    issued: "Issued"
+    valid_through: "Valid through"
+    skills: "Skills"
+    view: "View credential"
+    verify: "Verify credential"
+  items:
+    - id: "coursera-intermediate-excel"
+      title: "Intermediate Excel: Data Modeling, Analysis, and Dashboards"
+      issuer: "Knowledge Accelerators via Coursera"
+      issued: "Jul 2026"
+      skills: ["Excel", "Data Modeling", "Data Analysis", "Dashboards"]
+      credential: "coursera-intermediate-excel.pdf"
+      verify_url: "https://coursera.org/verify/D0NWL62ILCIJ"
+    - id: "sql-learning-path"
+      title: "SQL Learning Path"
+      issuer: "Xóm Data Academy"
+      issued: "Jul 2026"
+      skills: ["SQL", "Querying", "Joins", "Aggregation", "Data Analysis"]
+      levels:
+        - label: "Beginner"
+          credential: "xomdata-sql-beginner.pdf"
+        - label: "Intermediate"
+          credential: "xomdata-sql-intermediate.pdf"
+        - label: "Advanced"
+          credential: "xomdata-sql-advanced.pdf"
+    - id: "gemini-certified-student"
+      title: "Gemini Certified Student — University"
+      issuer: "Google for Education"
+      issued: "Jun 2026"
+      valid_through: "Jun 2029"
+      skills: ["Google AI", "Generative AI", "AI Literacy"]
+      credential: "gemini-certified-student.pdf"
 contact:
   eyebrow: "Contact"
   title: "Looking for internship and graduate program opportunities in data."
