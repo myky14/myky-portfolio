@@ -1,4 +1,5 @@
 ---
+import BrandLogo from './BrandLogo.astro';
 import { getLocaleFromUrl, getLocalizedPath, getTranslations, type Locale } from '../i18n/config';
 interface Props { locale?: Locale; alternatePath?: string }
 const locale = Astro.props.locale ?? getLocaleFromUrl(Astro.url);
@@ -15,8 +16,8 @@ const alternateLocale: Locale = locale === 'en' ? 'vi' : 'en';
 const alternatePath = Astro.props.alternatePath ?? getLocalizedPath(Astro.url.pathname, alternateLocale);
 ---
 <header class="nav">
-  <a class="nav__brand" href={isHome ? '#home' : homePath} aria-label="Ky Nguyen">
-    <span class="nav__mark" aria-hidden="true">KN</span><span class="nav__name">{profile.displayName}</span>
+  <a class="nav__brand" href={isHome ? '#home' : homePath} aria-label={`${profile.displayName} — ${navigation[0].label}`}>
+    <BrandLogo /><span class="nav__name">{profile.displayName}</span>
   </a>
   <nav aria-label={common.primaryNav}>
     <ul>
@@ -51,8 +52,7 @@ const alternatePath = Astro.props.alternatePath ?? getLocalizedPath(Astro.url.pa
 </script>
 <style>
   .nav { position: fixed; z-index: 20; inset: 0 auto 0 0; width: var(--sidebar-width); display: flex; flex-direction: column; align-items: center; padding: var(--space-5) 0; background: color-mix(in srgb, var(--surface-page) 88%, transparent); border-right: var(--border-width) solid var(--color-line); backdrop-filter: blur(var(--space-4)); }
-  .nav__brand { display: grid; place-items: center; width: var(--control-height); aspect-ratio: 1; border: var(--border-width) solid var(--color-accent); color: var(--color-accent); }
-  .nav__mark { display: grid; place-items: center; width: 100%; height: 100%; padding: var(--space-2); color: currentColor; font-family: var(--font-display); font-size: 1.25rem; font-weight: 900; line-height: 1; letter-spacing: -.06em; }
+  .nav__brand { display: grid; place-items: center; width: var(--control-height); aspect-ratio: 1; }
   .nav__name { display: none; }
   nav { margin-top: calc(var(--space-6) + var(--space-1)); }
   ul { display: flex; flex-direction: column; gap: var(--space-4); margin: 0; padding: 0; list-style: none; }
@@ -66,7 +66,6 @@ const alternatePath = Astro.props.alternatePath ?? getLocalizedPath(Astro.url.pa
   @media (max-width: 780px) {
     .nav { inset: 0 0 auto; width: auto; height: var(--nav-height); flex-direction: row; justify-content: space-between; padding: 0 var(--space-md); border-right: 0; border-bottom: var(--border-width) solid var(--color-line); }
     .nav__brand { display: flex; width: auto; aspect-ratio: auto; gap: var(--space-3); border: 0; }
-    .nav__mark { width: var(--control-height); aspect-ratio: 1; border: var(--border-width) solid var(--color-accent); }
     .nav__name { display: inline; color: var(--color-text); font-size: var(--font-size-2); }
     nav { flex: 1 1 auto; min-width: 0; margin-top: 0; overflow-x: auto; overscroll-behavior-inline: contain; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
     nav::-webkit-scrollbar { display: none; }

@@ -2,7 +2,8 @@
 import type { CollectionEntry } from 'astro:content';
 import Section from '../Section.astro';
 import Reveal from '../Reveal.astro';
-import type { getTranslations } from '../../i18n/config';
+import type { Locale, getTranslations } from '../../i18n/config';
+import { getProjectAccentFor } from '../../lib/projects';
 
 interface Props {
   previous?: CollectionEntry<'projects'> | null;
@@ -11,17 +12,20 @@ interface Props {
   nextHref?: string;
   archivePath: string;
   tierLabels: Record<CollectionEntry<'projects'>['data']['tier'], string>;
+  locale: Locale;
   t: ReturnType<typeof getTranslations>['common']['detail'];
 }
 
-const { previous, next, previousHref, nextHref, archivePath, tierLabels, t } = Astro.props;
+const { previous, next, previousHref, nextHref, archivePath, tierLabels, locale, t } = Astro.props;
+const previousAccent = previous ? await getProjectAccentFor(locale, previous.data.project_id) : undefined;
+const nextAccent = next ? await getProjectAccentFor(locale, next.data.project_id) : undefined;
 ---
 <Section class="related-projects" labelledby="related-projects-title">
   <Reveal>
     <p class="eyebrow">{t.continue}</p><h2 id="related-projects-title">{t.related}</h2>
   </Reveal>
   <nav class="project-pagination" aria-label={t.projectNav}>
-    {previous && previousHref ? <a href={previousHref}><span>{t.previous}</span><strong>← {previous.data.title}</strong><small>{tierLabels[previous.data.tier]}</small></a> : <a href={archivePath}><span>{t.backProjects}</span><strong>← {t.archive}</strong><small>{t.allStudies}</small></a>}
-    {next && nextHref ? <a href={nextHref}><span>{t.nextProject}</span><strong>{next.data.title} →</strong><small>{tierLabels[next.data.tier]}</small></a> : <a href={archivePath}><span>{t.next}</span><strong>{t.allProjects}</strong><small>{t.returnArchive}</small></a>}
+    {previous && previousHref ? <a href={previousHref} data-project-accent={previousAccent}><span>{t.previous}</span><strong>← {previous.data.title}</strong><small>{tierLabels[previous.data.tier]}</small></a> : <a href={archivePath}><span>{t.backProjects}</span><strong>← {t.archive}</strong><small>{t.allStudies}</small></a>}
+    {next && nextHref ? <a href={nextHref} data-project-accent={nextAccent}><span>{t.nextProject}</span><strong>{next.data.title} →</strong><small>{tierLabels[next.data.tier]}</small></a> : <a href={archivePath}><span>{t.next}</span><strong>{t.allProjects}</strong><small>{t.returnArchive}</small></a>}
   </nav>
 </Section>

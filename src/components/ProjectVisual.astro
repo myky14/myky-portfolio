@@ -1,8 +1,10 @@
 ---
-interface Props { type: 'retail'|'operations'|'retention'; label: string; }
-const { type, label } = Astro.props;
+import type { ProjectAccent } from '../lib/projectAccents';
+
+interface Props { type: 'retail'|'operations'|'retention'; label: string; accent: ProjectAccent; }
+const { type, label, accent } = Astro.props;
 ---
-<div class:list={['visual', `visual--${type}`]} role="img" aria-label={label}>
+<div class:list={['visual', `visual--${type}`]} data-project-accent={accent} role="img" aria-label={label}>
   <div class="visual__top"><span>Selected analysis</span><b>{type === 'retail' ? 'RPL / 01' : type === 'operations' ? 'DOS / 02' : 'CRS / 03'}</b></div>
   <div class="visual__index" aria-hidden="true">{type === 'retail' ? '01' : type === 'operations' ? '02' : '03'}</div>
   <div class="composition" aria-hidden="true">
@@ -17,10 +19,8 @@ const { type, label } = Astro.props;
   <div class="visual__footer"><span>Question → Evidence</span><span>Signal / Context / Decision</span></div>
 </div>
 <style>
-  .visual { --ink: #10201d; --paper: #a9d9d0; position: relative; min-height: clamp(25rem, 44vw, 39rem); padding: clamp(var(--space-5), 3vw, 2.5rem); overflow: hidden; background-color: var(--paper); background-image: linear-gradient(rgba(16,32,29,.09) var(--border-width), transparent var(--border-width)), linear-gradient(90deg, rgba(16,32,29,.09) var(--border-width), transparent var(--border-width)); background-size: clamp(var(--space-6), 5vw, var(--nav-height)) clamp(var(--space-6), 5vw, var(--nav-height)); color: var(--ink); box-shadow: var(--shadow-2); transition: transform var(--duration-3) var(--ease-enter), box-shadow var(--duration-3) var(--ease-standard); }
+  .visual { --ink: var(--color-surface); --paper: var(--project-accent); position: relative; min-height: clamp(25rem, 44vw, 39rem); padding: clamp(var(--space-5), 3vw, 2.5rem); overflow: hidden; background-color: var(--paper); background-image: linear-gradient(color-mix(in srgb, var(--ink) 9%, transparent) var(--border-width), transparent var(--border-width)), linear-gradient(90deg, color-mix(in srgb, var(--ink) 9%, transparent) var(--border-width), transparent var(--border-width)); background-size: clamp(var(--space-6), 5vw, var(--nav-height)) clamp(var(--space-6), 5vw, var(--nav-height)); color: var(--ink); box-shadow: var(--shadow-2); transition: transform var(--duration-3) var(--ease-enter), box-shadow var(--duration-3) var(--ease-standard); }
   .visual:hover { transform: translateY(calc(var(--space-2) * -1)) scale(.99); box-shadow: var(--shadow-3); }
-  .visual--operations { --ink: #182435; --paper: #a9bfd8; }
-  .visual--retention { --ink: #2b2418; --paper: #d6c39a; }
   .visual__top, .visual__footer { position: relative; z-index: 3; display: flex; justify-content: space-between; gap: var(--space-4); font-size: var(--font-size-1); font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
   .visual__top { padding-bottom: var(--space-sm); border-bottom: var(--border-width) solid currentColor; }
   .visual__index { position: absolute; z-index: 1; top: 8%; right: 4%; color: transparent; -webkit-text-stroke: var(--border-width) currentColor; font-size: clamp(var(--space-10), 22vw, 18rem); font-weight: 500; line-height: 1; letter-spacing: -.1em; opacity: .22; }

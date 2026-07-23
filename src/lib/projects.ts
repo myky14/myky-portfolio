@@ -1,5 +1,6 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import { getLocalizedPath, type Locale } from '../i18n/config';
+import { getProjectAccent, type ProjectAccent } from './projectAccents';
 
 export type ProjectEntry = CollectionEntry<'projects'>;
 export type ProjectVisualType = 'retail' | 'operations' | 'retention';
@@ -90,6 +91,17 @@ export async function getPrimaryProjects(locale: Locale): Promise<ProjectEntry[]
 
 export async function getMoreProjects(locale: Locale): Promise<ProjectEntry[]> {
   return (await getProjects(locale)).filter((project) => project.data.tier === 'more');
+}
+
+export async function getCanonicalProjectIds(locale: Locale): Promise<string[]> {
+  const projects = await getProjects(locale);
+  const primary = projects.filter((project) => project.data.tier === 'featured' || project.data.tier === 'pillar');
+  const more = projects.filter((project) => project.data.tier === 'more');
+  return [...primary, ...more].map((project) => project.data.project_id);
+}
+
+export async function getProjectAccentFor(locale: Locale, projectId: string): Promise<ProjectAccent> {
+  return getProjectAccent(projectId, await getCanonicalProjectIds(locale));
 }
 
 export async function getProjectById(locale: Locale, projectId: string): Promise<ProjectEntry | undefined> {

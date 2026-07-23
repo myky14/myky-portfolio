@@ -35,6 +35,14 @@ Target deployment: **[myky-portfolio.vercel.app](https://myky-portfolio.vercel.a
 - **Images:** Astro image optimization with imported local assets
 - **Deployment:** Vercel-ready static output
 
+## Color system
+
+- **Global accent:** Sakura pink for navigation, focus, and shared interface emphasis.
+- **Project accents:** Pastel pink → yellow → green → blue → purple → red, repeating through the canonical project order.
+- **Neutral UI:** White, charcoal, and gray remain reserved for body text, metadata, borders, separators, and secondary controls.
+
+Project accents are resolved from one canonical sequence, so a project keeps the same color across English and Vietnamese listings, detail pages, related-project navigation, and filtered project tiers.
+
 ## Architecture
 
 ```text

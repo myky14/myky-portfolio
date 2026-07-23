@@ -61,7 +61,7 @@ const externalA11yLabel = (label: string) => externalLabel.replace('{label}', la
 <style>
   :global(.certifications__intro) { max-width: 34rem; margin: var(--space-md) 0 0; color: var(--color-muted); }
   .certifications__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: var(--border-width) solid var(--color-line); border-left: var(--border-width) solid var(--color-line); }
-  :global(.credential) { min-width: 0; border-right: var(--border-width) solid var(--color-line); border-bottom: var(--border-width) solid var(--color-line); }
+  :global(.credential) { min-width: 0; border-right: var(--border-width) solid var(--color-line); border-bottom: var(--border-width) solid var(--color-line); background: color-mix(in srgb, var(--surface-1) 38%, transparent); }
   :global(.credential article) { display: flex; min-height: 100%; flex-direction: column; justify-content: space-between; gap: var(--space-md); padding: var(--space-5); }
   :global(.credential h3) { margin: 0; font-size: var(--step-1); font-weight: 500; line-height: 1.2; letter-spacing: -.025em; text-wrap: balance; overflow-wrap: anywhere; }
   :global(.credential__issuer) { margin: var(--space-2) 0 var(--space-5); color: var(--color-accent); font-size: var(--step--1); }
@@ -70,7 +70,7 @@ const externalA11yLabel = (label: string) => externalLabel.replace('{label}', la
   :global(.credential dt) { color: var(--color-muted); font-size: var(--font-size-1); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
   :global(.credential dd) { margin: 0; font-size: var(--step--1); }
   :global(.credential__skills) { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: var(--space-5) 0 0; padding: 0; list-style: none; }
-  :global(.credential__skills li) { padding: var(--space-1) var(--space-3); border: var(--border-width) solid var(--color-line); color: var(--color-muted); font-size: var(--font-size-1); font-weight: 700; text-transform: uppercase; }
+  :global(.credential__skills li) { padding: var(--space-1) var(--space-3); border: var(--border-width) solid color-mix(in srgb, var(--color-tech) 22%, var(--color-line)); color: var(--color-muted); font-size: var(--font-size-1); font-weight: 700; text-transform: uppercase; }
   :global(.credential__actions) { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--space-2) var(--space-4); }
   :global(.credential__actions .button) { flex: 0 1 auto; min-height: var(--control-height); }
   @media (max-width: 980px) { .certifications__grid { grid-template-columns: 1fr; } }

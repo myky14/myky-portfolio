@@ -1,19 +1,28 @@
 /* Core design primitives. Use semantic aliases in components where possible. */
 :root {
   /* Color and surface elevation */
-  --color-bg: #080b0c;
-  --color-surface: #0e1314;
-  --color-surface-raised: #141a1b;
-  --color-surface-overlay: #1a2223;
-  --color-text: #eef2f0;
-  --color-muted: #929d99;
-  --color-line: rgba(238, 242, 240, 0.12);
-  --color-accent: #72d9c7;
-  --color-accent-soft: rgba(114, 217, 199, 0.1);
+  --color-bg: #000000;
+  --color-surface: #0d0d0d;
+  --color-surface-raised: #141414;
+  --color-surface-overlay: #1b1b1b;
+  --color-text: #ffffff;
+  --color-muted: #a7a7a7;
+  --color-line: rgba(255, 255, 255, 0.12);
+  --color-accent: #ef8fbd;
+  --color-accent-soft: #dca1c3;
+  --color-accent-deep: #a7658a;
+  --color-tech: #8fe0cf;
+  --project-pink: #f3a6c8;
+  --project-yellow: #f2d58a;
+  --project-green: #a8d9b0;
+  --project-blue: #9fc9ee;
+  --project-purple: #c5abe8;
+  --project-red: #e9a0a0;
   --surface-page: var(--color-bg);
   --surface-1: var(--color-surface);
   --surface-2: var(--color-surface-raised);
   --surface-3: var(--color-surface-overlay);
+  --surface-inset: #050505;
 
   /* Spacing scale: 4, 8, 12, 16, 24, 32, 48, 64, 96, 128 */
   --space-1: 0.25rem;
@@ -102,6 +111,13 @@
   --border-width: 1px;
   --focus-width: 2px;
 }
+
+:where([data-project-accent="pink"]) { --project-accent: var(--project-pink); }
+:where([data-project-accent="yellow"]) { --project-accent: var(--project-yellow); }
+:where([data-project-accent="green"]) { --project-accent: var(--project-green); }
+:where([data-project-accent="blue"]) { --project-accent: var(--project-blue); }
+:where([data-project-accent="purple"]) { --project-accent: var(--project-purple); }
+:where([data-project-accent="red"]) { --project-accent: var(--project-red); }
 
 :root.type-option-0 { --font-body: var(--font-current); --font-heading: var(--font-current); }
 :root.type-option-1 { --font-body: var(--font-inter); --font-heading: var(--font-league-spartan); }

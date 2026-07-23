@@ -5,6 +5,7 @@ import Reveal from '../Reveal.astro';
 import ProjectVisual from '../ProjectVisual.astro';
 import type { Locale, getTranslations } from '../../i18n/config';
 import type { ProjectMedia } from '../../lib/projectMedia';
+import type { ProjectAccent } from '../../lib/projectAccents';
 
 interface Props {
   project: CollectionEntry<'projects'>;
@@ -15,10 +16,11 @@ interface Props {
   visualType: 'retail' | 'operations' | 'retention';
   visualLabel: string;
   media?: ProjectMedia;
+  accent: ProjectAccent;
   t: ReturnType<typeof getTranslations>['common']['detail'];
 }
 
-const { project, locale, projectType, readingMinutes, archivePath, visualType, visualLabel, media, t } = Astro.props;
+const { project, locale, projectType, readingMinutes, archivePath, visualType, visualLabel, media, accent, t } = Astro.props;
 const { data } = project;
 ---
 <header class="project-hero">
@@ -46,7 +48,7 @@ const { data } = project;
           <strong>{media.hero.title[locale]}</strong>
           {media.hero.caption && <span>{media.hero.caption[locale]}</span>}
         </figcaption>
-      </figure> : <div class="project-visual-fallback" data-motion-image><ProjectVisual type={visualType} label={visualLabel} /></div>}
+      </figure> : <div class="project-visual-fallback" data-motion-image><ProjectVisual type={visualType} label={visualLabel} {accent} /></div>}
     </Reveal>
   </div>
 </header>

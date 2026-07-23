@@ -1,0 +1,437 @@
+<div class="hero-sakura" data-sakura-field aria-hidden="true">
+  <svg preserveAspectRatio="none" focusable="false">
+    <defs>
+      <linearGradient id="crystal-petal" x1="16%" y1="8%" x2="82%" y2="92%">
+        <stop offset="0" stop-color="#fff4fb" stop-opacity=".34" />
+        <stop offset=".24" stop-color="#ffc4df" stop-opacity=".12" />
+        <stop offset=".68" stop-color="#ee82b2" stop-opacity=".2" />
+        <stop offset="1" stop-color="#5d1d42" stop-opacity=".08" />
+      </linearGradient>
+      <linearGradient id="crystal-edge" x1="12%" y1="4%" x2="78%" y2="96%">
+        <stop offset="0" stop-color="#ffffff" stop-opacity=".96" />
+        <stop offset=".28" stop-color="#ffc4df" stop-opacity=".82" />
+        <stop offset="1" stop-color="#a93e75" stop-opacity=".46" />
+      </linearGradient>
+      <radialGradient id="crystal-core">
+        <stop offset="0" stop-color="#ffffff" />
+        <stop offset=".32" stop-color="#ffc4df" />
+        <stop offset=".72" stop-color="#ee82b2" stop-opacity=".72" />
+        <stop offset="1" stop-color="#a93e75" stop-opacity=".08" />
+      </radialGradient>
+      <filter id="crystal-glow" x="-28%" y="-28%" width="156%" height="156%">
+        <feGaussianBlur stdDeviation="3.6" result="blur" />
+        <feColorMatrix in="blur" type="matrix" values="1 0 0 0 .12  0 .48 0 0 .02  0 0 .68 0 .08  0 0 0 .38 0" result="rose" />
+        <feMerge><feMergeNode in="rose" /><feMergeNode in="SourceGraphic" /></feMerge>
+      </filter>
+      <filter id="crystal-depth" x="-18%" y="-18%" width="136%" height="136%">
+        <feGaussianBlur stdDeviation="1.2" />
+      </filter>
+
+      <symbol id="crystal-sakura" viewBox="-62 -62 124 124">
+        <g fill="url(#crystal-petal)" stroke="url(#crystal-edge)" stroke-width="1.25">
+          <path id="crystal-petal-form" d="M0 4 C-25 -5 -34 -31 -16 -50 C-7 -59 7 -59 16 -50 C34 -31 25 -5 0 4Z" />
+          <use href="#crystal-petal-form" transform="rotate(72)" />
+          <use href="#crystal-petal-form" transform="rotate(144)" />
+          <use href="#crystal-petal-form" transform="rotate(216)" />
+          <use href="#crystal-petal-form" transform="rotate(288)" />
+        </g>
+        <g fill="none" stroke="#fff4fb" stroke-opacity=".3" stroke-width=".65">
+          <path d="M0 3 L-8 -37 L0 -49 L8 -37 Z" />
+          <path d="M0 3 L-8 -37 L0 -49 L8 -37 Z" transform="rotate(72)" />
+          <path d="M0 3 L-8 -37 L0 -49 L8 -37 Z" transform="rotate(144)" />
+          <path d="M0 3 L-8 -37 L0 -49 L8 -37 Z" transform="rotate(216)" />
+          <path d="M0 3 L-8 -37 L0 -49 L8 -37 Z" transform="rotate(288)" />
+        </g>
+        <g fill="none" stroke="#ffc4df" stroke-opacity=".66" stroke-width=".7">
+          <path d="M0 0 L0 -22" /><path d="M0 0 L0 -22" transform="rotate(45)" />
+          <path d="M0 0 L0 -22" transform="rotate(90)" /><path d="M0 0 L0 -22" transform="rotate(135)" />
+          <path d="M0 0 L0 -22" transform="rotate(180)" /><path d="M0 0 L0 -22" transform="rotate(225)" />
+          <path d="M0 0 L0 -22" transform="rotate(270)" /><path d="M0 0 L0 -22" transform="rotate(315)" />
+        </g>
+        <g fill="#fff4fb">
+          <circle cy="-22" r="1.45" /><circle cy="-22" r="1.45" transform="rotate(45)" />
+          <circle cy="-22" r="1.45" transform="rotate(90)" /><circle cy="-22" r="1.45" transform="rotate(135)" />
+          <circle cy="-22" r="1.45" transform="rotate(180)" /><circle cy="-22" r="1.45" transform="rotate(225)" />
+          <circle cy="-22" r="1.45" transform="rotate(270)" /><circle cy="-22" r="1.45" transform="rotate(315)" />
+        </g>
+        <polygon points="0,-13 12,-4 8,11 -8,11 -12,-4" fill="url(#crystal-core)" stroke="#fff4fb" stroke-opacity=".72" stroke-width=".8" />
+      </symbol>
+
+      <symbol id="crystal-petal-piece" viewBox="-20 -30 40 60">
+        <path d="M0 -27 C17 -20 21 5 3 27 C-14 16 -20 -10 0 -27Z" fill="url(#crystal-petal)" stroke="url(#crystal-edge)" stroke-width="1.2" />
+        <path d="M0 -22 L3 20 M0 -22 L-8 4 L3 20" fill="none" stroke="#fff4fb" stroke-opacity=".38" stroke-width=".7" />
+      </symbol>
+    </defs>
+
+    <g class="physics-layer physics-layer--back">
+      <g data-sakura-body data-mobile="true" data-kind="flower" data-depth="0" data-scale=".5" data-radius="34" data-x=".72" data-y=".14"><use href="#crystal-sakura" x="-60" y="-60" width="120" height="120" /></g>
+      <g data-sakura-body data-kind="flower" data-depth="0" data-scale=".42" data-radius="29" data-x=".9" data-y=".3"><use href="#crystal-sakura" x="-60" y="-60" width="120" height="120" /></g>
+      <g data-sakura-body data-mobile="true" data-kind="petal" data-depth="0" data-scale=".55" data-radius="18" data-x=".62" data-y=".62"><use href="#crystal-petal-piece" x="-20" y="-30" width="40" height="60" /></g>
+    </g>
+
+    <g class="physics-layer physics-layer--middle">
+      <g data-sakura-body data-mobile="true" data-kind="flower" data-depth="1" data-scale=".76" data-radius="52" data-x=".62" data-y=".25"><use href="#crystal-sakura" x="-60" y="-60" width="120" height="120" /></g>
+      <g data-sakura-body data-kind="flower" data-depth="1" data-scale=".64" data-radius="44" data-x=".88" data-y=".58"><use href="#crystal-sakura" x="-60" y="-60" width="120" height="120" /></g>
+      <g data-sakura-body data-mobile="true" data-kind="petal" data-depth="1" data-scale=".7" data-radius="20" data-x=".56" data-y=".12"><use href="#crystal-petal-piece" x="-20" y="-30" width="40" height="60" /></g>
+      <g data-sakura-body data-mobile="true" data-kind="petal" data-depth="1" data-scale=".58" data-radius="17" data-x=".78" data-y=".38"><use href="#crystal-petal-piece" x="-20" y="-30" width="40" height="60" /></g>
+      <g data-sakura-body data-kind="petal" data-depth="1" data-scale=".66" data-radius="19" data-x=".94" data-y=".78"><use href="#crystal-petal-piece" x="-20" y="-30" width="40" height="60" /></g>
+      <g data-sakura-body data-mobile="true" data-kind="petal" data-depth="1" data-scale=".48" data-radius="15" data-x=".68" data-y=".84"><use href="#crystal-petal-piece" x="-20" y="-30" width="40" height="60" /></g>
+    </g>
+
+    <g class="physics-layer physics-layer--front">
+      <g data-sakura-body data-kind="flower" data-depth="2" data-scale="1.34" data-radius="88" data-x=".73" data-y=".2"><use href="#crystal-sakura" x="-60" y="-60" width="120" height="120" /></g>
+      <g data-sakura-body data-mobile="true" data-kind="flower" data-depth="2" data-scale="1.16" data-radius="76" data-x=".86" data-y=".76"><use href="#crystal-sakura" x="-60" y="-60" width="120" height="120" /></g>
+      <g data-sakura-body data-kind="petal" data-depth="2" data-scale=".9" data-radius="24" data-x=".52" data-y=".42"><use href="#crystal-petal-piece" x="-20" y="-30" width="40" height="60" /></g>
+      <g data-sakura-body data-mobile="true" data-kind="petal" data-depth="2" data-scale=".8" data-radius="22" data-x=".93" data-y=".12"><use href="#crystal-petal-piece" x="-20" y="-30" width="40" height="60" /></g>
+      <g data-sakura-body data-kind="petal" data-depth="2" data-scale=".76" data-radius="21" data-x=".76" data-y=".5"><use href="#crystal-petal-piece" x="-20" y="-30" width="40" height="60" /></g>
+      <g data-sakura-body data-kind="petal" data-depth="2" data-scale=".68" data-radius="19" data-x=".58" data-y=".78"><use href="#crystal-petal-piece" x="-20" y="-30" width="40" height="60" /></g>
+      <g data-sakura-body data-mobile="true" data-kind="petal" data-depth="2" data-scale=".62" data-radius="18" data-x=".96" data-y=".48"><use href="#crystal-petal-piece" x="-20" y="-30" width="40" height="60" /></g>
+    </g>
+
+    <g class="sakura-lights" fill="#ffc4df">
+      <circle cx="58%" cy="10%" r="1.5" /><circle cx="66%" cy="17%" r="1.1" />
+      <circle cx="81%" cy="8%" r="1.8" /><circle cx="93%" cy="19%" r="1.2" />
+      <circle cx="55%" cy="34%" r="1.3" /><circle cx="72%" cy="42%" r="1" />
+      <circle cx="96%" cy="39%" r="1.5" /><circle cx="63%" cy="57%" r="1.7" />
+      <circle cx="82%" cy="64%" r="1.2" /><circle cx="94%" cy="71%" r="1.6" />
+      <circle cx="57%" cy="86%" r="1.1" /><circle cx="76%" cy="91%" r="1.4" />
+      <circle cx="89%" cy="88%" r="1" /><circle cx="98%" cy="92%" r="1.3" />
+    </g>
+  </svg>
+</div>
+
+<script>
+  type SakuraKind = 'flower' | 'petal';
+  type ProtectedRect = { left: number; right: number; top: number; bottom: number };
+  type SakuraBody = {
+    element: SVGGElement;
+    kind: SakuraKind;
+    depth: number;
+    scale: number;
+    radius: number;
+    x: number;
+    y: number;
+    vx: number;
+    vy: number;
+    rotation: number;
+    angularVelocity: number;
+    baseOpacity: number;
+    opacity: number;
+    enabled: boolean;
+    seedX: number;
+    seedY: number;
+  };
+
+  const initializeSakuraField = () => {
+    const field = document.querySelector<HTMLElement>('[data-sakura-field]');
+    if (!field || field.dataset.initialized === 'true') return;
+    const hero = field.closest<HTMLElement>('.hero');
+    const svg = field.querySelector<SVGSVGElement>('svg');
+    if (!hero || !svg) return;
+    field.dataset.initialized = 'true';
+
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const bodies: SakuraBody[] = [...field.querySelectorAll<SVGGElement>('[data-sakura-body]')].map((element, index) => {
+      const kind = (element.dataset.kind ?? 'petal') as SakuraKind;
+      const depth = Number(element.dataset.depth ?? 1);
+      const speedRanges = kind === 'flower'
+        ? (depth === 2 ? [10, 18] : depth === 1 ? [16, 26] : [22, 32])
+        : (depth === 2 ? [28, 44] : depth === 1 ? [24, 38] : [18, 30]);
+      const angle = ((index * 137.508 + 31) % 360) * Math.PI / 180;
+      const speed = speedRanges[0] + ((index * 29) % 100) / 100 * (speedRanges[1] - speedRanges[0]);
+      const baseOpacity = depth === 2 ? .82 : depth === 1 ? .58 : .3;
+      return {
+        element,
+        kind,
+        depth,
+        scale: Number(element.dataset.scale ?? 1),
+        radius: Number(element.dataset.radius ?? 20),
+        x: 0,
+        y: 0,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed,
+        rotation: (index * 47) % 360,
+        angularVelocity: kind === 'flower' ? -1.8 + (index % 5) * .8 : -7 + (index % 7) * 2,
+        baseOpacity,
+        opacity: baseOpacity,
+        enabled: true,
+        seedX: Number(element.dataset.x ?? .75),
+        seedY: Number(element.dataset.y ?? .5),
+      };
+    });
+
+    const obstacles: ProtectedRect[] = [];
+    let width = 0;
+    let height = 0;
+    let frame = 0;
+    let previousTime = 0;
+    let visible = true;
+    let motionScale = 1;
+    let visualScale = 1;
+    let resizeTimer = 0;
+    let destroyed = false;
+    let randomState = 0x51a7c3;
+
+    const random = () => {
+      randomState = (randomState * 1664525 + 1013904223) >>> 0;
+      return randomState / 4294967296;
+    };
+    const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
+    const circleIntersectsRect = (x: number, y: number, radius: number, rect: ProtectedRect) => {
+      const closestX = clamp(x, rect.left, rect.right);
+      const closestY = clamp(y, rect.top, rect.bottom);
+      const dx = x - closestX;
+      const dy = y - closestY;
+      return dx * dx + dy * dy < radius * radius;
+    };
+    const intersectsObstacle = (body: SakuraBody, x = body.x, y = body.y) => {
+      for (let index = 0; index < obstacles.length; index += 1) {
+        if (circleIntersectsRect(x, y, body.radius, obstacles[index])) return true;
+      }
+      return false;
+    };
+
+    const resolveCircleRectCollision = (body: SakuraBody, rect: ProtectedRect) => {
+      const closestX = clamp(body.x, rect.left, rect.right);
+      const closestY = clamp(body.y, rect.top, rect.bottom);
+      let dx = body.x - closestX;
+      let dy = body.y - closestY;
+      let distanceSq = dx * dx + dy * dy;
+      if (distanceSq >= body.radius * body.radius) return;
+
+      let nx = 0;
+      let ny = 0;
+      let penetration = 0;
+      if (distanceSq > .0001) {
+        const distance = Math.sqrt(distanceSq);
+        nx = dx / distance;
+        ny = dy / distance;
+        penetration = body.radius - distance;
+      } else {
+        const toLeft = Math.abs(body.x - rect.left);
+        const toRight = Math.abs(rect.right - body.x);
+        const toTop = Math.abs(body.y - rect.top);
+        const toBottom = Math.abs(rect.bottom - body.y);
+        const minimum = Math.min(toLeft, toRight, toTop, toBottom);
+        if (minimum === toLeft) { nx = -1; penetration = body.radius + toLeft; }
+        else if (minimum === toRight) { nx = 1; penetration = body.radius + toRight; }
+        else if (minimum === toTop) { ny = -1; penetration = body.radius + toTop; }
+        else { ny = 1; penetration = body.radius + toBottom; }
+      }
+
+      body.x += nx * (penetration + .5);
+      body.y += ny * (penetration + .5);
+      const velocityAlongNormal = body.vx * nx + body.vy * ny;
+      if (velocityAlongNormal < 0) {
+        body.vx -= 2 * velocityAlongNormal * nx;
+        body.vy -= 2 * velocityAlongNormal * ny;
+      }
+      distanceSq = dx * dx + dy * dy;
+    };
+
+    const resolveBounds = (body: SakuraBody) => {
+      if (body.x - body.radius <= 0 && body.vx < 0) {
+        body.x = body.radius;
+        body.vx *= -1;
+      } else if (body.x + body.radius >= width && body.vx > 0) {
+        body.x = width - body.radius;
+        body.vx *= -1;
+      }
+      if (body.y - body.radius <= 0 && body.vy < 0) {
+        body.y = body.radius;
+        body.vy *= -1;
+      } else if (body.y + body.radius >= height && body.vy > 0) {
+        body.y = height - body.radius;
+        body.vy *= -1;
+      }
+    };
+
+    const renderBody = (body: SakuraBody) => {
+      body.element.setAttribute('transform', `translate(${body.x.toFixed(2)} ${body.y.toFixed(2)}) rotate(${body.rotation.toFixed(2)}) scale(${(body.scale * visualScale).toFixed(3)})`);
+      body.element.style.opacity = body.opacity.toFixed(3);
+    };
+
+    const measure = () => {
+      const fieldRect = field.getBoundingClientRect();
+      width = Math.max(1, fieldRect.width);
+      height = Math.max(1, fieldRect.height);
+      svg.setAttribute('viewBox', `0 0 ${width} ${height}`);
+      obstacles.length = 0;
+      hero.querySelectorAll<HTMLElement>('[data-sakura-obstacle]').forEach((element) => {
+        const rect = element.getBoundingClientRect();
+        const padding = Number(element.dataset.sakuraPadding ?? 24);
+        obstacles.push({
+          left: clamp(rect.left - fieldRect.left - padding, 0, width),
+          right: clamp(rect.right - fieldRect.left + padding, 0, width),
+          top: clamp(rect.top - fieldRect.top - padding, 0, height),
+          bottom: clamp(rect.bottom - fieldRect.top + padding, 0, height),
+        });
+      });
+
+      const mobile = width <= 780;
+      motionScale = mobile ? .68 : 1;
+      visualScale = mobile ? .72 : 1;
+      bodies.forEach((body) => {
+        const allow = !mobile || body.element.dataset.mobile === 'true';
+        body.enabled = allow;
+        body.element.style.display = allow ? '' : 'none';
+        if (!allow) return;
+
+        body.radius = Math.max(10, Number(body.element.dataset.radius ?? 20) * (mobile ? .72 : 1));
+        if (!body.x || !body.y) {
+          body.x = clamp(width * body.seedX, body.radius, width - body.radius);
+          body.y = clamp(height * body.seedY, body.radius, height - body.radius);
+        } else {
+          body.x = clamp(body.x, body.radius, width - body.radius);
+          body.y = clamp(body.y, body.radius, height - body.radius);
+        }
+
+        let valid = !intersectsObstacle(body);
+        for (let attempt = 0; !valid && attempt < 80; attempt += 1) {
+          const candidateX = body.radius + random() * Math.max(1, width - body.radius * 2);
+          const candidateY = body.radius + random() * Math.max(1, height - body.radius * 2);
+          if (!intersectsObstacle(body, candidateX, candidateY)) {
+            body.x = candidateX;
+            body.y = candidateY;
+            valid = true;
+          }
+        }
+        if (!valid) body.opacity = Math.min(body.baseOpacity, .12);
+        obstacles.forEach((rect) => resolveCircleRectCollision(body, rect));
+        resolveBounds(body);
+        renderBody(body);
+      });
+    };
+
+    const updateOpacity = (body: SakuraBody) => {
+      let nearest = Number.POSITIVE_INFINITY;
+      for (let index = 0; index < obstacles.length; index += 1) {
+        const rect = obstacles[index];
+        const dx = Math.max(rect.left - body.x, 0, body.x - rect.right);
+        const dy = Math.max(rect.top - body.y, 0, body.y - rect.bottom);
+        nearest = Math.min(nearest, Math.hypot(dx, dy) - body.radius);
+      }
+      const target = nearest < 46 ? body.baseOpacity * .42 : body.baseOpacity;
+      body.opacity += (target - body.opacity) * .08;
+    };
+
+    const tick = (time: number) => {
+      if (destroyed || !visible || document.hidden || reduceMotion.matches) {
+        frame = 0;
+        previousTime = 0;
+        return;
+      }
+      const dt = previousTime ? Math.min((time - previousTime) / 1000, .034) : 0;
+      previousTime = time;
+
+      for (let index = 0; index < bodies.length; index += 1) {
+        const body = bodies[index];
+        if (!body.enabled) continue;
+        body.x += body.vx * dt * motionScale;
+        body.y += body.vy * dt * motionScale;
+        body.rotation += body.angularVelocity * dt * motionScale;
+        resolveBounds(body);
+        for (let rectIndex = 0; rectIndex < obstacles.length; rectIndex += 1) {
+          resolveCircleRectCollision(body, obstacles[rectIndex]);
+        }
+        resolveBounds(body);
+        updateOpacity(body);
+        renderBody(body);
+      }
+      frame = window.requestAnimationFrame(tick);
+    };
+
+    const start = () => {
+      if (!frame && !destroyed && visible && !document.hidden && !reduceMotion.matches) {
+        previousTime = 0;
+        frame = window.requestAnimationFrame(tick);
+      }
+    };
+    const stop = () => {
+      if (frame) window.cancelAnimationFrame(frame);
+      frame = 0;
+      previousTime = 0;
+    };
+    const onVisibilityChange = () => document.hidden ? stop() : start();
+    const scheduleMeasure = () => {
+      window.clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(() => {
+        measure();
+        start();
+      }, 100);
+    };
+
+    const intersectionObserver = new IntersectionObserver(([entry]) => {
+      visible = entry?.isIntersecting ?? false;
+      if (visible) start();
+      else stop();
+    }, { threshold: .01 });
+    const resizeObserver = new ResizeObserver(scheduleMeasure);
+
+    const cleanup = () => {
+      destroyed = true;
+      stop();
+      window.clearTimeout(resizeTimer);
+      document.removeEventListener('visibilitychange', onVisibilityChange);
+      reduceMotion.removeEventListener('change', onMotionPreferenceChange);
+      intersectionObserver.disconnect();
+      resizeObserver.disconnect();
+      field.dataset.initialized = 'false';
+    };
+
+    measure();
+    intersectionObserver.observe(hero);
+    resizeObserver.observe(hero);
+    document.addEventListener('visibilitychange', onVisibilityChange);
+    document.fonts?.ready.then(() => {
+      if (!destroyed) scheduleMeasure();
+    });
+    const onMotionPreferenceChange = () => {
+      stop();
+      measure();
+      start();
+    };
+    reduceMotion.addEventListener('change', onMotionPreferenceChange);
+    window.addEventListener('pagehide', cleanup, { once: true });
+    document.addEventListener('astro:before-swap', cleanup, { once: true });
+    start();
+  };
+
+  initializeSakuraField();
+  const sakuraWindow = window as Window & { __sakuraLifecycleReady?: boolean };
+  if (!sakuraWindow.__sakuraLifecycleReady) {
+    document.addEventListener('astro:page-load', initializeSakuraField);
+    sakuraWindow.__sakuraLifecycleReady = true;
+  }
+</script>
+
+<style>
+  .hero-sakura {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    user-select: none;
+    contain: layout paint;
+  }
+
+  svg { display: block; width: 100%; height: 100%; overflow: hidden; }
+  [data-sakura-body] { transform-box: fill-box; transform-origin: center; }
+  .physics-layer--back [data-kind='flower'] { filter: url(#crystal-depth); }
+  .physics-layer--front [data-kind='flower'] { filter: url(#crystal-glow); }
+  .sakura-lights { opacity: .42; }
+
+  @media (max-width: 780px) {
+    .physics-layer--front [data-kind='flower'] { filter: none; }
+    .sakura-lights { opacity: .24; }
+  }
+
+  @media (max-width: 430px) {
+    .sakura-lights { opacity: .16; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-sakura-body] { will-change: auto; }
+  }
+</style>
