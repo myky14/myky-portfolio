@@ -1,17 +1,17 @@
 export const profile = {
   displayName: 'Ky Nguyen',
   fullName: 'Nguyen Du My Ky',
-  role: 'Data Analyst',
+  role: 'Data Analyst-oriented professional',
   location: 'Vietnam',
   email: 'nguyendumyky1410@gmail.com',
   linkedin: 'https://www.linkedin.com/in/myky14',
   github: 'https://github.com/myky14',
   resumePath: null as string | null,
   summary:
-    'I turn complex, untidy data into clear decisions through thoughtful analysis, practical dashboards, and concise storytelling.',
+    'Data Analyst focused on turning complex data into meaningful insights, better decisions, and practical solutions.',
   about: [
-    'I’m a data analyst based in Vietnam with a curious, structured approach to business questions. I enjoy finding the useful signal in imperfect datasets and making it understandable to the people who need it.',
-    'My work spans data cleaning, exploratory analysis, visualization, and reporting. I care about reliable methods, calm interfaces, and recommendations that teams can actually act on.',
+    'I’m a data-oriented professional in Vietnam with a background in Information Systems and a curious, structured approach to business and operational questions. I enjoy turning complex, imperfect data into useful insights that support better decisions.',
+    'My experience spans BI reporting, dashboard development, data validation, and workflow automation. I’m interested in combining business understanding with technical problem-solving to make reporting more reliable and processes more useful.',
   ],
   tools: ['SQL', 'Python', 'Power BI', 'Excel', 'Tableau', 'Pandas'],
 } as const;

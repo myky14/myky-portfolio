@@ -1,11 +1,11 @@
 export const profile = {
-  displayName: 'Ky Nguyen', fullName: 'Nguyen Du My Ky', role: 'Chuyên viên phân tích dữ liệu', location: 'Việt Nam',
+  displayName: 'Ky Nguyen', fullName: 'Nguyen Du My Ky', role: 'Định hướng Data Analyst', location: 'Việt Nam',
   email: 'nguyendumyky1410@gmail.com', linkedin: 'https://www.linkedin.com/in/myky14', github: 'https://github.com/myky14', resumePath: '/resume-vi.pdf',
-  summary: 'Tôi biến những tập dữ liệu phức tạp, chưa hoàn chỉnh thành quyết định rõ ràng qua phân tích có chủ đích, dashboard thực tiễn và cách kể chuyện cô đọng.',
-  about: ['Tôi là một chuyên viên phân tích dữ liệu tại Việt Nam, tiếp cận các câu hỏi kinh doanh bằng sự tò mò và tư duy có cấu trúc. Tôi thích tìm ra tín hiệu hữu ích trong dữ liệu chưa hoàn hảo và diễn giải chúng theo cách dễ hiểu.', 'Công việc của tôi trải rộng từ làm sạch dữ liệu, phân tích khám phá đến trực quan hóa và báo cáo. Tôi coi trọng phương pháp đáng tin cậy, giao diện mạch lạc và những đề xuất mà đội ngũ có thể thực sự áp dụng.'],
+  summary: 'Định hướng Data Analyst, tập trung biến dữ liệu phức tạp thành thông tin hữu ích, hỗ trợ quyết định và giải quyết vấn đề thực tế.',
+  about: ['Tôi làm việc với dữ liệu tại Việt Nam, có nền tảng Hệ thống thông tin và cách tiếp cận tò mò, có cấu trúc với các câu hỏi kinh doanh và vận hành. Tôi thích biến dữ liệu phức tạp, chưa hoàn chỉnh thành thông tin hữu ích để hỗ trợ quyết định tốt hơn.', 'Kinh nghiệm của tôi trải rộng từ BI reporting, phát triển dashboard, xác thực dữ liệu đến tự động hóa quy trình. Tôi quan tâm đến cách kết hợp hiểu biết nghiệp vụ và tư duy kỹ thuật để nâng cao độ tin cậy của báo cáo và cải thiện quy trình làm việc.'],
   tools: ['SQL', 'Python', 'Power BI', 'Excel', 'Tableau', 'Pandas'],
 } as const;
 export const experience = [
-  { period: '2025 — Hiện tại', role: 'Chuyên viên phân tích dữ liệu độc lập', organization: 'Dự án portfolio', description: 'Xây dựng các dự án phân tích xuyên suốt về bán hàng, vận hành và hành vi khách hàng, tập trung vào tính rõ ràng cho quyết định kinh doanh.' },
-  { period: '2024 — 2025', role: 'Học viên phân tích dữ liệu', organization: 'Tự học có định hướng', description: 'Phát triển kỹ năng thực hành với SQL, Python, bảng tính, thiết kế dashboard và truyền đạt kết quả cho người không chuyên kỹ thuật.' },
+  { period: 'Hiện tại', role: 'Service Quality Analyst', organization: 'DHL Express Vietnam', description: 'Tự xây dựng, duy trì dashboard Outbound Volume cùng báo cáo và phân phối hằng ngày; phát triển phiên bản 1 của VN Training Power BI report đến khi bàn giao, cải thiện VNPOST Volume report và hỗ trợ KPI reporting, xác thực dữ liệu vận hành.' },
+  { period: 'Tháng 6/2025 — Hiện tại', role: 'Trợ lý kế toán', organization: 'Production Accounting cho ngành phim Canada (Remote)', description: 'Chuẩn bị và đối soát sổ cái, hỗ trợ báo cáo tài chính, xử lý thông tin nhà cung cấp, hỗ trợ phân bổ chi phí sản xuất phim và xây dựng công cụ tự động hóa sổ cái bằng Python, Pandas cùng quy trình có AI hỗ trợ.' },
 ] as const;

@@ -18,7 +18,7 @@ const t = getTranslations(locale);
 const { profile, home: homeUi, common } = t;
 const home = await getHomeContent(locale);
 const aboutParagraphs = home.about.body;
-const heroFooterText = aboutParagraphs[1] ?? home.hero.tagline;
+const heroFooterText = home.hero.tagline;
 const projects = await getFeaturedProjects(locale);
 const projectPath = getLocalizedPath('/projects', locale);
 const seo = getHomeSeo(home, homeUi.meta.title, homeUi.meta.description);
@@ -39,7 +39,7 @@ const resumeAvailable = false;
 <BaseLayout locale={locale} title={seo.title} description={seo.description} image={seo.image} keywords={seo.keywords} {structuredData}>
   <section class="hero" id="home" aria-labelledby="hero-title">
     <SakuraField />
-    <div class="hero__top"><p class="eyebrow">{home.hero.eyebrow}</p><p data-sakura-obstacle data-sakura-padding="18">{home.hero.location}<br />{home.hero.availability}</p></div>
+    <div class="hero__top"><p class="eyebrow">{home.hero.eyebrow}</p><p data-sakura-obstacle data-sakura-padding="18">{home.hero.location}</p></div>
     <div class="hero__main">
       <div class="hero__identity" data-sakura-obstacle data-sakura-padding="36"><p class="hero__intro">{home.hero.greeting}</p><h1 id="hero-title" aria-label={home.hero.name}><span class="hero__name-line">KY</span><span class="hero__name-line hero__name-line--outline">NGUYEN</span></h1></div>
       <div class="hero__summary hero__animated-panel" data-sakura-obstacle data-sakura-padding="28">
@@ -95,7 +95,7 @@ const resumeAvailable = false;
 <style>
   .hero { position: relative; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; justify-content: space-between; padding: clamp(var(--space-5),3vw,var(--space-7)) var(--space-lg); border-bottom: var(--border-width) solid var(--color-line); scroll-margin-top: 0; }
   .hero__top, .hero__foot { position: relative; z-index: 2; display: flex; justify-content: space-between; align-items: flex-start; color: var(--color-muted); font-size: var(--step--1); text-transform: uppercase; letter-spacing: .09em; }
-  .hero__top > p:last-child { margin: 0; text-align: right; }
+  .hero__top > p:last-child { max-width: 30ch; margin: 0; text-align: right; }
   .hero__main { position: relative; z-index: 2; display: grid; grid-template-columns: minmax(0,1.45fr) minmax(20rem,.55fr); align-items: end; gap: clamp(var(--space-7),8vw,10rem); width: min(100%, var(--content-width)); margin-block: clamp(var(--space-8),10vh,var(--space-10)); margin-inline: auto; }
   .hero__intro { margin: 0 0 var(--space-sm); color: var(--color-muted); font-size: var(--step-0); letter-spacing: .04em; }
   h1 { margin: 0; max-width: 100%; font-size: clamp(4rem, 9.5vw, 10.5rem); font-weight: 900; font-synthesis: weight; line-height: .82; letter-spacing: -.06em; text-transform: uppercase; }
@@ -152,7 +152,7 @@ const resumeAvailable = false;
   footer a { color: var(--color-text); }
   @media (max-width: 980px) { .hero__main { grid-template-columns: 1fr; gap: var(--space-lg); } .hero__summary { max-width: 32rem; } .about__grid, .resume__grid { grid-template-columns: 1fr; } }
   @media (max-width: 780px) { .hero { min-height: calc(100vh - var(--nav-height)); min-height: calc(100svh - var(--nav-height)); padding-inline: var(--space-md); } .hero__top .eyebrow { display: none; } .hero__top { justify-content: flex-end; } h1 { line-height: .82; } .hero__foot { margin-top: var(--space-lg); } :global(.timeline__item) { grid-template-columns: 1fr; gap: var(--space-2); } .toolbox ul { grid-template-columns: repeat(2,1fr); } footer { padding-inline: var(--space-md); flex-direction: column; } }
-  @media (max-width: 480px) { h1 { font-size: clamp(3.5rem, 20vw, 6rem); letter-spacing: -.045em; } .hero__top > p:last-child { font-size: var(--font-size-1); } .contact__email { font-size: var(--font-size-2); } .contact__links { flex-direction: column; align-items: flex-start; } }
+  @media (max-width: 480px) { h1 { font-size: clamp(3.5rem, 20vw, 6rem); letter-spacing: -.045em; } .hero__top > p:last-child { max-width: 24ch; font-size: var(--font-size-1); } .contact__email { font-size: var(--font-size-2); } .contact__links { flex-direction: column; align-items: flex-start; } }
   @media (prefers-reduced-motion: no-preference) {
     :global(.js) .hero__intro { animation: intro-in var(--duration-4) var(--ease-enter) var(--motion-stagger-1) both; }
     :global(.js) .hero__name-line { animation: name-in var(--duration-4) var(--ease-enter) var(--motion-stagger-1) both; }

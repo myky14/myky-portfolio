@@ -53,7 +53,6 @@ const pages = defineCollection({
       name: z.string(),
       role: z.string(),
       location: z.string(),
-      availability: z.string(),
       tagline: z.string(),
       cta_primary: z.string(),
       cta_secondary: z.string(),

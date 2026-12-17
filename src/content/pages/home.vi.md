@@ -2,16 +2,15 @@
 page_id: home
 language: vi
 seo:
-  title: "Ky Nguyen — Portfolio ứng tuyển Data Analyst"
-  description: "Sinh viên năm cuối đang xây dựng các dự án thực tế về kế toán sản xuất, tự động hóa dữ liệu và báo cáo. Sẵn sàng cho internship và graduate program."
+  title: "Ky Nguyen — Portfolio Data Analyst"
+  description: "Định hướng Data Analyst, yêu thích biến dữ liệu phức tạp thành thông tin hữu ích, hỗ trợ quyết định và giải quyết vấn đề thực tế; có kinh nghiệm về BI reporting, dashboard và tự động hóa quy trình."
 hero:
   eyebrow: "Portfolio / 2026"
   greeting: "Xin chào, tôi là"
   name: "Ky Nguyen"
   role: "Data Analyst"
   location: "Việt Nam"
-  availability: "Sẵn sàng cho internship"
-  tagline: "Sinh viên năm cuối yêu thích khám phá những bộ dữ liệu còn nhiều lộn xộn để tìm ra những khoảnh khắc ‘à ha!’ đầy thú vị, từ đó hỗ trợ các quyết định tốt hơn."
+  tagline: "Là người thích mày mò những dữ liệu còn ngổn ngang, say mê tìm kiếm những khoảnh khắc ‘aha!’ thú vị và biến chúng thành những quyết định tốt hơn >_<!"
   cta_primary: "Xem dự án nổi bật"
   cta_secondary: "Cuộn để khám phá"
   meta:
@@ -20,29 +19,36 @@ hero:
     contact: "Liên hệ"
 about:
   eyebrow: "Chi tiết / Giới thiệu"
-  title: "Tò mò, có cấu trúc, và luôn học thêm."
+  title: "Tò mò với dữ liệu, gắn với công việc thực tế."
   body:
-    - "Sinh viên năm cuối ngành Hệ thống thông tin, dự kiến tốt nghiệp tháng 3/2027, ở Việt Nam. Các dự án xây dựng xoay quanh dữ liệu kế toán và tài chính thực tế — loại dữ liệu xuất ra từ production ledger, cost breakdown và tax credit workbook."
-    - "Song song với việc học, đang làm trợ lý kế toán cho các dự án phim tại Canada. Từ đó hiểu rõ hơn dữ liệu tài chính thực tế. Đó cũng là nơi hầu hết ý tưởng tự động hóa bắt đầu."
+    - "Làm việc với dữ liệu tại Việt Nam, có nền tảng Hệ thống thông tin và cách tiếp cận tò mò, có cấu trúc với các câu hỏi kinh doanh và vận hành. Thích biến dữ liệu phức tạp, chưa hoàn chỉnh thành thông tin hữu ích để hỗ trợ quyết định tốt hơn."
+    - "Kinh nghiệm trải rộng từ BI reporting, phát triển dashboard, xác thực dữ liệu đến tự động hóa quy trình. Tôi quan tâm đến cách kết hợp hiểu biết nghiệp vụ và tư duy kỹ thuật để nâng cao độ tin cậy của báo cáo và cải thiện quy trình làm việc."
   highlights:
     - label: "Công cụ"
       value: "SQL, Python, Power BI, Excel, Pandas, Streamlit"
 experience:
   eyebrow: "Kinh nghiệm"
-  title: "Học qua công việc thực tế."
+  title: "Biến dữ liệu vận hành thành báo cáo hữu ích."
   items:
+    - period: "Hiện tại"
+      title: "Service Quality Analyst"
+      organization: "DHL Express Vietnam"
+      description:
+        - "Tự xây dựng và duy trì Outbound Volume Dashboard, bao gồm báo cáo và phân phối hằng ngày; phát triển phiên bản 1 của VN Training Power BI report từ tìm hiểu yêu cầu stakeholder, chuẩn bị dữ liệu, phát triển báo cáo đến bàn giao."
+        - "Cải thiện VNPOST Volume report bằng cách chỉnh sửa cấu trúc dữ liệu, relationships và giao diện. Chuẩn bị, phân phối các KPI report hằng ngày gồm DE Undel, Origin/Destination Failure, CSA Scorecard, Customs và MEC Formal; duy trì báo cáo Outbound Volume và thực hiện kiểm tra Held, MS-MC-BA, SI."
+        - "Chuẩn bị Flash KPI report hằng tuần, rà soát hiệu suất eSignature, hỗ trợ báo cáo Finance Volume hằng tháng và cập nhật slide VN OPS SMT. Tải, xác thực, đối soát và xử lý sự cố dữ liệu báo cáo; trích xuất dữ liệu DG và missing-checkpoint theo yêu cầu hỗ trợ audit, sử dụng Power BI datasets, SQL, Excel/VBA, SharePoint, shared folders, hệ thống nội bộ và phối hợp cùng stakeholder."
+      tags: ["Power BI", "Operational Reporting", "Data Validation", "SQL", "Excel/VBA"]
     - period: "Tháng 6/2025 — Hiện tại"
       title: "Trợ lý kế toán"
       organization: "Production Accounting cho ngành phim Canada (Remote)"
       description:
-        - "Hỗ trợ trực tiếp cho một Accounting Consultant trong mảng production accounting và chuẩn bị hồ sơ film tax credits Canada cho hai công ty — một công ty sản xuất phim và một công ty kiểm toán."
-        - "Công việc hằng ngày gồm duy trì general ledger, thực hiện các loại reconciliation (ngân hàng, thẻ tín dụng, vendor, payroll, GST/PST), chuẩn bị cost breakdown, phân loại chi phí sản xuất theo tiêu chí tax credit và hỗ trợ tài liệu audit."
-        - "Ngoài ra tự xây dựng thêm các công cụ tự động hóa bằng Python để giảm thao tác thủ công và cải thiện chất lượng dữ liệu."
+        - "Chuẩn bị và đối soát sổ cái kế toán, hỗ trợ báo cáo tài chính, xử lý thông tin nhà cung cấp và phân bổ chi phí sản xuất phim."
+        - "Xây dựng công cụ tự động hóa sổ cái bằng Python, Pandas và quy trình có AI hỗ trợ để giảm thao tác lặp lại trên workbook."
       tags: ["Production Accounting", "Film Tax Credits", "Reconciliation", "Excel", "Python"]
     - period: "2025 — Hiện tại"
       title: "Dự án dữ liệu & tự động hóa cá nhân"
       organization: "Tự thực hiện"
-      description: "Xây dựng các dự án ngoài chương trình học — gồm ledger automation pipeline, AI agent hỗ trợ review tax credit, và công cụ tự động hóa theo dõi biên lai. Tập trung vào việc giải quyết bài toán kế toán thực tế bằng Python, Streamlit và AI."
+      description: "Thực hiện các dự án phân tích và tự động hóa độc lập, gồm ledger automation pipeline và các case study báo cáo dữ liệu, sử dụng Python, Streamlit, SQL và Power BI."
       tags: ["Python", "Streamlit", "SQL", "Power BI", "AI"]
 certifications:
   eyebrow: "Học tập"
@@ -83,8 +89,8 @@ certifications:
       credential: "gemini-certified-student.pdf"
 contact:
   eyebrow: "Liên hệ"
-  title: "Đang tìm cơ hội internship và graduate program trong lĩnh vực dữ liệu."
-  body: "Quan tâm đến những môi trường có bài toán kinh doanh thật — reporting, analytics, automation, hoặc bất kỳ thứ gì ở giữa. Dự kiến tốt nghiệp tháng 3/2027, có thể bắt đầu bất cứ lúc nào."
+  title: "Cùng trao đổi về dữ liệu và cách giải quyết vấn đề thực tế."
+  body: "Quan tâm đến phân tích dữ liệu, BI reporting, data modeling, cải tiến quy trình và tự động hóa — đặc biệt khi công việc gắn với một câu hỏi kinh doanh hoặc vận hành cụ thể."
   email_label: "Email"
   linkedin_label: "LinkedIn"
   github_label: "GitHub"
