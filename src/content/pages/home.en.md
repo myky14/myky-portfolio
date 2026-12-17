@@ -30,7 +30,7 @@ experience:
   eyebrow: "Experience"
   title: "Turning operational data into useful reporting."
   items:
-    - period: "Present"
+    - period: "Aug 2026 — Present"
       title: "Service Quality Analyst"
       organization: "DHL Express Vietnam"
       description:
